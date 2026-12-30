@@ -10,7 +10,11 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from modelo import palco
 from modelo.tempo import step, window
-from modelo.leitura import Plano, conferir
+from modelo.leitura import Plano, conferir, atuar
+from modelo.fala_visual import articular, PAUSA_MINIMA
+from modelo.rosto import SORRISO
+from modelo.tempo import FPS
+from unittest.mock import patch
 from modelo.conferencia import limites_nico
 from modelo.producao import exportar, rasterizar, quadro
 from modelo.cenarios import FAMILIAS, escolher
@@ -38,6 +42,51 @@ class Modelo(unittest.TestCase):
         est=conferir(self.eclipse)
         self.assertEqual((est['cenas'],est['palavras'],est['telas']),(16,199,33))
         self.assertGreaterEqual(est['menor_fonte'],65)
+
+    def test_articulacao_e_pausa_em_todos_os_cartoes(self):
+        # Antes o sorriso era obrigatório em todos os quadros. Agora só no repouso.
+        for p in (self.vapor,self.eclipse):
+            for i,ini in enumerate(p.marcos):
+                fim=round(p.cartoes[i][1]*FPS)
+                bocas=[atuar(p,p.instante(n))[0].boca for n in range(ini,fim)]
+                parada=p.articulacoes[i].fim
+                self.assertEqual(bocas[0],SORRISO)
+                self.assertGreater(max(b[1] for b in bocas),8)
+                self.assertGreaterEqual(fim-ini-parada,PAUSA_MINIMA)
+                self.assertTrue(all(b==SORRISO for b in bocas[parada:]))
+
+    def test_poses_dependem_das_palavras(self):
+        def pico(texto):
+            fala=articular(texto,90)
+            return max((fala.boca(n) for n in range(fala.fim)),key=lambda b:b[1])
+        self.assertGreater(pico('Pá')[1],pico('Pi')[1])
+        self.assertLess(pico('Pó')[0],pico('Pi')[0])
+        for palavra in ('pá','bá','má'):
+            self.assertEqual(articular(palavra,90).boca(2)[1],0)
+        self.assertGreater(pico('12')[1],0)
+        self.assertEqual(articular('…',60).fim,0)
+
+    def test_pontuacao_e_quebra(self):
+        normal=articular('Vem cá',90)
+        self.assertEqual(normal,articular('Vem|cá',90))
+        virgula=articular('Vem, cá',90)
+        self.assertGreater(virgula.fim,normal.fim)
+        self.assertTrue(any(virgula.boca(n)==SORRISO for n in range(3,virgula.fim-2)))
+
+    def test_fala_curta_nao_estica_com_a_legenda(self):
+        a=articular('Oi!',60)
+        b=articular('Oi!',180)
+        self.assertEqual(a,b)
+        self.assertGreater(a.fim,0)
+        self.assertLess(a.fim,FPS)
+        self.assertTrue(all(b.boca(n)==SORRISO for n in range(b.fim,180)))
+
+    def test_conferencia_rejeita_boca_parada_ou_aberta_na_pausa(self):
+        p=Plano(['Tudo bem?'],[[('Tudo bem?',2,'','alegre','olhar')]],{})
+        for pose,erro in [(SORRISO,'Falta articulação'),((21,15,1,.5,5),'Boca aberta na pausa')]:
+            with patch('modelo.fala_visual.Articulacao.boca',return_value=pose):
+                with self.assertRaisesRegex(ValueError,erro):
+                    conferir(p)
 
     def test_sem_invasao_de_legenda(self):
         for plano in (self.vapor,self.eclipse):

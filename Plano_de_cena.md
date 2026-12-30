@@ -35,7 +35,9 @@ Sem opção de saída, o leitor percorre o plano e confere o estado, as camadas 
 
 Cada cartão contém `texto`, `quadros` inteiros, `destaque` com as palavras destacadas, `rosto` de [expressoes.json](modelo/expressoes.json) e `alvo`. A soma dos quadros determina a duração. O primeiro quadro tem índice zero. A concatenação dos cartões deve reproduzir o texto da cena exatamente, tratando a barra vertical como espaço. A barra sugere uma quebra de linha. O modelo pode ajustar a quebra para caber na caixa.
 
-O ritmo normal é de até 9 caracteres por segundo, no mínimo 60 quadros por cartão e até 10 palavras. O único outro ritmo aceito, `referencia`, admite até 10 caracteres por segundo para reproduzir material com tempo já fixado. Foi indicado explicitamente no trecho de 20 segundos. Nico permanece de boca fechada.
+O ritmo normal é de até 9 caracteres por segundo, no mínimo 60 quadros por cartão e até 10 palavras. O único outro ritmo aceito, `referencia`, admite até 10 caracteres por segundo para reproduzir material com tempo já fixado. Foi indicado explicitamente no trecho de 20 segundos.
+
+O Nico articula o texto sem gerar áudio. O modelo comum estima sílabas, tonicidade e pausas pela grafia em português. A barra vertical equivale a um espaço. Cada cartão tem um movimento próprio que termina em sorriso fechado por pelo menos 18 quadros, com a legenda visível até a troca. Os planos existentes herdam a regra sem campos adicionais. Números são interpretados algarismo por algarismo para estimar as poses. Siglas, nomes próprios e palavras estrangeiras podem ter pronúncia diferente da estimada.
 
 ### Movimento
 

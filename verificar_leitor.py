@@ -75,6 +75,26 @@ class Entrada(unittest.TestCase):
         self.assertNotEqual(inicio,quadro(leitor.plano,leitor,45))
         self.assertEqual(inicio,quadro(leitor.plano,leitor,0))
 
+    def test_boca_nos_pixels_sem_marcas_no_json(self):
+        # Mesmo quadro, rosto e legenda. O recorte só muda se os lábios forem desenhados.
+        from unittest.mock import patch
+        from modelo.rosto import SORRISO
+        import numpy as np
+        leitor=self.carregar()
+        fala=leitor.plano.articulacoes[0]
+        pico=max(range(fala.fim),key=lambda n:fala.boca(n)[1])
+        def pixels(n):
+            dados=quadro(leitor.plano,leitor,n)
+            return np.frombuffer(dados,np.uint8).reshape(1920,1080,4)
+        aberta=pixels(pico)
+        pausa=pixels(fala.fim)
+        with patch('modelo.fala_visual.Articulacao.boca',return_value=SORRISO):
+            fechada=pixels(pico)
+            self.assertTrue(np.array_equal(pausa,pixels(fala.fim)))
+        self.assertGreater(np.count_nonzero(aberta[1440:1530,120:250]!=fechada[1440:1530,120:250]),100)
+        self.assertTrue(np.array_equal(aberta[:,430:],fechada[:,430:]))
+        self.assertTrue(np.array_equal(aberta[1420:1740,460:1020],pausa[1420:1740,460:1020]))
+
     def test_arte_ativa_ou_externa(self):
         for trecho in ['<script/>','<use href="https://invalid/"/>','<g onclick="x"/>',
                        '<path fill="url(file:///x)"/>','<foreignObject/>']:

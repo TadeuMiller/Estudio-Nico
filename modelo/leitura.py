@@ -1,4 +1,4 @@
-"""Texto aprovado -> cartões de leitura e atuação sem fala. Não conhece o tema."""
+"""Texto aprovado -> cartões de leitura e atuação sem áudio. Não conhece o tema."""
 from pathlib import Path
 from functools import lru_cache
 from math import cos, sin, pi, radians, degrees, atan2, isfinite
@@ -11,6 +11,7 @@ import json
 import skia as sk
 from . import desenho as d, gestos
 from .rosto import ROSTOS, Estado, SORRISO, misturar
+from .fala_visual import articular, PAUSA_MINIMA
 from .tempo import FPS, W, FIM_DA_CENA, step, u
 
 def rounded(canvas,x,y,w,h,r,col):
@@ -87,6 +88,7 @@ class Plano:
             self.alvos[nome]=ang
         self.cartoes=[]
         self.marcos=[]
+        self.articulacoes=[]
         self.cenas=[]
         self.falas=tuple(falas)
         n=0
@@ -108,6 +110,7 @@ class Plano:
                 chaves=destaques.casefold().split()
                 exigir(set(chaves)<={palavra(w) for w in limpo.split()},msg+' — destaque ausente')
                 self.marcos.append(n)
+                self.articulacoes.append(articular(limpo,frames))
                 self.cartoes.append((n/FPS,(n+frames)/FPS,texto,chaves,rosto,alvo))
                 n+=frames
         self.cenas.append(n)
@@ -155,7 +158,8 @@ def atuar(plano,inst):
         acento=-7*sin(2*pi*u((dt-.25)/.89))
     if pergunta:
         face[5]+=5*pausa
-    estado=Estado(tuple(face),pisca,acento,nome)
+    boca=plano.articulacoes[i].boca(inst.quadro-plano.marcos[i])
+    estado=Estado(tuple(face),pisca,acento,nome,boca)
     relaxar=77+2.3*sin(2.3*t)
     esq=(relaxar,-7,0)
     dir=(relaxar,-7,0)
@@ -204,11 +208,25 @@ def nico_legenda(cv,plano,inst):
 
 
 def conferir(plano):
+    falados=set()
     for n in range(plano.total):
         inst=plano.instante(n)
         rosto,olhar,bracos=atuar(plano,inst)
-        exigir(rosto.boca==SORRISO and rosto.boca[1]==0 and rosto.face[4]==8,'Pose de fala')
+        i=inst.cartao
+        local=n-plano.marcos[i]
+        fala=plano.articulacoes[i]
+        exigir(all(isfinite(v) for v in rosto.boca) and 0<=rosto.boca[1]<=30,
+               f'Boca inválida no quadro {n}')
+        if local >= fala.fim:
+            exigir(rosto.boca==SORRISO,f'Boca aberta na pausa do cartão {i+1}')
+        elif rosto.boca[1]>=8:
+            falados.add(i)
         exigir(all(isfinite(v) for b in bracos for v in b),'Braço sem direção')
+    for i,(a,b,texto,*_) in enumerate(plano.cartoes):
+        exigir(round((b-a)*FPS)-plano.articulacoes[i].fim>=PAUSA_MINIMA,
+               f'Pausa de leitura insuficiente no cartão {i+1}')
+        exigir(i in falados or not any(c.isalnum() for c in texto),
+               f'Falta articulação no cartão {i+1}')
     return dict(cenas=len(plano.falas),telas=len(plano.cartoes),quadros=plano.total,
                 segundos=plano.total/FPS,palavras=len(' '.join(plano.falas).split()),
                 menor_fonte=min(tamanho(c[2]) for c in plano.cartoes),

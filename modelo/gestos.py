@@ -1,4 +1,4 @@
-"""Nico na edição de leitura. Mesmo boneco, com braços articulados e sorriso fixo."""
+"""Nico na edição de leitura. Mesmo boneco, com braços articulados e boca guiada pelo cartão."""
 from . import desenho as d
 from .desenho import at, rect, oval, arc, ink, skin, cream, teal, dark, white, hair, gold, bolt, line
 from math import sin, cos

@@ -32,14 +32,21 @@ Preserve palavras, acentos, pontuação e ordem das falas aprovadas. Se for nece
 | Quantidade | Até 3 linhas e 10 palavras por tela |
 | Fonte | Montserrat Bold, normalmente 78 px, mínimo de 65 px. Chamadas curtas podem chegar a 94 px |
 | Largura | Até 582 px por linha. O modelo procura novas quebras sem trocar palavras |
-| Ritmo | Pelo menos 2 s por tela e no máximo 9 caracteres por segundo, incluindo espaços |
+| Ritmo | Pelo menos 2 s por tela e até 9 caracteres por segundo, incluindo espaços. O modo `referencia` admite até 10 para trechos com tempo aprovado. |
 | Cores | Branco sobre azul-marinho. Amarelo para poucas palavras que apontam a ideia central |
 
 Essas medidas são decisões editoriais do projeto. Para ajustar o ritmo, assista sem som em tamanho de celular. Dê mais tempo a uma relação difícil ou a uma pergunta. Evite separar artigo e substantivo e cortar nomes de peças. Se faltar espaço, divida a fala em mais telas. Mantenha a legenda imóvel até a troca.
 
 ## 4. Dê uma função a cada gesto
 
-O Nico mantém um sorriso fechado. Ele olha para o alvo antes de levantar o braço. Quando a frase continua sobre a mesma peça, pode manter a mão levantada. Uma pergunta pede olhar para a câmera, sobrancelhas e leve inclinação da cabeça. Um aceno cabe na apresentação e na despedida. Confira mãos, boné, pés e contorno das letras.
+O vídeo continua sem faixa de áudio. Antes, o Nico mantinha o sorriso fechado durante todo o cartão. Agora, ele articula a frase e volta ao sorriso ao terminar. O movimento ajuda a criança a associar o texto ao personagem. A pausa final dá tempo de reler e olhar o desenho.
+
+- Mostre a legenda inteira desde o primeiro quadro. As quebras de linha são gráficas e não criam pausas na fala.
+- O modelo estima o ritmo a partir das sílabas do português. A boca abre em “a”, se estreita em “i”, arredonda em “o” e “u” e pode fechar em “p”, “b” e “m”. A pontuação interna dá pequenas pausas. A leitura é aproximada, sem gravação de referência.
+- Reserve pelo menos 18 quadros (0,60 s a 30 quadros por segundo) de sorriso fechado no fim de cada cartão. Uma frase curta pode acabar bem antes. Mantenha a legenda imóvel, com as mesmas palavras, até o próximo cartão.
+- Não marque movimentos de boca nos arquivos de tema. O modelo usa o texto e a duração já definidos. Não estique a fala só para ocupar o tempo do cartão.
+
+O Nico olha para o alvo antes de levantar o braço. Quando a frase continua sobre a mesma peça, pode manter a mão levantada. Uma pergunta pede olhar para a câmera, sobrancelhas e leve inclinação da cabeça. Um aceno cabe na apresentação e na despedida. Confira mãos, boné, pés e contorno das letras.
 
 ## 5. Use a câmera para explicar
 
@@ -54,5 +61,5 @@ O Nico mantém um sorriso fechado. Ele olha para o alvo antes de levantar o bra�
 1. Compare a legenda reconstituída com o texto aprovado. Confira também o tempo de leitura e as quebras de linha.
 2. Confira a relação física explicada. Cada tema fornece sua própria verificação. Na máquina, teste se a barra continua presa. No eclipse, teste se a sombra total alcança o ponto marcado.
 3. Confira o primeiro quadro, o meio e o fim de cada transição no tamanho de celular. O destaque deve acompanhar a frase até o fim.
-4. Confira se o rosto permanece silencioso e se nenhum gesto invade o texto.
+4. Confira se a boca articula os cartões com palavras, se fecha ao fim da fala e se permanece fechada na pausa de leitura. Verifique também se os gestos deixam a legenda livre.
 5. No vídeo completo, verifique duração, dimensões, ausência de áudio e texto decodificado de cada quadro. A revisão humana ainda precisa julgar clareza, precisão e interesse para a criança.

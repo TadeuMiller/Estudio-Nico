@@ -1,4 +1,4 @@
-"""A atuação silenciosa usa somente olhos, sobrancelhas, inclinação e sorriso fixo."""
+"""Expressões do Nico e desenho dos lábios durante a fala visual e o repouso."""
 import json
 import math
 from pathlib import Path
@@ -7,7 +7,7 @@ import skia as sk
 from . import desenho as d
 
 ROSTOS=json.loads(Path(__file__).with_name("expressoes.json").read_text("utf8"))
-SORRISO=(22,0,0,0,6)
+SORRISO=(22,0,0,0,6.4)
 
 @dataclass(frozen=True)
 class Estado:
@@ -44,5 +44,32 @@ def desenhar(estado,t,olhar):
         y=sobr+lado*assim+2*pisca+1.1*math.sin(4*t)-gesto*.55
         d.arc(x-18,y-ang*lado,x,y-10,x+18,y+ang*lado,6.6)
     d.arc(-6,32,0,39,7,32,4)
-    w,h,dentes,lingua,curva_boca=boca
-    d.arc(-w,58,0,58+1.6*min(sorr,curva_boca+3),w,58,4.8)
+    desenhar_boca(boca)
+
+
+def desenhar_boca(pose):
+    w,h,dentes,lingua,curva = pose
+    centro = 64.4
+    canto = centro-curva
+    if h < 1:
+        d.arc(-w,canto,0,centro+curva,w,canto,4.8)
+        return
+
+    topo = centro-.45*h
+    base = topo+h
+    forma = sk.Path()
+    forma.moveTo(-w,canto)
+    forma.cubicTo(-w,canto+.7*(topo-canto),-.57*w,topo,0,topo)
+    forma.cubicTo(.57*w,topo,w,canto+.7*(topo-canto),w,canto)
+    forma.cubicTo(w,canto+.64*(base-canto),.53*w,base,0,base)
+    forma.cubicTo(-.53*w,base,-w,canto+.64*(base-canto),-w,canto)
+    forma.close()
+    d.c.drawPath(forma,d.paint("602137"))
+    d.c.save()
+    d.c.clipPath(forma,doAntiAlias=True)
+    if lingua:
+        d.oval(0,base+1,w*.68,min(11,h*.55)*lingua,"fa7181",0)
+    if dentes:
+        d.rect(-.85*w,topo-5,1.7*w,5+min(7.5,h*.62)*dentes,"fffaf1",4,0)
+    d.c.restore()
+    d.c.drawPath(forma,d.paint(d.ink,4.5))

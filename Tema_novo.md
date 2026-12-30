@@ -17,7 +17,7 @@ Essas aprovações são combinadas na conversa. O programa não lê o chat. As e
 
 ## O que o modelo já oferece
 
-Escolho a família pelo que precisa aparecer na explicação. Registro a escolha em um campo do plano de leitura. O programa então aplica o mesmo layout, o Nico maior, a legenda, os gestos e a família de cenário a todas as cenas daquele plano.
+Escolho a família pelo que precisa aparecer na explicação. Registro a escolha em um campo do plano de leitura. O programa então aplica o mesmo layout, o Nico maior, a legenda, a articulação da boca pelo texto, os gestos e a família de cenário a todas as cenas daquele plano.
 
 | Família | Ambiente de partida | Quando usar |
 |---|---|---|
@@ -31,7 +31,7 @@ Escolho a família pelo que precisa aparecer na explicação. Registro a escolha
 
 ## Conferências
 
-**Pelo programa.** O modelo compara o texto com o roteiro aprovado, mede largura e duração, verifica até três linhas, no mínimo 65 px de fonte e no máximo nove caracteres por segundo. Verifica expressões, alvos, boca fechada e a área do Nico em todas as poses planejadas. Exige que os temas declarem as cenas atendidas. A exportação completa inclui verificações de quantidade de quadros, duração, resolução, ausência de áudio e comparação visual da área das legendas com o texto renderizado.
+**Pelo programa.** O modelo compara o texto com o roteiro aprovado, mede largura e duração, verifica até três linhas, no mínimo 65 px de fonte e o limite padrão de nove caracteres por segundo. O ritmo `referencia` admite dez. Verifica expressões, alvos, articulação e a pausa final de boca fechada em cada cartão, além da área ocupada pelo Nico. Exige que os temas declarem as cenas atendidas. A exportação completa inclui verificações de quantidade de quadros, duração, resolução, ausência de áudio e comparação visual da área das legendas com o texto renderizado.
 
 **Por tema.** Crio testes específicos para as relações que importam. No eclipse, a sombra central deve alcançar o observador. Na máquina, a barra deve manter o comprimento e continuar presa. Para uma transformação biológica, a verificação pode ser a ordem das fases e a presença das estruturas corretas em cada fase. Um teste escrito para uma relação não comprova as demais.
 

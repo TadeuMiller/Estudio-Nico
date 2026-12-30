@@ -23,7 +23,7 @@ A máquina usa o arquivo de desenho `temas/vapor/caldeira.svg`. Na extração fo
 
 - `modelo/cenarios.py` desenha céu, planos intermediários e primeiro plano uma camada por vez. O campo `familia` do JSON escolhe `espaco`, `natureza`, `maquinas`, `corpo_humano` ou `cotidiano`. A ausência desse campo seleciona cotidiano para compatibilidade. Um nome desconhecido gera um erro. A escolha editorial da família é feita durante a criação.
 - `modelo/palco.py` e `modelo/tempo.py` fornecem prancheta, câmera, molduras, transições, rótulos e curvas de movimento.
-- `modelo/leitura.py`, `gestos.py`, `desenho.py` e `rosto.py` concentram o encaixe da legenda, os nove rostos e a atuação de boca fechada.
+- `modelo/leitura.py`, `fala_visual.py`, `gestos.py`, `desenho.py` e `rosto.py` concentram o encaixe da legenda, os nove rostos e a articulação pelo texto. O Nico fala visualmente e depois mantém um sorriso fechado por pelo menos 0,60 s. O vídeo continua sem áudio.
 - `modelo/producao.py` e `conferencia.py` compõem desenho, Nico e texto pelo mesmo caminho e verificam o material.
 - `temas/` contém apenas os elementos e as regras específicos dos episódios. As marcações da máquina permanecem em `testes/vapor.json`, sua localização de referência original.
 
@@ -43,7 +43,7 @@ Os comandos atualizam os dois PNGs com o sufixo `_modelo_global`, o mostruário 
 
 ## Validação e escopo
 
-Os 15 testes passaram. As cinco famílias foram rasterizadas e comparadas. A troca em memória para natureza, nos dois temas, preservou as áreas amostradas do Nico e do texto. As 72 telas foram conferidas quanto a legibilidade e correspondência com o roteiro. Foram avaliadas as poses planejadas em 8.076 instantes. Os limites medidos, em pixels, foram x = 23–419 e y = 1226–1842 na máquina, e x = 23–411 e y = 1232–1842 no eclipse.
+Na validação original das pranchas, os 15 testes passaram. As cinco famílias foram rasterizadas e comparadas. A troca em memória para natureza, nos dois temas, preservou as áreas amostradas do Nico e do texto. As 72 telas foram conferidas quanto a legibilidade e correspondência com o roteiro. Foram avaliadas as poses planejadas em 8.076 instantes. Os limites medidos, em pixels, foram x = 23–419 e y = 1226–1842 na máquina, e x = 23–411 e y = 1232–1842 no eclipse.
 
 O diagnóstico cobre duas cenas ilustradas e seus planos de leitura. Os vídeos completos não foram renderizados com este layout. A conferência de MP4 só poderá ser confirmada de ponta a ponta nesta versão quando houver um episódio integral.
 
