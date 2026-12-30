@@ -1,0 +1,403 @@
+{
+  "versao": 1,
+  "titulo": "Como a chuva se forma? · Dentro da nuvem",
+  "familia": "natureza",
+  "ritmo": "referencia",
+  "arte": "pecas.svg",
+  "nota": "Trecho aprovado, falas 9 a 12. Lupa esquemática. As gotas são líquidas, as setas indicam a subida do ar. Crescimento por três encontros com o volume total conservado entre as poses esféricas. Tempos e distâncias ilustrativos.",
+  "alvos": {"esquerda":[392,712],"vento":[847,703],"par":[510,580],"grande":[534,776],"outra":[660,1002]},
+  "cenas": [
+    {
+      "id": "pergunta",
+      "objetivo": "Encontrar gotinhas dentro da nuvem.",
+      "texto": "Mas por que não chove logo?",
+      "cartoes": [{"texto":"Mas por que|não chove|logo?","quadros":84,"destaque":"chove","rosto":"duvida","alvo":"publico"}]
+    },
+    {
+      "id": "corrente",
+      "objetivo": "Distinguir a queda lenta da subida provocada pelo ar.",
+      "texto": "As gotinhas caem tão devagar que o ar pode levá-las pra cima.",
+      "cartoes": [
+        {"texto":"As gotinhas|caem tão|devagar","quadros":84,"destaque":"gotinhas devagar","rosto":"atencao","alvo":"esquerda"},
+        {"texto":"que o ar pode|levá-las|pra cima.","quadros":96,"destaque":"ar cima","rosto":"explicacao","alvo":"vento"}
+      ]
+    },
+    {
+      "id": "par",
+      "objetivo": "Ver duas gotas virarem uma em contato.",
+      "texto": "Olha essas duas! Elas se juntaram!",
+      "cartoes": [
+        {"texto":"Olha essas|duas!","quadros":60,"destaque":"duas","rosto":"surpresa","alvo":"par"},
+        {"texto":"Elas se|juntaram!","quadros":60,"destaque":"juntaram","rosto":"descoberta","alvo":"par"}
+      ]
+    },
+    {
+      "id": "crescimento",
+      "objetivo": "Seguir a gota que encontra outras duas ao cair.",
+      "texto": "A gota maior cai mais rápido. Pelo caminho, ela pode se juntar a outras e crescer ainda mais.",
+      "cartoes": [
+        {"texto":"A gota maior|cai mais|rápido.","quadros":87,"destaque":"maior rápido","rosto":"atencao","alvo":"grande"},
+        {"texto":"Pelo caminho,|ela pode","quadros":66,"destaque":"caminho","rosto":"curiosidade","alvo":"outra"},
+        {"texto":"se juntar|a outras","quadros":60,"destaque":"juntar outras","rosto":"descoberta","alvo":"grande"},
+        {"texto":"e crescer|ainda mais.","quadros":63,"destaque":"crescer mais","rosto":"satisfacao","alvo":"grande"}
+      ]
+    }
+  ],
+  "trilhas": {
+    "nuvemX": {"curva":"suave","chaves":[[0,511],[8,567],[16.6,521],[22,564]]},
+    "nuvemY": {"curva":"suave","chaves":[[0,774],[6.0333333,759],[13.4,776],[21.8333333,751]]},
+    "lenteX": {"curva":"tangentes","chaves":[[0,365,70],[1.4333333,577,73],[2.9666666,540,0]]},
+    "lenteY": {"curva":"suave","chaves":[[0,831],[2.1333333,760]]},
+    "zoom": {"curva":"suave","chaves":[[0,0.423],[0.6333333,0.423],[2.8666666,1]]},
+    "ar": {
+      "curva": "suave",
+      "chaves": [[0,0],[5.3666666,0],[6.1666666,1],[8.4666666,1],[9.5,0.32],[12.6333333,0.32],[13.8,0.75],[21.3333333,0.75],[21.9666666,0.55]]
+    },
+    "arcentro": {"curva":"suave","chaves":[[0,0],[5.5,0],[6.3666666,1],[8.2666666,1],[8.9333333,0]]},
+    "legenda": {"curva":"suave","chaves":[[0,0],[5.5,0],[6.1666666,1],[8.4333333,1],[8.8666666,0]]},
+    "atencao": {"curva":"suave","chaves":[[0,0],[8.6333333,0],[9.2666666,1],[10.2,1],[10.8,0]]},
+    "outros": {
+      "curva": "suave",
+      "chaves": [[0,0.97],[7.6,0.97],[9.2333333,0.17],[11.9666666,0.17],[13.9,0.33],[17.7333333,0.23],[21.8333333,0.18]]
+    },
+    "quedaInicial": {"curva":"suave","chaves":[[0,0],[2.9,0],[3.5333333,0.65],[4.9333333,0.65],[5.7666666,0]]},
+    "queda": {"curva":"suave","chaves":[[0,0],[13.0333333,0],[14,1],[15.8333333,0.95],[16.8666666,0]]},
+    "fluxo": {"curva":"linear","chaves":[[0,0],[5.2333333,0],[8.3333333,622],[13.2,1260],[19.0333333,2570],[22,3398]]},
+    "brisa": {"curva":"suave","chaves":[[0,0],[6.0666666,16],[10.1666666,-18],[14.5333333,19],[20.3333333,-9]]},
+    "aoFundo": {"curva":"suave","chaves":[[0,0],[5.3,-53],[8,113],[13.4,212],[17.6,607],[22,989]]},
+    "ax": {"curva":"tangentes","chaves":[[0,-230,16],[2.8333333,-185,-10],[5.4666666,-215,0],[8,-162,0],[9.4666666,-197,-3],[11,-100,81]]},
+    "ay": {
+      "curva": "tangentes",
+      "chaves": [[0,-156,18],[2.7666666,-86,24],[5.4,13,35],[5.8333333,24,0],[8.3333333,-156,-62],[9.7666666,-230,0],[11,-218,18]]
+    },
+    "bx": {"curva":"tangentes","chaves":[[0,167,40],[2.7,219,-9],[5.4666666,161,0],[8.4666666,196,0],[9.7333333,170,-10],[11,100,-74]]},
+    "by": {
+      "curva": "tangentes",
+      "chaves": [[0,-82,17],[2.8,-14,30],[5.4666666,80,34],[5.8666666,87,0],[8.3,-97,-57],[10,-175,-24],[11,-218,-35]]
+    },
+    "baixaX": {"curva":"suave","chaves":[[0,209],[5.5666666,271],[9.3333333,249],[18,250]]},
+    "baixaY": {"curva":"suave","chaves":[[0,188],[5.8333333,307],[9.3333333,90],[18.2333333,-335]]},
+    "longeX": {"curva":"suave","chaves":[[0,-159],[6.4,-213],[11.4666666,-247],[17.2,-271]]},
+    "longeY": {"curva":"suave","chaves":[[0,117],[5.5666666,245],[10.0666666,42],[17.8666666,-346]]},
+    "inicio": {"curva":"degrau","chaves":[[0,1],[11.0333333,0]]},
+    "fase1-1": {"curva":"degrau","chaves":[[0,0],[11.0333333,1],[11.1,0]]},
+    "fase1-3": {"curva":"degrau","chaves":[[0,0],[11.1,1],[11.1666666,0]]},
+    "fase1-5": {"curva":"degrau","chaves":[[0,0],[11.1666666,1],[11.2333333,0]]},
+    "fase1-7": {"curva":"degrau","chaves":[[0,0],[11.2333333,1],[11.3,0]]},
+    "fase1-9": {"curva":"degrau","chaves":[[0,0],[11.3,1],[11.3666666,0]]},
+    "fase1-11": {"curva":"degrau","chaves":[[0,0],[11.3666666,1],[11.4333333,0]]},
+    "fase1-13": {"curva":"degrau","chaves":[[0,0],[11.4333333,1],[11.5,0]]},
+    "fase1-15": {"curva":"degrau","chaves":[[0,0],[11.5,1],[11.5666666,0]]},
+    "fase1-17": {"curva":"degrau","chaves":[[0,0],[11.5666666,1],[11.6333333,0]]},
+    "fase1-19": {"curva":"degrau","chaves":[[0,0],[11.6333333,1],[11.7,0]]},
+    "fase1-21": {"curva":"degrau","chaves":[[0,0],[11.7,1],[11.7666666,0]]},
+    "fase1-23": {"curva":"degrau","chaves":[[0,0],[11.7666666,1],[11.8333333,0]]},
+    "fase1-25": {"curva":"degrau","chaves":[[0,0],[11.8333333,1],[11.9,0]]},
+    "fase1-27": {"curva":"degrau","chaves":[[0,0],[11.9,1],[11.9666666,0]]},
+    "fase1-29": {"curva":"degrau","chaves":[[0,0],[11.9666666,1],[18.0666666,0]]},
+    "centroX1": {"curva":"tangentes","chaves":[[0,0,0],[12.5333333,0,0],[15.2666666,-52,-21],[18.0333333,-80,2]]},
+    "centroY1": {
+      "curva": "tangentes",
+      "chaves": [[0,-218,0],[11,-218,0],[12.7333333,-208,10],[14.4333333,-108,79],[15.7,-53,21],[18.0333333,-18,23]]
+    },
+    "fase2-1": {"curva":"degrau","chaves":[[0,0],[18.0666666,1],[18.1333333,0]]},
+    "fase2-3": {"curva":"degrau","chaves":[[0,0],[18.1333333,1],[18.2,0]]},
+    "fase2-5": {"curva":"degrau","chaves":[[0,0],[18.2,1],[18.2666666,0]]},
+    "fase2-7": {"curva":"degrau","chaves":[[0,0],[18.2666666,1],[18.3333333,0]]},
+    "fase2-9": {"curva":"degrau","chaves":[[0,0],[18.3333333,1],[18.4,0]]},
+    "fase2-11": {"curva":"degrau","chaves":[[0,0],[18.4,1],[18.4666666,0]]},
+    "fase2-13": {"curva":"degrau","chaves":[[0,0],[18.4666666,1],[18.5333333,0]]},
+    "fase2-15": {"curva":"degrau","chaves":[[0,0],[18.5333333,1],[18.6,0]]},
+    "fase2-17": {"curva":"degrau","chaves":[[0,0],[18.6,1],[18.6666666,0]]},
+    "fase2-19": {"curva":"degrau","chaves":[[0,0],[18.6666666,1],[18.7333333,0]]},
+    "fase2-21": {"curva":"degrau","chaves":[[0,0],[18.7333333,1],[18.8,0]]},
+    "fase2-23": {"curva":"degrau","chaves":[[0,0],[18.8,1],[18.8666666,0]]},
+    "fase2-25": {"curva":"degrau","chaves":[[0,0],[18.8666666,1],[18.9333333,0]]},
+    "fase2-27": {"curva":"degrau","chaves":[[0,0],[18.9333333,1],[19,0]]},
+    "fase2-29": {"curva":"degrau","chaves":[[0,0],[19,1],[20.3,0]]},
+    "centroX2": {"curva":"tangentes","chaves":[[0,-33.9370649,0],[18.0333333,-33.9370649,4],[18.9333333,-18,13],[20.2666666,-1,10]]},
+    "centroY2": {"curva":"tangentes","chaves":[[0,29.6995656,0],[18.0333333,29.6995656,20],[19,57,23],[20.2666666,92,38]]},
+    "fase3-1": {"curva":"degrau","chaves":[[0,0],[20.3,1],[20.3666666,0]]},
+    "fase3-3": {"curva":"degrau","chaves":[[0,0],[20.3666666,1],[20.4333333,0]]},
+    "fase3-5": {"curva":"degrau","chaves":[[0,0],[20.4333333,1],[20.5,0]]},
+    "fase3-7": {"curva":"degrau","chaves":[[0,0],[20.5,1],[20.5666666,0]]},
+    "fase3-9": {"curva":"degrau","chaves":[[0,0],[20.5666666,1],[20.6333333,0]]},
+    "fase3-11": {"curva":"degrau","chaves":[[0,0],[20.6333333,1],[20.7,0]]},
+    "fase3-13": {"curva":"degrau","chaves":[[0,0],[20.7,1],[20.7666666,0]]},
+    "fase3-15": {"curva":"degrau","chaves":[[0,0],[20.7666666,1],[20.8333333,0]]},
+    "fase3-17": {"curva":"degrau","chaves":[[0,0],[20.8333333,1],[20.9,0]]},
+    "fase3-19": {"curva":"degrau","chaves":[[0,0],[20.9,1],[20.9666666,0]]},
+    "fase3-21": {"curva":"degrau","chaves":[[0,0],[20.9666666,1],[21.0333333,0]]},
+    "fase3-23": {"curva":"degrau","chaves":[[0,0],[21.0333333,1],[21.1,0]]},
+    "fase3-25": {"curva":"degrau","chaves":[[0,0],[21.1,1],[21.1666666,0]]},
+    "fase3-27": {"curva":"degrau","chaves":[[0,0],[21.1666666,1],[21.2333333,0]]},
+    "fase3-29": {"curva":"degrau","chaves":[[0,0],[21.2333333,1]]},
+    "centroX3": {"curva":"tangentes","chaves":[[0,-44.4730491,0],[20.2666666,-44.4730491,0],[21.8666666,-53,0]]},
+    "centroY3": {"curva":"tangentes","chaves":[[0,132.5392741,0],[20.2666666,132.5392741,27],[21.8333333,171,5]]},
+    "cx": {"curva":"linear","chaves":[[0,315],[15.0666666,315],[16.7,192],[18.0333333,73.5140155]]},
+    "cy": {"curva":"tangentes","chaves":[[0,695,0],[15.0666666,695,-146],[16.6,367,-174],[18.0333333,140.9684167,-122]]},
+    "dx": {"curva":"tangentes","chaves":[[0,-293,0],[17.9333333,-293,0],[19.0666666,-243,66],[20.2666666,-176.4533504,69]]},
+    "dy": {"curva":"tangentes","chaves":[[0,701,0],[17.1333333,701,0],[19.1333333,451,-185],[20.2666666,255.6128962,-137]]},
+    "terceira": {"curva":"degrau","chaves":[[0,0],[14.4666666,1],[18.0666666,0]]},
+    "quarta": {"curva":"degrau","chaves":[[0,0],[17.1,1],[20.3,0]]}
+  },
+  "relacoes": [],
+  "grupos": [
+    {
+      "id": "goticulas",
+      "camadas": [
+        {"arte":"gota","x":"baixaX","y":"baixaY","escala":0.53},
+        {"arte":"gota","x":"longeX","y":"longeY","escala":0.62},
+        {"arte":"gota","x":-302,"y":["baixaY",0.41,-393],"escala":0.42},
+        {"arte":"gota","x":126,"y":["longeY",1,-550],"escala":0.36}
+      ]
+    },
+    {
+      "id": "profundidade",
+      "camadas": [
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[-471,550],[-537,271,-402,-306,-471,-550]],"passo":132,"fase":["aoFundo",0.59,12],"tamanho":0.46,"orientar":false},
+          "alfa": 0.43
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[-410,550],[-476,271,-341,-306,-410,-550]],"passo":161,"fase":["aoFundo",0.72,40],"tamanho":0.51,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[-324,550],[-390,271,-255,-306,-324,-550]],"passo":182,"fase":["aoFundo",0.85,10],"tamanho":0.6,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[-258,550],[-324,271,-189,-306,-258,-550]],"passo":166,"fase":["aoFundo",0.98,72],"tamanho":0.65,"orientar":false},
+          "alfa": 0.43
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[-128,550],[-194,271,-59,-306,-128,-550]],"passo":198,"fase":["aoFundo",0.59,130],"tamanho":0.37,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[47,550],[-19,271,116,-306,47,-550]],"passo":217,"fase":["aoFundo",0.72,123],"tamanho":0.48,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[140,550],[74,271,209,-306,140,-550]],"passo":266,"fase":["aoFundo",0.85,55],"tamanho":0.44,"orientar":false},
+          "alfa": 0.43
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[260,550],[194,271,329,-306,260,-550]],"passo":215,"fase":["aoFundo",0.98,90],"tamanho":0.53,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[326,550],[260,271,395,-306,326,-550]],"passo":195,"fase":["aoFundo",0.59,132],"tamanho":0.56,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[413,550],[347,271,482,-306,413,-550]],"passo":166,"fase":["aoFundo",0.72,150],"tamanho":0.71,"orientar":false},
+          "alfa": 0.43
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[468,550],[402,271,537,-306,468,-550]],"passo":151,"fase":["aoFundo",0.85,72],"tamanho":0.43,"orientar":false},
+          "alfa": 0.29
+        }
+      ]
+    },
+    {
+      "id": "correntes",
+      "camadas": [
+        {
+          "arte": "seta-ar",
+          "percurso": {"pontos":[[-385,297],[-411,124,-359,-124,-385,-297]],"passo":249,"fase":["fluxo",1,18],"tamanho":0.92,"orientar":false},
+          "alfa": "ar"
+        },
+        {
+          "arte": "seta-ar",
+          "percurso": {"pontos":[[385,297],[359,124,411,-124,385,-297]],"passo":249,"fase":["fluxo",1,112],"tamanho":0.92,"orientar":false},
+          "alfa": "ar"
+        },
+        {
+          "arte": "seta-ar",
+          "percurso": {"pontos":[[0,297],[-26,124,26,-124,0,-297]],"passo":249,"fase":["fluxo",1,96],"tamanho":0.92,"orientar":false},
+          "alfa": "arcentro"
+        }
+      ]
+    },
+    {
+      "id": "dupla",
+      "camadas": [
+        {"arte":"rastro","x":"ax","y":"ay","escala":1,"alfa":"quedaInicial"},
+        {"arte":"rastro","x":"bx","y":"by","escala":1,"alfa":"quedaInicial"},
+        {"arte":"gota","x":"ax","y":"ay"},
+        {"arte":"gota","x":"bx","y":"by"},
+        {"arte":"foco","x":"ax","y":"ay","alfa":"atencao","giro":-64},
+        {"arte":"foco","x":"bx","y":"by","alfa":"atencao","giro":23}
+      ]
+    },
+    {
+      "id": "uniao1",
+      "camadas": [
+        {"arte":"juncao1-1","x":0,"y":0,"alfa":"fase1-1"},
+        {"arte":"juncao1-3","x":0,"y":0,"alfa":"fase1-3"},
+        {"arte":"juncao1-5","x":0,"y":0,"alfa":"fase1-5"},
+        {"arte":"juncao1-7","x":0,"y":0,"alfa":"fase1-7"},
+        {"arte":"juncao1-9","x":0,"y":0,"alfa":"fase1-9"},
+        {"arte":"juncao1-11","x":0,"y":0,"alfa":"fase1-11"},
+        {"arte":"juncao1-13","x":0,"y":0,"alfa":"fase1-13"},
+        {"arte":"juncao1-15","x":0,"y":0,"alfa":"fase1-15"},
+        {"arte":"juncao1-17","x":0,"y":0,"alfa":"fase1-17"},
+        {"arte":"juncao1-19","x":0,"y":0,"alfa":"fase1-19"},
+        {"arte":"juncao1-21","x":0,"y":0,"alfa":"fase1-21"},
+        {"arte":"juncao1-23","x":0,"y":0,"alfa":"fase1-23"},
+        {"arte":"juncao1-25","x":0,"y":0,"alfa":"fase1-25"},
+        {"arte":"juncao1-27","x":0,"y":0,"alfa":"fase1-27"},
+        {"arte":"rastro","x":0,"y":0,"escala":1.2599210498948732,"alfa":"queda"},
+        {"arte":"gota","x":0,"y":0,"alfa":"fase1-29","escala":1.25992105}
+      ]
+    },
+    {
+      "id": "uniao2",
+      "camadas": [
+        {"arte":"juncao2-1","x":0,"y":0,"alfa":"fase2-1"},
+        {"arte":"juncao2-3","x":0,"y":0,"alfa":"fase2-3"},
+        {"arte":"juncao2-5","x":0,"y":0,"alfa":"fase2-5"},
+        {"arte":"juncao2-7","x":0,"y":0,"alfa":"fase2-7"},
+        {"arte":"juncao2-9","x":0,"y":0,"alfa":"fase2-9"},
+        {"arte":"juncao2-11","x":0,"y":0,"alfa":"fase2-11"},
+        {"arte":"juncao2-13","x":0,"y":0,"alfa":"fase2-13"},
+        {"arte":"juncao2-15","x":0,"y":0,"alfa":"fase2-15"},
+        {"arte":"juncao2-17","x":0,"y":0,"alfa":"fase2-17"},
+        {"arte":"juncao2-19","x":0,"y":0,"alfa":"fase2-19"},
+        {"arte":"juncao2-21","x":0,"y":0,"alfa":"fase2-21"},
+        {"arte":"juncao2-23","x":0,"y":0,"alfa":"fase2-23"},
+        {"arte":"juncao2-25","x":0,"y":0,"alfa":"fase2-25"},
+        {"arte":"juncao2-27","x":0,"y":0,"alfa":"fase2-27"},
+        {"arte":"gota","x":0,"y":0,"alfa":"fase2-29","escala":1.41902184}
+      ]
+    },
+    {
+      "id": "uniao3",
+      "camadas": [
+        {"arte":"juncao3-1","x":0,"y":0,"alfa":"fase3-1"},
+        {"arte":"juncao3-3","x":0,"y":0,"alfa":"fase3-3"},
+        {"arte":"juncao3-5","x":0,"y":0,"alfa":"fase3-5"},
+        {"arte":"juncao3-7","x":0,"y":0,"alfa":"fase3-7"},
+        {"arte":"juncao3-9","x":0,"y":0,"alfa":"fase3-9"},
+        {"arte":"juncao3-11","x":0,"y":0,"alfa":"fase3-11"},
+        {"arte":"juncao3-13","x":0,"y":0,"alfa":"fase3-13"},
+        {"arte":"juncao3-15","x":0,"y":0,"alfa":"fase3-15"},
+        {"arte":"juncao3-17","x":0,"y":0,"alfa":"fase3-17"},
+        {"arte":"juncao3-19","x":0,"y":0,"alfa":"fase3-19"},
+        {"arte":"juncao3-21","x":0,"y":0,"alfa":"fase3-21"},
+        {"arte":"juncao3-23","x":0,"y":0,"alfa":"fase3-23"},
+        {"arte":"juncao3-25","x":0,"y":0,"alfa":"fase3-25"},
+        {"arte":"juncao3-27","x":0,"y":0,"alfa":"fase3-27"},
+        {"arte":"gota","x":0,"y":0,"alfa":"fase3-29","escala":1.56029457}
+      ]
+    },
+    {
+      "id": "ampliacao",
+      "camadas": [
+        {"arte":"fundo"},
+        {"grupo":"profundidade"},
+        {"grupo":"correntes","x":"brisa"},
+        {"grupo":"goticulas","x":0,"y":0,"alfa":"outros"},
+        {"grupo":"dupla","x":0,"y":0,"alfa":"inicio"},
+        {"arte":"gota","x":"cx","y":"cy","escala":0.95,"alfa":"terceira"},
+        {"arte":"gota","x":"dx","y":"dy","escala":0.98,"alfa":"quarta"},
+        {"grupo":"uniao1","x":"centroX1","y":"centroY1"},
+        {"grupo":"uniao2","x":"centroX2","y":"centroY2"},
+        {"grupo":"uniao3","x":"centroX3","y":"centroY3"},
+        {"arte":"subida","x":0,"y":373,"alfa":"legenda"}
+      ]
+    },
+    {"id":"detalhe","camadas":[{"arte":"lupa"},{"grupo":"ampliacao","x":0,"y":0,"recorte":"lente"}]},
+    {
+      "id": "geral",
+      "camadas": [
+        {"arte":"nuvem","x":"nuvemX","y":"nuvemY"},
+        {"grupo":"detalhe","x":"lenteX","y":"lenteY","escala":"zoom"},
+        {"arte":"aviso","x":540,"y":106}
+      ]
+    }
+  ],
+  "vista": "geral",
+  "conferencias": [
+    {"nome":"Eixo horizontal da união 1","soma":["centroX1"],"limites":[-0.01,0.01],"quadros":[330,331]},
+    {"nome":"Eixo vertical da união 1","soma":["centroY1"],"limites":[-218.01,-217.99],"quadros":[330,331]},
+    {"nome":"Eixo horizontal da união 2","soma":["centroX2"],"limites":[-33.947064938821136,-33.92706493882114],"quadros":[541,542]},
+    {"nome":"Eixo vertical da união 2","soma":["centroY2"],"limites":[29.689565598017165,29.709565598017168],"quadros":[541,542]},
+    {"nome":"Eixo horizontal da união 3","soma":["centroX3"],"limites":[-44.48304912349479,-44.46304912349479],"quadros":[608,609]},
+    {"nome":"Eixo vertical da união 3","soma":["centroY3"],"limites":[132.52927414806254,132.54927414806252],"quadros":[608,609]},
+    {
+      "nome": "Continuidade da gota principal",
+      "soma": [
+        "inicio",
+        "fase1-1",
+        "fase1-3",
+        "fase1-5",
+        "fase1-7",
+        "fase1-9",
+        "fase1-11",
+        "fase1-13",
+        "fase1-15",
+        "fase1-17",
+        "fase1-19",
+        "fase1-21",
+        "fase1-23",
+        "fase1-25",
+        "fase1-27",
+        "fase1-29",
+        "fase2-1",
+        "fase2-3",
+        "fase2-5",
+        "fase2-7",
+        "fase2-9",
+        "fase2-11",
+        "fase2-13",
+        "fase2-15",
+        "fase2-17",
+        "fase2-19",
+        "fase2-21",
+        "fase2-23",
+        "fase2-25",
+        "fase2-27",
+        "fase2-29",
+        "fase3-1",
+        "fase3-3",
+        "fase3-5",
+        "fase3-7",
+        "fase3-9",
+        "fase3-11",
+        "fase3-13",
+        "fase3-15",
+        "fase3-17",
+        "fase3-19",
+        "fase3-21",
+        "fase3-23",
+        "fase3-25",
+        "fase3-27",
+        "fase3-29"
+      ],
+      "limites": [1,1],
+      "quadros": [0,660]
+    },
+    {"nome":"Contato horizontal da dupla","soma":["bx",["ax",-1,0]],"limites":[199.999,200.001],"quadros":[330,331]},
+    {"nome":"Altura no encontro","soma":["by",["ay",-1,0]],"limites":[-0.001,0.001],"quadros":[330,331]},
+    {"nome":"Contato 2 em x","soma":["cx",["centroX1",-1,0]],"limites":[153.5130155363009,153.51501553630092],"quadros":[541,542]},
+    {"nome":"Contato 2 em y","soma":["cy",["centroY1",-1,0]],"limites":[158.967416679556,158.96941667955602],"quadros":[541,542]},
+    {"nome":"Contato 3 em x","soma":["dx",["centroX2",-1,0]],"limites":[-175.4543504214722,-175.4523504214722],"quadros":[608,609]},
+    {"nome":"Contato 3 em y","soma":["dy",["centroY2",-1,0]],"limites":[163.61189618142052,163.61389618142053],"quadros":[608,609]},
+    {"nome":"Subida das duas gotas com o ar","soma":["ay","by"],"limites":[-430,-120],"quadros":[250,266]},
+    {"nome":"Sem zoom na união nem no crescimento","soma":["zoom"],"limites":[1,1],"quadros":[86,660]}
+  ]
+}
