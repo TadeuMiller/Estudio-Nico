@@ -8,6 +8,7 @@ from . import desenho as d
 
 ROSTOS=json.loads(Path(__file__).with_name("expressoes.json").read_text("utf8"))
 SORRISO=(22,0,0,0,6.4)
+GANHO_ABERTURA=1.30
 
 @dataclass(frozen=True)
 class Estado:
@@ -55,6 +56,8 @@ def desenhar_boca(pose):
         d.arc(-w,canto,0,centro+curva,w,canto,4.8)
         return
 
+    # Escala só a abertura vertical, mantendo o ponto de apoio e a largura.
+    h *= GANHO_ABERTURA
     topo = centro-.45*h
     base = topo+h
     forma = sk.Path()

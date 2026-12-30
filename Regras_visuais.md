@@ -43,6 +43,7 @@ O vídeo continua sem faixa de áudio. Antes, o Nico mantinha o sorriso fechado 
 
 - Mostre a legenda inteira desde o primeiro quadro. As quebras de linha são gráficas e não criam pausas na fala.
 - O modelo estima o ritmo a partir das sílabas do português. A boca abre em “a”, se estreita em “i”, arredonda em “o” e “u” e pode fechar em “p”, “b” e “m”. A pontuação interna dá pequenas pausas. A leitura é aproximada, sem gravação de referência.
+- Na fala, a abertura vertical está 30% maior que na primeira versão aprovada. Preserve a largura de cada pose, o contorno do rosto e o sorriso de repouso.
 - Reserve pelo menos 18 quadros (0,60 s a 30 quadros por segundo) de sorriso fechado no fim de cada cartão. Uma frase curta pode acabar bem antes. Mantenha a legenda imóvel, com as mesmas palavras, até o próximo cartão.
 - Não marque movimentos de boca nos arquivos de tema. O modelo usa o texto e a duração já definidos. Não estique a fala só para ocupar o tempo do cartão.
 

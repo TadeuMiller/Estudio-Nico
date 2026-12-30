@@ -66,6 +66,35 @@ class Modelo(unittest.TestCase):
         self.assertGreater(pico('12')[1],0)
         self.assertEqual(articular('…',60).fim,0)
 
+    def test_abertura_vertical_preserva_contorno_e_repouso(self):
+        import skia as sk
+        from modelo import desenho,rosto
+        from modelo.fala_visual import VOGAIS
+
+        def limites(pose):
+            imagem=np.zeros((110,120,4),dtype=np.uint8)
+            tela=sk.Surface.MakeRasterDirect(sk.ImageInfo.MakeN32Premul(120,110),imagem,480)
+            cv=tela.getCanvas()
+            cv.translate(60,0)
+            with patch.object(desenho,'c',cv):
+                rosto.desenhar_boca(pose)
+            cv.flush()
+            y,x=np.nonzero(imagem[:,:,3])
+            return (x.min(),x.max(),y.min(),y.max())
+
+        for pose in (*VOGAIS.values(),SORRISO):
+            with patch.object(rosto,'GANHO_ABERTURA',1):
+                anterior=limites(pose)
+            atual=limites(pose)
+            if pose==SORRISO:
+                self.assertEqual(atual,anterior)
+                continue
+            self.assertEqual(atual[:2],anterior[:2])
+            self.assertGreater(atual[2],40)  # abaixo do nariz
+            self.assertLess(atual[3],92)     # acima do queixo
+            ganho=int(atual[3]-atual[2])-int(anterior[3]-anterior[2])
+            self.assertAlmostEqual(ganho,.30*pose[1],delta=2)
+
     def test_pontuacao_e_quebra(self):
         normal=articular('Vem cá',90)
         self.assertEqual(normal,articular('Vem|cá',90))
