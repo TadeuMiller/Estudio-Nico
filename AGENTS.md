@@ -2,6 +2,14 @@
 
 Estas instruções valem para todo o repositório do motor oficial v2. Consulte o [guia de uso](Guia_v2.md) e as [regras de composição para redes](Redes_v2.md). Preserve o motor antigo em `~/EstudioNico` e os episódios aprovados.
 
+## Atualização do GitHub
+
+Sempre que concluir uma melhoria ou correção no motor, rode as conferências aplicáveis, revise as alterações e faça o commit. Envie a mudança para a branch `main` do [Estúdio Nico no GitHub](https://github.com/TadeuMiller/Estudio-Nico) com `git push origin main`, sem esperar outro pedido do usuário.
+
+Escreva as mensagens dos commits em português brasileiro, de forma natural e direta. Diga o que mudou e, quando for útil, explique o motivo. Um exemplo é “Ajusta o gesto do Nico para a mão não cobrir o balão”.
+
+Confirme que o commit chegou ao GitHub e entregue o link ao usuário. Se o envio falhar, preserve o commit local, informe o que ficou pendente e não force o envio.
+
 ## Referência de qualidade
 
 Use [Como a chuva se forma?](exemplos/chuva_completa/) como referência. O episódio completo tem 89 segundos, 17 cenas e 32 cartões. Compare o [roteiro](exemplos/chuva_completa/roteiro.txt), o [plano](exemplos/chuva_completa/plano.json), os [desenhos](exemplos/chuva_completa/pecas.svg) e as [fontes](exemplos/chuva_completa/Fontes_e_licencas.txt).
