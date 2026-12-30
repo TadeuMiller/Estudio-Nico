@@ -1,0 +1,22 @@
+{
+  "familia": "espaco",
+  "alvos": {"sol":[194,1068],"lua":[516,1068],"terra":[866,1068],"local":[721,1068],"sombra":[640,1068],"moeda":[393,1000],"relogio":[827,1015],"oculos":[600,1060]},
+  "grupos": [
+    [["Ué, quem deu|uma mordida|no Sol?",4.2,"mordida sol","surpresa","sol"]],
+    [["Como acontece|um eclipse solar?",3.8,"eclipse solar","curiosidade","publico"]],
+    [["Eu sou o Nico!",2.6,"nico","convite","aceno"],["Tenho uma pista|aqui no bolso.",3.8,"pista bolso","curiosidade","olhar"]],
+    [["Imagine uma|moeda bem perto|do seu olho",4.8,"moeda perto","atencao","moeda"],["e um relógio|lá na parede.",3.6,"relógio","explicacao","relogio"]],
+    [["Se você alinhar|os dois,",3.2,"alinhar","atencao","moeda"],["a moedinha pode|esconder o|relógio inteiro!",5.2,"esconder inteiro","surpresa","relogio"]],
+    [["Agora troca a|moeda pela Lua",3.6,"moeda lua","explicacao","lua"],["e o relógio|pelo Sol.",3.2,"relógio sol","descoberta","sol"]],
+    [["O Sol é muito|maior que a Lua,",4.6,"sol maior","surpresa","sol"],["mas fica muito|mais longe.",3.2,"longe","atencao","sol"]],
+    [["Por isso, vistos|daqui da Terra,",4,"terra","explicacao","terra"],["os dois parecem|ter quase o|mesmo tamanho.",5.2,"mesmo tamanho","descoberta","olhar"]],
+    [["É na fase de|lua nova",3.6,"lua nova","atencao","lua"],["que a Lua passa|entre a Terra|e o Sol.",5.6,"entre terra sol","explicacao","lua"]],
+    [["O caminho da Lua|é inclinado.",3.6,"inclinado","curiosidade","lua"],["Quase sempre,|a sombra dela",3.4,"sombra","explicacao","sombra"],["passa acima|ou abaixo da Terra.",3.8,"acima abaixo","atencao","terra"]],
+    [["Quando essa|sombra atinge|a Terra,",4.2,"sombra terra","curiosidade","sombra"],["quem está nela|vê um eclipse solar.",4.4,"eclipse solar","descoberta","local"]],
+    [["Na faixa do|eclipse total,",3.2,"eclipse total","atencao","local"],["a Lua esconde|o disco inteiro|do Sol.",5.6,"lua inteiro sol","descoberta","local"]],
+    [["Perto da borda|da sombra,",3.2,"borda","explicacao","sombra"],["a Lua cobre|só um pedaço.",3.6,"pedaço","atencao","lua"],["Achamos|a mordida!",2.6,"mordida","descoberta","sol"]],
+    [["Só observe o Sol|com um adulto",4.2,"só adulto","atencao","publico"],["e óculos próprios|para eclipses.",4,"óculos próprios","explicacao","oculos"],["Óculos escuros|comuns não|protegem.",4.4,"não protegem","atencao","publico"]],
+    [["E se você afastar|a moeda do olho,",4.6,"afastar moeda","curiosidade","moeda"],["ela esconde|mais ou menos|do relógio?",4.6,"mais menos","duvida","publico"]],
+    [["Me conta nos|comentários",3,"comentários","convite","publico"],["e segue o Nico!",2.6,"segue nico","satisfacao","aceno"]]
+  ]
+}

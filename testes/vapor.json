@@ -1,0 +1,322 @@
+{
+ "familia": "maquinas",
+ "alvos": {
+  "trem": -72,
+  "gota": -78,
+  "fogo": -59,
+  "tubos": -73,
+  "cano": -53,
+  "cilindro": -89,
+  "valvula": -87,
+  "barra": -44,
+  "pino": -34,
+  "roda": -31
+ },
+ "grupos": [
+  [
+   [
+    "Piuí!",
+    2,
+    "piuí",
+    "surpresa",
+    "trem"
+   ],
+   [
+    "Tem água fervendo|puxando esse trem?",
+    4.4,
+    "água trem",
+    "curiosidade",
+    "trem"
+   ]
+  ],
+  [
+   [
+    "Como funciona|uma máquina|a vapor?",
+    4.4,
+    "máquina vapor",
+    "duvida",
+    "publico"
+   ]
+  ],
+  [
+   [
+    "Eu sou o Nico!",
+    2.6,
+    "nico",
+    "convite",
+    "aceno"
+   ],
+   [
+    "Vem seguir uma|gotinha de água",
+    3.8,
+    "gotinha água",
+    "alegre",
+    "gota"
+   ],
+   [
+    "dentro de uma|locomotiva.",
+    3,
+    "locomotiva",
+    "curiosidade",
+    "trem"
+   ]
+  ],
+  [
+   [
+    "Nossa gotinha|está na caldeira,",
+    3.8,
+    "caldeira",
+    "descoberta",
+    "gota"
+   ],
+   [
+    "um tanque|com água",
+    2.8,
+    "tanque",
+    "explicacao",
+    "olhar"
+   ],
+   [
+    "atravessado por|vários tubos.",
+    3.6,
+    "tubos",
+    "atencao",
+    "tubos"
+   ]
+  ],
+  [
+   [
+    "Na fornalha,|o carvão queima.",
+    3.6,
+    "carvão queima",
+    "surpresa",
+    "fogo"
+   ],
+   [
+    "Os gases quentes|passam pelos tubos",
+    4.2,
+    "gases quentes",
+    "atencao",
+    "tubos"
+   ],
+   [
+    "e aquecem a|água ao redor.",
+    3.6,
+    "aquecem água",
+    "explicacao",
+    "olhar"
+   ]
+  ],
+  [
+   [
+    "A água ferve",
+    2.6,
+    "ferve",
+    "curiosidade",
+    "gota"
+   ],
+   [
+    "e a nossa gotinha|vira vapor.",
+    3.8,
+    "vapor",
+    "descoberta",
+    "gota"
+   ]
+  ],
+  [
+   [
+    "Quando o|maquinista abre|a passagem,",
+    4.4,
+    "maquinista passagem",
+    "atencao",
+    "cano"
+   ],
+   [
+    "o vapor sob|pressão",
+    2.8,
+    "pressão",
+    "curiosidade",
+    "olhar"
+   ],
+   [
+    "corre por um cano|até o cilindro.",
+    4.2,
+    "cano cilindro",
+    "explicacao",
+    "cilindro"
+   ]
+  ],
+  [
+   [
+    "Dentro dele|fica o pistão,",
+    3.4,
+    "pistão",
+    "descoberta",
+    "cilindro"
+   ],
+   [
+    "um disco|que desliza",
+    2.8,
+    "disco desliza",
+    "atencao",
+    "olhar"
+   ],
+   [
+    "pra frente|e pra trás.",
+    3.2,
+    "frente trás",
+    "alegre",
+    "cilindro"
+   ]
+  ],
+  [
+   [
+    "O vapor entra|de um lado",
+    3.6,
+    "entra",
+    "atencao",
+    "cilindro"
+   ],
+   [
+    "e empurra|o pistão.",
+    3.2,
+    "empurra",
+    "descoberta",
+    "cilindro"
+   ],
+   [
+    "Mas como|o pistão volta?",
+    3.8,
+    "volta",
+    "duvida",
+    "publico"
+   ]
+  ],
+  [
+   [
+    "Uma válvula|abre uma saída",
+    4,
+    "válvula saída",
+    "curiosidade",
+    "valvula"
+   ],
+   [
+    "pro vapor que|acabou de|empurrar o pistão.",
+    5.4,
+    "vapor pistão",
+    "atencao",
+    "valvula"
+   ]
+  ],
+  [
+   [
+    "Agora entra vapor|do outro lado,",
+    4.4,
+    "outro lado",
+    "surpresa",
+    "cilindro"
+   ],
+   [
+    "e o pistão|volta!",
+    3.4,
+    "volta",
+    "descoberta",
+    "cilindro"
+   ]
+  ],
+  [
+   [
+    "Repara na|barra de metal",
+    3.4,
+    "barra metal",
+    "atencao",
+    "barra"
+   ],
+   [
+    "presa a um pino",
+    2.8,
+    "pino",
+    "explicacao",
+    "pino"
+   ],
+   [
+    "fora do centro|da roda.",
+    3.4,
+    "fora centro",
+    "curiosidade",
+    "pino"
+   ]
+  ],
+  [
+   [
+    "Quando o pistão|vai e volta,",
+    3.8,
+    "vai volta",
+    "explicacao",
+    "cilindro"
+   ],
+   [
+    "a barra empurra|e puxa esse pino.",
+    4.4,
+    "empurra puxa",
+    "atencao",
+    "barra"
+   ]
+  ],
+  [
+   [
+    "O pino dá voltas,",
+    2.8,
+    "pino",
+    "explicacao",
+    "pino"
+   ],
+   [
+    "a roda gira",
+    2.4,
+    "roda gira",
+    "alegre",
+    "roda"
+   ],
+   [
+    "e o trem|avança!",
+    3.2,
+    "trem avança",
+    "descoberta",
+    "trem"
+   ]
+  ],
+  [
+   [
+    "E se a barra|empurrasse bem|no centro da roda,",
+    6.4,
+    "centro",
+    "curiosidade",
+    "roda"
+   ],
+   [
+    "será que|ela giraria?",
+    4.2,
+    "giraria",
+    "duvida",
+    "publico"
+   ]
+  ],
+  [
+   [
+    "Me conta|seu palpite",
+    3,
+    "palpite",
+    "convite",
+    "publico"
+   ],
+   [
+    "e segue o Nico!",
+    3.4,
+    "segue nico",
+    "satisfacao",
+    "aceno"
+   ]
+  ]
+ ]
+}
