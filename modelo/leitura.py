@@ -70,7 +70,8 @@ class Instante:
     leitura: float
 
 class Plano:
-    def __init__(self,falas,grupos,alvos,familia=None,*,limite_cps=9):
+    def __init__(self,falas,grupos,alvos,familia=None,*,limite_cps=9,versao=1):
+        self.versao=versao
         exigir(limite_cps in (9,10),"Ritmo de leitura inválido")
         self.familia=escolher(familia)
         exigir(len(falas)==len(grupos)>0,"Número de falas diferente do roteiro")
@@ -80,8 +81,17 @@ class Plano:
             if isinstance(pos,(list,tuple)):
                 x,y=pos
                 exigir(0<=x<=W and 0<=y<FIM_DA_CENA,f'Alvo fora da cena {nome}')
-                x,y=mundo(x,y)
-                ang=max(-89,min(-29,degrees(atan2(y-OMBRO_Y,x-OMBRO_X))))
+                if versao==2:
+                    from .layout import PALCO,APRESENTADOR
+                    px,py,_,h,z=PALCO
+                    exigir(y<h,'Alvo abaixo da área útil do desenho')
+                    x,y=px+z*x,py+z*y
+                    nx,ny,nz=APRESENTADOR
+                    ox,oy=nx+67*nz,ny+127*nz
+                else:
+                    x,y=mundo(x,y)
+                    ox,oy=OMBRO_X,OMBRO_Y
+                ang=max(-89,min(-29,degrees(atan2(y-oy,x-ox))))
             else:
                 ang=float(pos)
             exigir(-90<=ang<=-25,f'Ângulo inseguro para o gesto em {nome}')
@@ -104,7 +114,11 @@ class Plano:
                 frames=round(seg*FPS)
                 exigir(len(limpo)*FPS<=limite_cps*frames,msg+f' — leitura acima de {limite_cps} caracteres/s')
                 exigir(len(linhas)<=3 and all(l and l.strip()==l for l in linhas),msg+' — linhas')
-                exigir(len(limpo.split())<=10 and tamanho(texto)>=65,msg+' — reduza a linha')
+                if versao==2:
+                    from .redes import compor
+                    compor(texto)
+                else:
+                    exigir(len(limpo.split())<=10 and tamanho(texto)>=65,msg+' — reduza a linha')
                 exigir(rosto in ROSTOS,msg+' — expressão desconhecida')
                 exigir(alvo in self.alvos or alvo in ('aceno','olhar','publico'),msg+' — alvo ausente')
                 chaves=destaques.casefold().split()
@@ -175,10 +189,24 @@ def atuar(plano,inst):
         dir=misturar(dir,(22,-43,0),pausa)
     if aceno:
         dir=misturar(dir,(-12,-41+11*sin(9*dt),0),pausa)
+    if plano.versao==2:
+        # Dobra o cotovelo para manter a mão ao lado do balão.
+        if levantar or aceno:
+            # O antebraço gira antes de abrir o ombro e estender o dedo.
+            ombro=relaxar+(88-relaxar)*step(0,.34,pausa)
+            ombro+=(41+2*sin(3*t)-88)*step(.59,1,pausa)
+            ponta=(-73+2*sin(4*t)) if levantar else (-69+9*sin(9*dt))
+            angulo=relaxar-7+(ponta-relaxar+7)*pausa
+            dir=(ombro,angulo-ombro,step(.75,1,pausa) if levantar else 0)
+        elif pergunta:
+            dir=misturar((relaxar,-7,0),(46,-45,0),pausa)
     return estado,olhar,(esq,dir)
 
 
 def nico_legenda(cv,plano,inst):
+    if plano.versao==2:
+        from .redes import apresentar
+        return apresentar(cv,plano,inst)
     t=inst.t
     d.c=cv
     cv.drawOval(sk.Rect.MakeXYWH(24,1804,345,72),d.paint("101b36",0,.36))
@@ -227,7 +255,11 @@ def conferir(plano):
                f'Pausa de leitura insuficiente no cartão {i+1}')
         exigir(i in falados or not any(c.isalnum() for c in texto),
                f'Falta articulação no cartão {i+1}')
+    medir=tamanho
+    if plano.versao==2:
+        from .redes import compor
+        medir=lambda frase:compor(frase)[0]
     return dict(cenas=len(plano.falas),telas=len(plano.cartoes),quadros=plano.total,
                 segundos=plano.total/FPS,palavras=len(' '.join(plano.falas).split()),
-                menor_fonte=min(tamanho(c[2]) for c in plano.cartoes),
+                menor_fonte=min(medir(c[2]) for c in plano.cartoes),
                 max_caracteres_s=round(max(len(c[2])/(c[1]-c[0]) for c in plano.cartoes),2))

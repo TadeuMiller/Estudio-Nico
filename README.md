@@ -1,6 +1,18 @@
-# Estúdio Nico • Modelo visual comum
+# Estúdio Nico • Motor oficial v2
 
-[Leitor de planos v1](Plano_de_cena.md) · [Guia Tema novo](Tema_novo.md) · [Regras visuais](Regras_visuais.md) · [Cenários](Cenarios.png)
+[Guia rápido](Guia_v2.md) · [Episódio da chuva](exemplos/chuva_completa) · [Composição e margens](Redes_v2.md) · [Regras visuais](Regras_visuais.md)
+
+Para produzir a chuva no Ubuntu deste computador, execute
+
+```bash
+~/nico chuva
+```
+
+O comando produz dois vídeos, capa, textos, legendas e ZIP a partir do plano e da arte aprovados. A preparação de um tema novo começa com a pergunta no chat. O programa executa o plano localmente.
+
+## Arquivo da versão 1
+
+[Leitor de planos v1](Plano_de_cena.md) · [Guia anterior](Tema_novo.md) · [Cenários](Cenarios.png)
 
 O modelo independente aplica o mesmo padrão à prévia em PNG e à geração de quadros de vídeo. O projeto original em `~/EstudioNico` e o comando antigo `./nico` permanecem inalterados. As bibliotecas instaladas no ambiente Python do computador foram reutilizadas.
 
@@ -17,7 +29,7 @@ O módulo calcula as tangentes comuns externas aos discos do Sol e da Lua. Verif
 
 A máquina usa o arquivo de desenho `temas/vapor/caldeira.svg`. Na extração foram conferidos o comprimento da biela e a distância entre a haste e o pistão. O arquivo contém os vetores de uma única posição. A verificação local do arquivo usa sua soma SHA-256. Não há cópia do apresentador, do cenário da oficina ou do motor anterior no SVG.
 
-## Como funciona
+## Como funciona a versão 1
 
 `modelo/layout.py` é a fonte das dimensões. A prancheta lógica da cena continua com 1080 × 1460 unidades. A transformação comum reduz a cena para 81% e a centraliza sobre a área do apresentador. A altura do Nico passa de escala 0,57 para 1,105. A caixa de legenda mede 624 × 386 px. A largura da fonte pode ser ajustada em até 9% para manter pelo menos 65 px de altura nominal. O texto e os tempos aprovados são preservados.
 
@@ -32,7 +44,7 @@ A máquina usa o arquivo de desenho `temas/vapor/caldeira.svg`. Na extração fo
 A execução foi verificada usando o Python já instalado no ambiente virtual do Estúdio Nico, com skia-python 144.1, NumPy 2.4.6 e as bibliotecas locais Cairo, librsvg e GObject. FFmpeg e FFprobe são necessários para a etapa de vídeo. Montserrat Bold acompanha o modelo.
 
 ```bash
-cd "$HOME/Estudio-Nico"
+cd "$(dirname "$(readlink -f ~/nico)")"
 PY_NICO="$HOME/EstudioNico/.venv/bin/python"
 "$PY_NICO" -I -B previa.py
 "$PY_NICO" -I -B mostruario.py

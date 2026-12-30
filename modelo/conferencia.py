@@ -6,10 +6,13 @@ import numpy as np
 from . import desenho as d, gestos
 from .leitura import exigir, atuar, nico_legenda
 from .tempo import FPS
-from .layout import NICO_X,NICO_Y,NICO_Z,BASE_CENA,CAIXA,RECORTE
+from .layout import NICO_X,NICO_Y,NICO_Z,BASE_CENA,CAIXA,RECORTE,RECORTE_BALAO
 
 
 def limites_nico(plano):
+    if plano.versao==2:
+        from .redes import limites
+        return limites(plano)
     # Desenha apenas o personagem na margem, sem produzir cenas ou arquivos.
     a=np.zeros((790,500,4),dtype=np.uint8)
     surf=sk.Surface.MakeRasterDirect(sk.ImageInfo.MakeN32Premul(500,790),a,500*4)
@@ -32,15 +35,19 @@ def limites_nico(plano):
     return limites
 
 
-def referencia(plano,indice):
+def referencia(plano,indice,n=None):
     # Apenas o texto e o fundo azul. O braço do personagem fica fora desta caixa.
-    x,y0,w,h=RECORTE
+    x,y0,w,h=RECORTE_BALAO if plano.versao==2 else RECORTE
     buf=np.zeros((h,w,4),np.uint8)
     info=sk.ImageInfo.Make(w,h,sk.kBGRA_8888_ColorType,sk.kPremul_AlphaType)
     surf=sk.Surface.MakeRasterDirect(info,buf,w*4)
     cv=surf.getCanvas()
     cv.translate(-x,-y0)
-    nico_legenda(cv,plano,plano.instante(plano.marcos[indice]))
+    if plano.versao==2:
+        from .redes import balao
+        balao(cv,plano,plano.instante(n))
+    else:
+        nico_legenda(cv,plano,plano.instante(plano.marcos[indice]))
     cv.flush()
     y=buf[:,:,0]*.0722+buf[:,:,1]*.7152+buf[:,:,2]*.2126
     return y.reshape(h//4,4,w//4,4).mean(axis=(1,3)).astype(np.int16).ravel()
@@ -48,7 +55,7 @@ def referencia(plano,indice):
 
 def conferir_legendas(arq,plano):
     """Compara a região da legenda no vídeo decodificado com cada tela esperada."""
-    x0,y0,w,h=RECORTE
+    x0,y0,w,h=RECORTE_BALAO if plano.versao==2 else RECORTE
     tam=(w//4)*(h//4)
     cmd=['ffmpeg','-nostdin','-xerror','-v','error','-i',str(Path(arq)),
          '-vf',f'crop={w}:{h}:{x0}:{y0},scale={w//4}:{h//4}:flags=area,format=gray',
@@ -57,9 +64,10 @@ def conferir_legendas(arq,plano):
     with sp.Popen(cmd,stdout=sp.PIPE) as proc:
         try:
             for i,(a,b,texto,*_) in enumerate(plano.cartoes):
-                alvo=referencia(plano,i)
-                exigir(alvo.max()-alvo.min()>100,'Legenda sem contraste')
                 for n in range(round(a*FPS),round(b*FPS)):
+                    if plano.versao==2 or n==plano.marcos[i]:
+                        alvo=referencia(plano,i,n)
+                        exigir(alvo.max()-alvo.min()>100,'Legenda sem contraste')
                     dados=proc.stdout.read(tam)
                     exigir(len(dados)==tam,'O arquivo terminou antes das legendas')
                     tela=np.frombuffer(dados,np.uint8)

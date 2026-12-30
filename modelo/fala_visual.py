@@ -63,24 +63,27 @@ def _silabas(palavra):
 
 def _eventos(texto):
     texto = unicodedata.normalize('NFC',texto.casefold().replace('|',' '))
-    texto = re.sub('[0-9]',lambda m:' '+DIGITOS[int(m[0])]+' ',texto)
     pausa = 0
     falou = False
-    for token in re.findall(r'[^\W_]+|[,;:.!?…—]+',texto):
-        if not token[0].isalnum():
-            pausa = .20 if any(c in token for c in '.!?…') else .13
-            continue
-        if pausa and falou:
-            yield SORRISO, SORRISO, pausa
-        pausa = 0
-        yield from _silabas(token)
-        falou = True
+    for i, bloco in enumerate(texto.split()):
+        bloco = re.sub('[0-9]',lambda m:' '+DIGITOS[int(m[0])]+' ',bloco)
+        for token in re.findall(r'[^\W_]+|[,;:.!?…—]+',bloco):
+            if not token[0].isalnum():
+                pausa = .20 if any(c in token for c in '.!?…') else .13
+                continue
+            if pausa and falou:
+                yield SORRISO, SORRISO, pausa, None
+            pausa = 0
+            for inicio,pose,duracao in _silabas(token):
+                yield inicio,pose,duracao,i
+            falou = True
 
 
 @dataclass(frozen=True)
 class Articulacao:
     quadros: tuple
     poses: tuple
+    palavras: tuple = ()  # (índice impresso, primeiro quadro, fim exclusivo)
 
     @property
     def fim(self):
@@ -107,15 +110,18 @@ def articular(texto, total):
     duracao = min(round(tempo*FPS),total-pausa-2)
     chaves = {0:SORRISO}
     t = 0
-    for inicio, pose, dur in eventos:
+    intervalos = {}
+    for inicio, pose, dur, i in eventos:
         a = 2+round(t/tempo*duracao)
         t += dur
         b = 2+round(t/tempo*duracao)
         if inicio == SORRISO:
             chaves[a] = chaves[b-1] = SORRISO
         else:
+            intervalos.setdefault(i,[a,b])[1] = b
             chaves[a] = inicio
             chaves[round((a+b)/2)] = pose
     chaves[duracao+2] = SORRISO
     tempos = tuple(sorted(chaves))
-    return Articulacao(tempos,tuple(chaves[n] for n in tempos))
+    return Articulacao(tempos,tuple(chaves[n] for n in tempos),
+                       tuple((i,a,b) for i,(a,b) in intervalos.items()))

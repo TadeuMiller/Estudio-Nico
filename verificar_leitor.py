@@ -95,6 +95,107 @@ class Entrada(unittest.TestCase):
         self.assertTrue(np.array_equal(aberta[:,430:],fechada[:,430:]))
         self.assertTrue(np.array_equal(aberta[1420:1740,460:1020],pausa[1420:1740,460:1020]))
 
+    def test_balao_v2_mesmo_relogio_e_posicoes(self):
+        import numpy as np
+        from modelo.redes import compor, acender, limites, borda, deslocamento
+        from modelo.fala_visual import articular
+        from modelo.rosto import SORRISO
+        self.dados['versao']=2
+        p=self.carregar().plano
+        limites(p)
+        self.assertEqual(len({borda(t) for t in ('O quê?', 'Olha!', 'Aqui.')}),3)
+        self.assertGreater(deslocamento(0)-deslocamento(.17),13)
+        self.assertLess(abs(deslocamento(1)),3)
+        fala=p.articulacoes[0]
+        for i,a,b in fala.palavras:
+            self.assertEqual(acender(fala,(a+b)//2),(i,1))
+            self.assertTrue(any(fala.boca(n)!=SORRISO for n in range(a,b)))
+        self.assertEqual(acender(fala,fala.fim),(None,0))
+        self.assertEqual(fala.boca(fala.fim),SORRISO)
+        self.assertEqual([i for i,_,_ in articular('Vai, vai! 12.',120).palavras],[0,1,2])
+        for texto in ('Já!', 'Olhe aqui.', 'Olha só|que legal!', 'A água dessa|poça pode|virar chuva?'):
+            tam,celulas=compor(texto)
+            for i,(_,x,y,l) in enumerate(celulas):
+                self.assertLess(abs(x)+l*.53,248)
+                if i and celulas[i-1][2]==y:
+                    self.assertGreater(x-l*.53,celulas[i-1][1]+.53*celulas[i-1][3])
+        # O pulinho é comum a todas as letras. Só muda um bloco quando se
+        # acende uma única palavra, mesmo se o movimento do balão for suspenso.
+        from unittest.mock import patch
+        l=self.carregar()
+        with patch('modelo.redes.deslocamento',return_value=0):
+            a,b=fala.palavras[0][1:]
+            n=(a+b)//2
+            def pixels():
+                return np.frombuffer(quadro(l.plano,l,n),np.uint8).reshape(1920,1080,4)
+            aceso=pixels()
+            with patch('modelo.redes.acender',return_value=(None,0)):
+                ref=pixels()
+            _,celulas=compor('Olhe aqui.')
+            from modelo.redes import X,Y
+            corte=round(X+celulas[1][1]-celulas[1][3]*.53)
+            self.assertTrue(np.array_equal(aceso[Y-100:Y+100,corte:],ref[Y-100:Y+100,corte:]))
+            self.assertFalse(np.array_equal(aceso[Y-100:Y+100,:corte],ref[Y-100:Y+100,:corte]))
+
+    def test_reprova_desenho_pequeno_ou_baixo(self):
+        self.dados['versao']=2
+        self.item.update(x=384,y=432)
+        for escala in (1,11,12.5):
+            self.item['escala']=escala
+            with self.assertRaisesRegex(ValueError,'Desenho pequeno'):
+                self.carregar().validar()
+        self.item['escala']=14
+        self.assertEqual(self.carregar().validar()['cartoes_medidos'],1)
+
+    def test_fundo_rotulo_e_lupa_vazia_nao_aprovam(self):
+        self.dados.update(versao=2,paisagem='amplo')
+        grande=dict(arte='bola',x=384,y=432,escala=14)
+        self.dados['grupos'].insert(0,dict(id='amplo',camadas=[grande]))
+        camadas=self.dados['grupos'][1]['camadas']
+        camadas.append(dict(rotulo='GRANDE',x=390,y=690,tamanho=160))
+        camadas.append(dict(grupo='amplo'))
+        for papel in ('apoio','rotulo','instrumento'):
+            camadas[-1]['papel']=papel
+            with self.assertRaisesRegex(ValueError,'Desenho pequeno'):
+                self.carregar().validar()
+
+    def test_um_cartao_ruim_reprova_toda_a_cena(self):
+        self.dados.update(versao=2)
+        self.cartao['quadros']=60
+        self.cena['cartoes'].append(self.cartao.copy())
+        self.cena['texto']='Olhe aqui. Olhe aqui.'
+        self.dados['trilhas']['tamanho']=dict(curva='degrau',chaves=[[0,14],[2,1]])
+        self.item.update(x=384,y=432,escala='tamanho')
+        with self.assertRaisesRegex(ValueError,'cartão 2'):
+            self.carregar().validar()
+
+    def test_efeitos_invalidos_ou_fora_da_cena(self):
+        self.dados['versao']=2
+        for s in [dict(tipo='voz',quadro=3),dict(tipo='gota',quadro=59),
+                  dict(tipo='apito',quadro=12,ganho=1),dict(tipo='pulo',quadro=-3),
+                  dict(tipo='gota',quadro=2,arquivo='a.wav')]:
+            self.dados['sons']=[s]
+            with self.assertRaises(ValueError): self.carregar()
+        self.dados['versao']=1
+        with self.assertRaises(ValueError): self.carregar()
+
+    def test_exportacao_dupla_e_sem_voz(self):
+        from modelo.producao import exportar, verificar_mp4
+        import subprocess as sp
+        self.item.update(x=384,y=432,escala=14)
+        self.dados.update(versao=2,sons=[dict(tipo='gota',quadro=12),dict(tipo='apito',quadro=32)])
+        l=self.carregar()
+        sonoro,mudo=self.pasta/'som.mp4',self.pasta/'mudo.mp4'
+        with self.assertRaises(ValueError): exportar(l.plano,l,sonoro,sem_som=sonoro)
+        exportar(l.plano,l,sonoro,sem_som=mudo)
+        with self.assertRaises(ValueError): verificar_mp4(sonoro,l.plano,com_som=False)
+        with self.assertRaises(ValueError): verificar_mp4(mudo,l.plano,com_som=True)
+        def video(arquivo):
+            return sp.check_output(['ffmpeg','-v','error','-i',str(arquivo),
+                                    '-map','0:v:0','-c','copy','-f','hash','pipe:1'])
+        self.assertEqual(video(sonoro),video(mudo))
+        with self.assertRaisesRegex(ValueError,'já existe'):exportar(l.plano,l,sonoro)
+
     def test_arte_ativa_ou_externa(self):
         for trecho in ['<script/>','<use href="https://invalid/"/>','<g onclick="x"/>',
                        '<path fill="url(file:///x)"/>','<foreignObject/>']:

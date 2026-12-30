@@ -1,0 +1,156 @@
+{
+  "versao": 2,
+  "titulo": "Como a chuva se forma? · A poça",
+  "familia": "natureza",
+  "arte": "pecas.svg",
+  "nota": "Abertura de 15 s, três falas aprovadas, sem cortes. Gotas ampliadas e tempo de secagem acelerado. O vapor é invisível. As faixas douradas representam os raios do Sol.",
+  "alvos": {
+    "sol": [465,342],
+    "poca": [334,773],
+    "ar": [202,439],
+    "frio": [518,435],
+    "nuvem": [384,331],
+    "lupa": [372,457],
+    "gotas": [359,517],
+    "solo": [340,785]
+  },
+  "cenas": [
+    {
+      "id": "pergunta",
+      "objetivo": "Ligar a gota de chuva à água da poça.",
+      "texto": "A água dessa poça pode virar chuva?",
+      "cartoes": [{"texto":"A água dessa|poça pode|virar chuva?","quadros":126,"rosto":"curiosidade","alvo":"publico","destaque":""}]
+    },
+    {
+      "id": "convite",
+      "objetivo": "Nico acena e convida a observar o céu.",
+      "texto": "Eu sou o Nico! Vem descobrir!",
+      "cartoes": [
+        {"texto":"Eu sou|o Nico!","quadros":63,"rosto":"alegre","alvo":"aceno","destaque":""},
+        {"texto":"Vem|descobrir!","quadros":66,"rosto":"descoberta","alvo":"sol","destaque":""}
+      ]
+    },
+    {
+      "id": "calor",
+      "objetivo": "Mostrar a luz chegando à água e a poça encolhendo ao longo do tempo.",
+      "texto": "O Sol aquece a poça. Parte da água vira vapor.",
+      "cartoes": [
+        {"texto":"O Sol aquece|a poça.","quadros":84,"rosto":"explicacao","alvo":"sol","destaque":""},
+        {"texto":"Parte da água|vira vapor.","quadros":111,"rosto":"satisfacao","alvo":"poca","destaque":""}
+      ]
+    }
+  ],
+  "sons": [
+    {"quadro":23,"tipo":"gota","ganho":0.225},
+    {"quadro":55,"tipo":"gota","ganho":0.09},
+    {"quadro":100,"tipo":"gota","ganho":0.155},
+    {"quadro":194,"tipo":"apito","ganho":0.077}
+  ],
+  "trilhas": {
+    "queda": {"curva":"tangentes","chaves":[[0,463,150],[0.76,792,661]]},
+    "gota": {"curva":"suave","chaves":[[0,1.35],[0.53,1.08],[0.84,0.05]]},
+    "vis": {"curva":"suave","chaves":[[0,1],[0.68,1],[0.81,0]]},
+    "impulso": {"curva":"suave","chaves":[[0,0],[0.74,0],[0.85,1],[1.76,1],[1.96,0]]},
+    "coroa": {"curva":"suave","chaves":[[0,0.05],[0.65,0.05],[1.05,1.06],[1.68,0.03]]},
+    "fimSalto": {"curva":"suave","chaves":[[0,0],[0.65,0],[0.76,1],[1.4,1],[1.63,0]]},
+    "arco": {"curva":"tangentes","chaves":[[0,0,0],[0.74,0,0],[1.23,1,0],[1.86,0,-3]]},
+    "abrir": {"curva":"suave","chaves":[[0,0],[0.72,0],[1.9,1]]},
+    "ultimoPingo": {"curva":"linear","chaves":[[0,340],[2.42,388],[2.86,530],[3.34,790]]},
+    "final": {"curva":"suave","chaves":[[0,0],[2.33,0],[2.64,1],[3.25,1],[3.42,0]]},
+    "nivel": {"curva":"suave","chaves":[[0,1],[11.31,1],[15,0.62]]},
+    "nuvemX": {"curva":"suave","chaves":[[0,387],[4,374],[5.4,385],[8.5,168],[12,162],[15,182]]},
+    "nuvemY": {"curva":"suave","chaves":[[0,272],[3.2,279],[5.9,274],[8.4,226],[15,196]]},
+    "fofa": {"curva":"suave","chaves":[[0,0.552],[2,0.564],[5.47,0.558],[8.88,0.234],[15,0.211]]},
+    "solX": {"curva":"suave","chaves":[[0,420],[5.2,415],[8.07,494],[11.4,461],[15,461]]},
+    "solY": {"curva":"suave","chaves":[[0,289],[5.8,293],[8.3,264],[11.37,281],[15,274]]},
+    "calor": {"curva":"suave","chaves":[[0,0.82],[5.3,0.82],[8.18,1.49],[9.7,1.42],[11.36,1.54],[13.1,1.47],[15,1.5]]},
+    "luz": {"curva":"suave","chaves":[[0,0],[8.55,0],[9.73,1],[11.3,0.86],[12.8,1],[14.1,0.77],[15,0.97]]},
+    "brilha": {
+      "curva": "suave",
+      "chaves": [
+        [0,0.1],
+        [0.82,0.68],
+        [2.6,0.06],
+        [3.58,0.76],
+        [5.55,0.24],
+        [7.2,0.64],
+        [8.8,0.42],
+        [10.6,0.99],
+        [12.1,0.46],
+        [13.3,0.93],
+        [14.5,0.51],
+        [15,0.55]
+      ]
+    },
+    "tarde": {"curva":"suave","chaves":[[0,0],[9,0],[10.6,1],[12,0.75],[13.52,1],[15,0.55]]},
+    "raio1": {"curva":"suave","chaves":[[0,0.04],[0.69,0.04],[2.13,1.05]]},
+    "pulso1": {"curva":"suave","chaves":[[0,0],[0.69,0],[0.97,0.94],[2.1399999999999997,0]]},
+    "raio2": {"curva":"suave","chaves":[[0,0.04],[1.14,0.04],[2.58,1.05]]},
+    "pulso2": {"curva":"suave","chaves":[[0,0],[1.14,0],[1.42,0.94],[2.59,0]]},
+    "raio3": {"curva":"suave","chaves":[[0,0.04],[1.84,0.04],[3.2800000000000002,1.05]]},
+    "pulso3": {"curva":"suave","chaves":[[0,0],[1.84,0],[2.12,0.94],[3.29,0]]},
+    "raio4": {"curva":"suave","chaves":[[0,0.04],[3.32,0.04],[4.76,0.7454999999999999]]},
+    "pulso4": {"curva":"suave","chaves":[[0,0],[3.32,0],[3.5999999999999996,0.94],[4.77,0]]},
+    "raio5": {"curva":"suave","chaves":[[0,0.04],[3.76,0.04],[5.199999999999999,0.7454999999999999]]},
+    "pulso5": {"curva":"suave","chaves":[[0,0],[3.76,0],[4.04,0.94],[5.21,0]]}
+  },
+  "relacoes": [],
+  "grupos": [
+    {
+      "id": "fundo",
+      "camadas": [
+        {"arte":"vale","x":0,"y":232},
+        {"arte":"longe","x":["tempo",8,-10],"y":180,"escala":0.78,"alfa":0.28},
+        {"arte":"longe","x":["tempo",-7,1030],"y":176,"escala":0.85,"alfa":0.28},
+        {"arte":"longe","x":["tempo",-4,770],"y":95,"escala":0.29,"alfa":0.28},
+        {"arte":"soloPe","x":0,"y":0}
+      ]
+    },
+    {
+      "id": "lago",
+      "camadas": [
+        {"arte":"poca","x":0,"y":0},
+        {"arte":"brilho","x":-301,"y":-3,"escala":"brilha"},
+        {"arte":"brilho","x":260,"y":14,"escala":["brilha",-0.7,0.95]}
+      ]
+    },
+    {"id":"astro","camadas":[{"arte":"raios","x":0,"y":0,"giro":["tempo",12,-23]},{"arte":"sol","x":0,"y":0}]},
+    {
+      "id": "faiscas",
+      "camadas": [{"arte":"estrela","x":-224,"y":-29,"escala":"brilha"},{"arte":"estrela","x":149,"y":10,"escala":["brilha",-0.65,1.11]}]
+    },
+    {
+      "id": "foco",
+      "camadas": [
+        {"grupo":"lago","x":332,"y":791,"escala":["nivel",0.68,0]},
+        {"arte":"feixe","x":"solX","y":"solY","alfa":"luz","escala":1.73},
+        {"grupo":"astro","x":"solX","y":"solY","escala":"calor"},
+        {"arte":"nuvem","x":"nuvemX","y":"nuvemY","escala":"fofa"},
+        {"arte":"onda","x":345,"y":793,"escala":["raio1",0.79,0],"alfa":"pulso1"},
+        {"arte":"onda","x":345,"y":793,"escala":["raio2",0.79,0],"alfa":"pulso2"},
+        {"arte":"onda","x":331,"y":793,"escala":["raio3",0.79,0],"alfa":"pulso3"},
+        {"arte":"onda","x":307,"y":793,"escala":["raio4",0.79,0],"alfa":"pulso4"},
+        {"arte":"onda","x":307,"y":793,"escala":["raio5",0.79,0],"alfa":"pulso5"},
+        {"arte":"gota","x":351,"y":"queda","escala":"gota","alfa":"vis"},
+        {"arte":"velo","x":351,"y":"queda","escala":"gota","alfa":"vis"},
+        {"arte":"salto","x":351,"y":791,"alfa":"fimSalto","escala":["coroa",1.21,0]},
+        {"arte":"gota","x":["abrir",-236.08,351],"y":["arco",-258.72,789],"escala":0.21,"alfa":"impulso"},
+        {"arte":"gota","x":["abrir",290.56,351],"y":["arco",-183.48000000000002,789],"escala":0.17,"alfa":"impulso"},
+        {"arte":"gota","x":["abrir",-136.20000000000002,351],"y":["arco",-304.92,789],"escala":0.146,"alfa":"impulso"},
+        {"arte":"gota","x":["abrir",127.12,351],"y":["arco",-323.40000000000003,789],"escala":0.19,"alfa":"impulso"},
+        {"arte":"gota","x":["abrir",187.95600000000002,351],"y":["arco",-154.44,789],"escala":0.087,"alfa":"impulso"},
+        {"arte":"gota","x":["abrir",-297.824,351],"y":["arco",-138.6,789],"escala":0.105,"alfa":"impulso"},
+        {"arte":"gota","x":352,"y":"ultimoPingo","escala":0.6,"alfa":"final"},
+        {"arte":"velo","x":352,"y":"ultimoPingo","escala":0.6,"alfa":"final"},
+        {"grupo":"faiscas","x":332,"y":791,"escala":["nivel",0.68,0],"alfa":"tarde"}
+      ]
+    }
+  ],
+  "paisagem": "fundo",
+  "vista": "foco",
+  "conferencias": [
+    {"nome":"Queda até a superfície","soma":["queda"],"limites":[463,792]},
+    {"nome":"Poça menor ao fim da exposição ao Sol","soma":["nivel"],"limites":[0.6,1]},
+    {"nome":"Sem chuva quando a poça diminui","soma":["final"],"limites":[0,0],"quadros":[339,450]}
+  ]
+}

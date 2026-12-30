@@ -1,5 +1,6 @@
-"""Leitor v1 de planos locais. O mesmo estado alimenta a vista geral e os detalhes."""
+"""Leitor v1 e v2 de planos locais. O mesmo estado alimenta a vista geral e os detalhes."""
 import json
+from xml.etree import ElementTree as ET
 import re
 from pathlib import Path
 from . import palco as p
@@ -42,7 +43,7 @@ def leitura(d):
         grupos.append(grupo)
     ritmo = d.get('ritmo','leitura')
     exigir(ritmo in ('leitura','referencia'), 'Ritmo desconhecido')
-    return Plano(falas, grupos, d['alvos'], d['familia'], limite_cps=10 if ritmo=='referencia' else 9)
+    return Plano(falas, grupos, d['alvos'], d['familia'], limite_cps=10 if ritmo=='referencia' else 9, versao=d['versao'])
 
 
 class Leitor:
@@ -50,11 +51,25 @@ class Leitor:
         arquivo = Path(arquivo).resolve()
         d = json.loads(arquivo.read_text('utf-8-sig'), object_pairs_hook=sem_repetidos)
         campos(d, 'versao titulo familia arte cenas alvos trilhas relacoes grupos vista conferencias',
-               'ritmo janela nota')
-        exigir(d['versao'] == 1, 'Versão do plano incompatível')
+               'ritmo nota '+('paisagem sons' if d.get('versao')==2 else 'janela'))
+        exigir(type(d['versao']) is int and d['versao'] in (1,2), 'Versão do plano incompatível')
         self.plano = leitura(d)
+        if self.plano.versao==2:
+            from .efeitos import programar
+            self.plano.sons = programar(self.plano,d.get('sons',[]))
         self.cenas = range(1, len(self.plano.falas)+1)
         self.ids, self.svg = ler_arte(arquivo.parent, d['arte'])
+        # Índice de desenhos para medir somente os elementos usados no quadro.
+        self.fragmentos = {}
+        self.originais = {}
+        if self.plano.versao==2:
+            for no in ET.fromstring('<defs>'+self.svg+'</defs>'):
+                nome=no.attrib['id'][5:]
+                self.originais[nome]=ET.tostring(no,encoding='unicode')
+                if no.tag=='text':continue
+                for pai in no.iter():
+                    for texto in pai.findall('text'):pai.remove(texto)
+                self.fragmentos[nome]=ET.tostring(no,encoding='unicode')
         self.trilhas = {}
         nomes = {'tempo'}
         for nome, dados in d['trilhas'].items():
@@ -84,6 +99,9 @@ class Leitor:
             self.grupos[nome] = grupo['camadas']
         self.vista, self.janela = d['vista'], d.get('janela')
         exigir(self.vista in self.grupos, 'Vista principal inexistente')
+        self.paisagem = d.get('paisagem')
+        if self.paisagem is not None:
+            exigir(self.paisagem in self.grupos,'Paisagem inexistente')
         if self.janela is not None:
             campos(self.janela,'a b mistura','escala')
             exigir(all(self.janela[k] in self.grupos for k in ('a','b')), 'Detalhe inexistente')
@@ -94,6 +112,10 @@ class Leitor:
         exigir(len(tipos) == 1, 'Indique uma arte, grupo ou rótulo por camada')
         tipo = tipos.pop()
         extras = {'arte':'percurso', 'grupo':'', 'rotulo':'tamanho cor ligacao'}[tipo]
+        if self.plano.versao==2:
+            extras+=' papel'
+            exigir(item.get('papel','assunto') in ('assunto','instrumento','apoio','rotulo'),
+                   'Papel visual inválido')
         campos(item, tipo, 'x y giro escala alfa recorte '+extras)
         if tipo == 'arte':
             exigir(self.ids.get(item[tipo]) == 'g', f"Peça ausente {item[tipo]}")
@@ -167,16 +189,88 @@ class Leitor:
         if 'recorte' in item:
             p.end()
 
-    def desenhar(self, inst):
+    def mascara(self,inst,papeis):
+        """Renderiza só o assunto e/ou o instrumento, com os recortes do plano."""
+        from .layout import PALCO
+        from .producao import rasterizar
+        from .tempo import W,HEIGHT
+        import numpy as np
+        estado=self.estado(inst.quadro)
+        usados,grupos=set(),{}
+        def visitar(nome):
+            if nome in grupos:return
+            itens=[]
+            for item in self.grupos[nome]:
+                if valor(item.get('alfa',1),estado)<=0:continue
+                if 'rotulo' in item or item.get('papel','assunto') not in papeis:continue
+                if 'grupo' in item:visitar(item['grupo'])
+                if 'arte' in item:usados.add(item['arte'])
+                if 'recorte' in item:usados.add(item['recorte'])
+                itens.append(item)
+            grupos[nome]=itens
+        visitar(self.vista)
+        _,_,w,h,_=PALCO
+        p.parts.clear()
+        p.put(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" stroke-linejoin="round" stroke-linecap="round"><defs>')
+        for nome,trecho in self.fragmentos.items():
+            if nome in usados or self.ids[nome]=='linearGradient':
+                p.put(trecho)
+        for nome,itens in grupos.items():
+            p.group('grupo-'+nome)
+            for item in itens:self._camada(item,estado)
+            p.end()
+        p.put('</defs>')
+        self._usar(self.vista)
+        p.put('</svg>')
+        pixels=rasterizar(''.join(p.parts).encode('utf8'))
+        p.parts.clear()
+        return np.frombuffer(pixels,np.uint8).reshape(HEIGHT,W,4)[:h,:w,3].copy()
+
+    def conferir_tamanho(self):
+        from .tamanho import conferir_cenas
+        return conferir_cenas(self)
+
+    def _visiveis(self,estado):
+        """Só envia ao rasterizador os grupos e vetores visíveis neste quadro."""
+        grupos={}
+        artes=set()
+        def incluir(nome):
+            if nome in grupos:return
+            visiveis=[]
+            for item in self.grupos[nome]:
+                if valor(item.get('alfa',1),estado)==0:continue
+                if 'grupo' in item:incluir(item['grupo'])
+                if 'arte' in item:artes.add(item['arte'])
+                if 'recorte' in item:artes.add(item['recorte'])
+                visiveis.append(item)
+            grupos[nome]=visiveis
+        if self.paisagem:incluir(self.paisagem)
+        incluir(self.vista)
+        return grupos,''.join(t for nome,t in self.originais.items()
+                              if nome in artes or self.ids[nome]=='linearGradient')
+
+    def desenhar(self, inst, *, completo=False):
         estado = self.estado(inst.quadro)
+        grupos,svg=self.grupos,self.svg
+        if self.plano.versao==2 and not completo:
+            grupos,svg=self._visiveis(estado)
         p.put('<defs>')
-        p.put(self.svg)
-        for nome, camadas in self.grupos.items():
+        p.put(svg)
+        for nome, camadas in grupos.items():
             p.group('grupo-'+nome)
             for item in camadas:
                 self._camada(item,estado)
             p.end()
         p.put('</defs>')
+        if self.plano.versao==2:
+            from .layout import PALCO
+            if self.paisagem:
+                self._usar(self.paisagem)
+            x,y,w,h,z=PALCO
+            p.put(f'<defs><clipPath id="principal"><rect width="{w}" height="{h}"/></clipPath></defs>')
+            with p.camada(f'translate({x} {y}) scale({z})',extra='clip-path="url(#principal)"'):
+                self._usar(self.vista)
+            return
         self._usar(self.vista)
         if self.janela:
             j = self.janela
@@ -192,6 +286,10 @@ class Leitor:
             inst = self.plano.instante(n)
             self.conferir(inst)
             p.parts.clear()
-            self.desenhar(inst)
+            self.desenhar(inst,completo=True)
         p.parts.clear()
+        if self.plano.versao==2:
+            from .redes import limites
+            limites(self.plano)
+            resumo['cartoes_medidos']=len(self.conferir_tamanho())
         return resumo

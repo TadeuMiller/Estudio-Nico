@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+raiz=$(dirname "$(readlink -f "$0")")
+if [ -n "${NICO_PYTHON:-}" ]; then
+    python=$NICO_PYTHON
+elif [ -x "$raiz/.venv/bin/python" ]; then
+    python="$raiz/.venv/bin/python"
+elif [ -x "$HOME/EstudioNico/.venv/bin/python" ]; then
+    python="$HOME/EstudioNico/.venv/bin/python"
+else
+    python=$(command -v python3)
+fi
+exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME="$HOME" LANG=C.UTF-8 \
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" -I -B "$raiz/produzir.py" "$@"

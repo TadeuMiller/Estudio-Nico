@@ -1,0 +1,1046 @@
+{
+  "versao": 2,
+  "titulo": "Como a chuva se forma?",
+  "familia": "natureza",
+  "arte": "pecas.svg",
+  "nota": "Abertura aprovada, formação e crescimento das gotinhas em uma nuvem líquida e retorno à poça. Ampliações e tempos ilustrativos. A seta dourada representa o ar. O vapor de água é invisível.",
+  "alvos": {
+    "sol": [465,342],
+    "poca": [334,773],
+    "ar": [202,439],
+    "frio": [518,435],
+    "nuvem": [384,331],
+    "lupa": [372,457],
+    "gotas": [359,517],
+    "solo": [340,785]
+  },
+  "cenas": [
+    {
+      "id": "pergunta",
+      "objetivo": "Ligar a gota de chuva à água da poça.",
+      "texto": "A água dessa poça pode virar chuva?",
+      "cartoes": [{"texto":"A água dessa|poça pode|virar chuva?","quadros":126,"rosto":"curiosidade","alvo":"publico","destaque":""}]
+    },
+    {
+      "id": "convite",
+      "objetivo": "Nico acena e convida a observar o céu.",
+      "texto": "Eu sou o Nico! Vem descobrir!",
+      "cartoes": [
+        {"texto":"Eu sou|o Nico!","quadros":63,"rosto":"alegre","alvo":"aceno","destaque":""},
+        {"texto":"Vem|descobrir!","quadros":66,"rosto":"descoberta","alvo":"sol","destaque":""}
+      ]
+    },
+    {
+      "id": "calor",
+      "objetivo": "Mostrar a luz chegando à água e a poça encolhendo ao longo do tempo.",
+      "texto": "O Sol aquece a poça. Parte da água vira vapor.",
+      "cartoes": [
+        {"texto":"O Sol aquece|a poça.","quadros":84,"rosto":"explicacao","alvo":"sol","destaque":""},
+        {"texto":"Parte da água|vira vapor.","quadros":111,"rosto":"satisfacao","alvo":"poca","destaque":""}
+      ]
+    },
+    {
+      "id": "vapor",
+      "objetivo": "A água deixa a poça sem virar fumaça.",
+      "texto": "O vapor é invisível e se mistura ao ar.",
+      "cartoes": [
+        {"texto":"O vapor é|invisível","quadros":70,"destaque":"","rosto":"atencao","alvo":"poca"},
+        {"texto":"e se mistura|ao ar.","quadros":68,"destaque":"","rosto":"explicacao","alvo":"ar"}
+      ]
+    },
+    {
+      "id": "resfriamento",
+      "objetivo": "O ar sobe e o termômetro indica a queda de temperatura.",
+      "texto": "Quando esse ar sobe, ele esfria.",
+      "cartoes": [{"texto":"Quando esse|ar sobe,|ele esfria.","quadros":114,"destaque":"","rosto":"explicacao","alvo":"frio"}]
+    },
+    {
+      "id": "condensacao",
+      "objetivo": "O vapor pode se transformar em água líquida.",
+      "texto": "Se esfriar o bastante, parte do vapor vira gotinhas.",
+      "cartoes": [
+        {"texto":"Se esfriar|o bastante,","quadros":77,"destaque":"","rosto":"atencao","alvo":"frio"},
+        {"texto":"parte do vapor|vira gotinhas.","quadros":100,"destaque":"","rosto":"descoberta","alvo":"lupa"}
+      ]
+    },
+    {
+      "id": "poeira",
+      "objetivo": "Mostrar a formação sobre uma partícula.",
+      "texto": "Elas podem se formar em volta de grãozinhos de poeira.",
+      "cartoes": [
+        {"texto":"Elas podem|se formar","quadros":67,"destaque":"","rosto":"explicacao","alvo":"olhar"},
+        {"texto":"em volta de|grãozinhos|de poeira.","quadros":111,"destaque":"","rosto":"curiosidade","alvo":"lupa"}
+      ]
+    },
+    {
+      "id": "formacao",
+      "objetivo": "Muitas gotinhas formam a nuvem.",
+      "texto": "Olha quantas! Juntas, elas formam uma nuvem.",
+      "cartoes": [
+        {"texto":"Olha quantas!","quadros":60,"destaque":"","rosto":"surpresa","alvo":"lupa"},
+        {"texto":"Juntas, elas|formam uma|nuvem.","quadros":101,"destaque":"","rosto":"satisfacao","alvo":"nuvem"}
+      ]
+    },
+    {
+      "id": "lente_pergunta",
+      "objetivo": "Encontrar gotinhas dentro da nuvem.",
+      "texto": "Mas por que não chove logo?",
+      "cartoes": [{"texto":"Mas por que|não chove|logo?","quadros":84,"destaque":"chove","rosto":"duvida","alvo":"publico"}]
+    },
+    {
+      "id": "lente_corrente",
+      "objetivo": "Distinguir a queda lenta da subida provocada pelo ar.",
+      "texto": "As gotinhas caem tão devagar que o ar pode levá-las pra cima.",
+      "cartoes": [
+        {"texto":"As gotinhas|caem tão|devagar","quadros":84,"destaque":"gotinhas devagar","rosto":"atencao","alvo":"olhar"},
+        {"texto":"que o ar pode|levá-las|pra cima.","quadros":96,"destaque":"ar cima","rosto":"explicacao","alvo":"lupa"}
+      ]
+    },
+    {
+      "id": "lente_par",
+      "objetivo": "Ver duas gotas virarem uma em contato.",
+      "texto": "Olha essas duas! Elas se juntaram!",
+      "cartoes": [
+        {"texto":"Olha essas|duas!","quadros":60,"destaque":"duas","rosto":"surpresa","alvo":"lupa"},
+        {"texto":"Elas se|juntaram!","quadros":60,"destaque":"juntaram","rosto":"descoberta","alvo":"olhar"}
+      ]
+    },
+    {
+      "id": "lente_crescimento",
+      "objetivo": "Seguir a gota que encontra outras duas ao cair.",
+      "texto": "A gota maior cai mais rápido. Pelo caminho, ela pode se juntar a outras e crescer ainda mais.",
+      "cartoes": [
+        {"texto":"A gota maior|cai mais|rápido.","quadros":87,"destaque":"maior rápido","rosto":"atencao","alvo":"lupa"},
+        {"texto":"Pelo caminho,|ela pode","quadros":66,"destaque":"caminho","rosto":"curiosidade","alvo":"olhar"},
+        {"texto":"se juntar|a outras","quadros":60,"destaque":"juntar outras","rosto":"descoberta","alvo":"lupa"},
+        {"texto":"e crescer|ainda mais.","quadros":63,"destaque":"crescer mais","rosto":"satisfacao","alvo":"lupa"}
+      ]
+    },
+    {
+      "id": "descida",
+      "objetivo": "Comparar a queda da gota e o ar que sobe.",
+      "texto": "Agora ela cai mais rápido do que o ar sobe. Lá vai ela, saindo da nuvem!",
+      "cartoes": [
+        {"texto":"Agora ela cai|mais rápido","quadros":83,"destaque":"","rosto":"atencao","alvo":"lupa"},
+        {"texto":"do que|o ar sobe.","quadros":60,"destaque":"","rosto":"explicacao","alvo":"ar"},
+        {"texto":"Lá vai ela,|saindo da|nuvem!","quadros":97,"destaque":"","rosto":"descoberta","alvo":"nuvem"}
+      ]
+    },
+    {
+      "id": "chove",
+      "objetivo": "Ver a chuva atingir o chão.",
+      "texto": "Plic, ploc! As gotas chegam ao chão. É chuva!",
+      "cartoes": [
+        {"texto":"Plic, ploc!","quadros":60,"destaque":"","rosto":"surpresa","alvo":"gotas"},
+        {"texto":"As gotas|chegam ao|chão. É chuva!","quadros":107,"destaque":"","rosto":"alegre","alvo":"poca"}
+      ]
+    },
+    {
+      "id": "retorno",
+      "objetivo": "Observar a nova poça.",
+      "texto": "Olha a poça de novo!",
+      "cartoes": [{"texto":"Olha a poça|de novo!","quadros":73,"destaque":"","rosto":"alegre","alvo":"solo"}]
+    },
+    {
+      "id": "previsao",
+      "objetivo": "Prever o que acontece com a poça quando a chuva para.",
+      "texto": "A chuva parou e o Sol voltou. A poça vai crescer ou encolher?",
+      "cartoes": [
+        {"texto":"A chuva parou|e o Sol voltou.","quadros":98,"destaque":"","rosto":"satisfacao","alvo":"sol"},
+        {"texto":"A poça vai|crescer ou|encolher?","quadros":111,"destaque":"","rosto":"duvida","alvo":"publico"}
+      ]
+    },
+    {
+      "id": "jogo",
+      "objetivo": "Convidar para responder com um gesto e conferir a resposta.",
+      "texto": "Mostre com as mãos!",
+      "cartoes": [{"texto":"Mostre com|as mãos!","quadros":103,"destaque":"","rosto":"convite","alvo":"publico"}]
+    }
+  ],
+  "sons": [
+    {"quadro":23,"tipo":"gota","ganho":0.225},
+    {"quadro":55,"tipo":"gota","ganho":0.09},
+    {"quadro":100,"tipo":"gota","ganho":0.155},
+    {"quadro":194,"tipo":"apito","ganho":0.077},
+    {"tipo":"gota","ganho":0.128,"quadro":1550},
+    {"tipo":"gota","ganho":0.128,"quadro":1760},
+    {"tipo":"gota","ganho":0.128,"quadro":1828},
+    {"tipo":"gota","ganho":0.094,"quadro":838},
+    {"tipo":"gota","ganho":0.218,"quadro":2126},
+    {"tipo":"gota","ganho":0.19,"quadro":2149},
+    {"tipo":"gota","ganho":0.085,"quadro":2171},
+    {"tipo":"gota","ganho":0.114,"quadro":2192},
+    {"tipo":"gota","ganho":0.13,"quadro":2207},
+    {"tipo":"gota","ganho":0.163,"quadro":2224},
+    {"tipo":"gota","ganho":0.096,"quadro":2246},
+    {"tipo":"gota","ganho":0.132,"quadro":2263},
+    {"tipo":"gota","ganho":0.081,"quadro":2285},
+    {"tipo":"gota","ganho":0.11,"quadro":2306},
+    {"tipo":"gota","ganho":0.082,"quadro":2324},
+    {"tipo":"gota","ganho":0.094,"quadro":2345}
+  ],
+  "trilhas": {
+    "queda": {"curva":"tangentes","chaves":[[0,463,150],[0.76,792,661]]},
+    "gota": {"curva":"suave","chaves":[[0,1.35],[0.53,1.08],[0.84,0.05]]},
+    "vis": {"curva":"suave","chaves":[[0,1],[0.68,1],[0.81,0]]},
+    "impulso": {"curva":"suave","chaves":[[0,0],[0.74,0],[0.85,1],[1.76,1],[1.96,0]]},
+    "coroa": {"curva":"suave","chaves":[[0,0.05],[0.65,0.05],[1.05,1.06],[1.68,0.03]]},
+    "fimSalto": {"curva":"suave","chaves":[[0,0],[0.65,0],[0.76,1],[1.4,1],[1.63,0]]},
+    "arco": {"curva":"tangentes","chaves":[[0,0,0],[0.74,0,0],[1.23,1,0],[1.86,0,-3]]},
+    "abrir": {"curva":"suave","chaves":[[0,0],[0.72,0],[1.9,1]]},
+    "ultimoPingo": {"curva":"linear","chaves":[[0,340],[2.42,388],[2.86,530],[3.34,790]]},
+    "final": {"curva":"suave","chaves":[[0,0],[2.33,0],[2.64,1],[3.25,1],[3.42,0]]},
+    "nivel": {"curva":"suave","chaves":[[0,1],[11.31,1],[15,0.62],[18,0.5]]},
+    "nuvemX": {"curva":"suave","chaves":[[0,387],[4,374],[5.4,385],[8.5,168],[12,162],[15,182]]},
+    "nuvemY": {"curva":"suave","chaves":[[0,272],[3.2,279],[5.9,274],[8.4,226],[15,196]]},
+    "fofa": {"curva":"suave","chaves":[[0,0.552],[2,0.564],[5.47,0.558],[8.88,0.234],[15,0.211]]},
+    "solX": {"curva":"suave","chaves":[[0,420],[5.2,415],[8.07,494],[11.4,461],[15,461],[18,484],[20,504]]},
+    "solY": {"curva":"suave","chaves":[[0,289],[5.8,293],[8.3,264],[11.37,281],[15,274]]},
+    "calor": {"curva":"suave","chaves":[[0,0.82],[5.3,0.82],[8.18,1.49],[9.7,1.42],[11.36,1.54],[13.1,1.47],[15,1.5],[18,1.47],[20.45,1.42]]},
+    "luz": {"curva":"suave","chaves":[[0,0],[8.55,0],[9.73,1],[11.3,0.86],[12.8,1],[14.1,0.77],[15,0.97],[15.6,0.92],[17.7,0]]},
+    "brilha": {
+      "curva": "suave",
+      "chaves": [
+        [0,0.1],
+        [0.82,0.68],
+        [2.6,0.06],
+        [3.58,0.76],
+        [5.55,0.24],
+        [7.2,0.64],
+        [8.8,0.42],
+        [10.6,0.99],
+        [12.1,0.46],
+        [13.3,0.93],
+        [14.5,0.51],
+        [15,0.55],
+        [16.14,0.27],
+        [17.78,0.82],
+        [70,0.7],
+        [72,0.32],
+        [75.2,0.59],
+        [78.2,0.95],
+        [80,0.15],
+        [82.1,0.76],
+        [84.3,0.23],
+        [85.94,0.95],
+        [87.73,0.31],
+        [89,0.88]
+      ]
+    },
+    "tarde": {"curva":"suave","chaves":[[0,0],[9,0],[10.6,1],[12,0.75],[13.52,1],[15,0.55],[16.3,0.88],[17.7,0]]},
+    "raio1": {"curva":"suave","chaves":[[0,0.04],[0.69,0.04],[2.13,1.05]]},
+    "pulso1": {"curva":"suave","chaves":[[0,0],[0.69,0],[0.97,0.94],[2.14,0]]},
+    "raio2": {"curva":"suave","chaves":[[0,0.04],[1.14,0.04],[2.58,1.05]]},
+    "pulso2": {"curva":"suave","chaves":[[0,0],[1.14,0],[1.42,0.94],[2.59,0]]},
+    "raio3": {"curva":"suave","chaves":[[0,0.04],[1.84,0.04],[3.28,1.05]]},
+    "pulso3": {"curva":"suave","chaves":[[0,0],[1.84,0],[2.12,0.94],[3.29,0]]},
+    "raio4": {"curva":"suave","chaves":[[0,0.04],[3.32,0.04],[4.76,0.7455]]},
+    "pulso4": {"curva":"suave","chaves":[[0,0],[3.32,0],[3.6,0.94],[4.77,0]]},
+    "raio5": {"curva":"suave","chaves":[[0,0.04],[3.76,0.04],[5.2,0.7455]]},
+    "pulso5": {"curva":"suave","chaves":[[0,0],[3.76,0],[4.04,0.94],[5.21,0]]},
+    "altura": {"curva":"suave","chaves":[[0,0],[18,0],[22.6,220],[66.75,320],[70,880]]},
+    "alto": {"curva":"suave","chaves":[[0,0],[18.1,0],[22.3,1],[67.9,1],[70.8,0]]},
+    "garoa": {"curva":"suave","chaves":[[0,0],[67.6,0],[70.4,1],[77.9,1],[80.9,0]]},
+    "sobeMedidor": {"curva":"suave","chaves":[[0,-131],[20.3,-131],[23.8,53],[25.8,59]]},
+    "quente": {"curva":"suave","chaves":[[0,1],[20.6,1],[23.7,0]]},
+    "medX": {"curva":"suave","chaves":[[0,695],[19.6,695],[23.1,739],[25.93,737]]},
+    "medY": {"curva":"suave","chaves":[[0,335],[19.6,335],[23.1,222],[25.93,226]]},
+    "sai": {"curva":"suave","chaves":[[0,1],[19.17,1],[20.13,0]]},
+    "vento": {"curva":"suave","chaves":[[0,0],[17.5,0],[18.69,1],[25.38,1],[26.25,0]]},
+    "medir": {"curva":"suave","chaves":[[0,0],[19.27,0],[20.1,1],[25.59,1],[26.44,0]]},
+    "ar": {
+      "curva": "suave",
+      "chaves": [
+        [0,0],
+        [40.6,0],
+        [45.9666666,0],
+        [46.7666666,1],
+        [49.0666666,1],
+        [50.1,0.32],
+        [53.2333333,0.32],
+        [54.4,0.75],
+        [61.9333333,0.75],
+        [62.5666666,0.55],
+        [63.8,1],
+        [66.7,1]
+      ]
+    },
+    "arcentro": {"curva":"suave","chaves":[[0,0],[40.6,0],[46.1,0],[46.9666666,1],[48.8666666,1],[49.5333333,0]]},
+    "legenda": {"curva":"suave","chaves":[[0,0],[40.6,0],[46.1,0],[46.7666666,1],[49.0333333,1],[49.4666666,0]]},
+    "atencao": {"curva":"suave","chaves":[[0,0],[40.6,0],[49.2333333,0],[49.8666666,1],[50.8,1],[51.4,0]]},
+    "outros": {
+      "curva": "suave",
+      "chaves": [[0,0.97],[40.6,0.97],[48.2,0.97],[49.8333333,0.17],[52.5666666,0.17],[54.5,0.33],[58.3333333,0.23],[62.4333333,0.18]]
+    },
+    "quedaInicial": {"curva":"suave","chaves":[[0,0],[40.6,0],[43.5,0],[44.1333333,0.65],[45.5333333,0.65],[46.3666666,0]]},
+    "quedaMacro": {"curva":"suave","chaves":[[0,0],[40.6,0],[53.6333333,0],[54.6,1],[56.4333333,0.95],[57.4666666,0]]},
+    "fluxo": {"curva":"linear","chaves":[[0,0],[40.6,0],[45.8333333,0],[48.9333333,622],[53.8,1260],[59.6333333,2570],[62.6,3398],[67.5,5048]]},
+    "brisa": {"curva":"suave","chaves":[[0,0],[40.6,0],[46.6666666,16],[50.7666666,-18],[55.1333333,19],[60.9333333,-9]]},
+    "aoFundo": {"curva":"suave","chaves":[[0,0],[40.6,0],[45.9,-53],[48.6,113],[54,212],[58.2,607],[62.6,989],[67.5,1672]]},
+    "ax": {
+      "curva": "tangentes",
+      "chaves": [[0,-230,0],[40.6,-230,16],[43.4333333,-185,-10],[46.0666666,-215,0],[48.6,-162,0],[50.0666666,-197,-3],[51.6,-100,81]]
+    },
+    "ay": {
+      "curva": "tangentes",
+      "chaves": [
+        [0,-156,0],
+        [40.6,-156,18],
+        [43.3666666,-86,24],
+        [46,13,35],
+        [46.4333333,24,0],
+        [48.9333333,-156,-62],
+        [50.3666666,-230,0],
+        [51.6,-218,18]
+      ]
+    },
+    "bx": {
+      "curva": "tangentes",
+      "chaves": [[0,167,0],[40.6,167,40],[43.3,219,-9],[46.0666666,161,0],[49.0666666,196,0],[50.3333333,170,-10],[51.6,100,-74]]
+    },
+    "by": {
+      "curva": "tangentes",
+      "chaves": [[0,-82,0],[40.6,-82,17],[43.4,-14,30],[46.0666666,80,34],[46.4666666,87,0],[48.9,-97,-57],[50.6,-175,-24],[51.6,-218,-35]]
+    },
+    "baixaX": {"curva":"suave","chaves":[[0,209],[40.6,209],[46.1666666,271],[49.9333333,249],[58.6,250]]},
+    "baixaY": {"curva":"suave","chaves":[[0,188],[40.6,188],[46.4333333,307],[49.9333333,90],[58.8333333,-335]]},
+    "longeX": {"curva":"suave","chaves":[[0,-159],[40.6,-159],[47,-213],[52.0666666,-247],[57.8,-271]]},
+    "longeY": {"curva":"suave","chaves":[[0,117],[40.6,117],[46.1666666,245],[50.6666666,42],[58.4666666,-346]]},
+    "inicio": {"curva":"degrau","chaves":[[0,1],[40.6,1],[51.6333333,0]]},
+    "fase1-1": {"curva":"degrau","chaves":[[0,0],[40.6,0],[51.6333333,1],[51.7,0]]},
+    "fase1-3": {"curva":"degrau","chaves":[[0,0],[40.6,0],[51.7,1],[51.7666666,0]]},
+    "fase1-5": {"curva":"degrau","chaves":[[0,0],[40.6,0],[51.7666666,1],[51.8333333,0]]},
+    "fase1-7": {"curva":"degrau","chaves":[[0,0],[40.6,0],[51.8333333,1],[51.9,0]]},
+    "fase1-9": {"curva":"degrau","chaves":[[0,0],[40.6,0],[51.9,1],[51.9666666,0]]},
+    "fase1-11": {"curva":"degrau","chaves":[[0,0],[40.6,0],[51.9666666,1],[52.0333333,0]]},
+    "fase1-13": {"curva":"degrau","chaves":[[0,0],[40.6,0],[52.0333333,1],[52.1,0]]},
+    "fase1-15": {"curva":"degrau","chaves":[[0,0],[40.6,0],[52.1,1],[52.1666666,0]]},
+    "fase1-17": {"curva":"degrau","chaves":[[0,0],[40.6,0],[52.1666666,1],[52.2333333,0]]},
+    "fase1-19": {"curva":"degrau","chaves":[[0,0],[40.6,0],[52.2333333,1],[52.3,0]]},
+    "fase1-21": {"curva":"degrau","chaves":[[0,0],[40.6,0],[52.3,1],[52.3666666,0]]},
+    "fase1-23": {"curva":"degrau","chaves":[[0,0],[40.6,0],[52.3666666,1],[52.4333333,0]]},
+    "fase1-25": {"curva":"degrau","chaves":[[0,0],[40.6,0],[52.4333333,1],[52.5,0]]},
+    "fase1-27": {"curva":"degrau","chaves":[[0,0],[40.6,0],[52.5,1],[52.5666666,0]]},
+    "fase1-29": {"curva":"degrau","chaves":[[0,0],[40.6,0],[52.5666666,1],[58.6666666,0]]},
+    "centroX1": {"curva":"tangentes","chaves":[[0,0,0],[40.6,0,0],[53.1333333,0,0],[55.8666666,-52,-21],[58.6333333,-80,2]]},
+    "centroY1": {
+      "curva": "tangentes",
+      "chaves": [[0,-218,0],[40.6,-218,0],[51.6,-218,0],[53.3333333,-208,10],[55.0333333,-108,79],[56.3,-53,21],[58.6333333,-18,23]]
+    },
+    "fase2-1": {"curva":"degrau","chaves":[[0,0],[40.6,0],[58.6666666,1],[58.7333333,0]]},
+    "fase2-3": {"curva":"degrau","chaves":[[0,0],[40.6,0],[58.7333333,1],[58.8,0]]},
+    "fase2-5": {"curva":"degrau","chaves":[[0,0],[40.6,0],[58.8,1],[58.8666666,0]]},
+    "fase2-7": {"curva":"degrau","chaves":[[0,0],[40.6,0],[58.8666666,1],[58.9333333,0]]},
+    "fase2-9": {"curva":"degrau","chaves":[[0,0],[40.6,0],[58.9333333,1],[59,0]]},
+    "fase2-11": {"curva":"degrau","chaves":[[0,0],[40.6,0],[59,1],[59.0666666,0]]},
+    "fase2-13": {"curva":"degrau","chaves":[[0,0],[40.6,0],[59.0666666,1],[59.1333333,0]]},
+    "fase2-15": {"curva":"degrau","chaves":[[0,0],[40.6,0],[59.1333333,1],[59.2,0]]},
+    "fase2-17": {"curva":"degrau","chaves":[[0,0],[40.6,0],[59.2,1],[59.2666666,0]]},
+    "fase2-19": {"curva":"degrau","chaves":[[0,0],[40.6,0],[59.2666666,1],[59.3333333,0]]},
+    "fase2-21": {"curva":"degrau","chaves":[[0,0],[40.6,0],[59.3333333,1],[59.4,0]]},
+    "fase2-23": {"curva":"degrau","chaves":[[0,0],[40.6,0],[59.4,1],[59.4666666,0]]},
+    "fase2-25": {"curva":"degrau","chaves":[[0,0],[40.6,0],[59.4666666,1],[59.5333333,0]]},
+    "fase2-27": {"curva":"degrau","chaves":[[0,0],[40.6,0],[59.5333333,1],[59.6,0]]},
+    "fase2-29": {"curva":"degrau","chaves":[[0,0],[40.6,0],[59.6,1],[60.9,0]]},
+    "centroX2": {
+      "curva": "tangentes",
+      "chaves": [[0,-33.9370649,0],[40.6,-33.9370649,0],[58.6333333,-33.9370649,4],[59.5333333,-18,13],[60.8666666,-1,10]]
+    },
+    "centroY2": {"curva":"tangentes","chaves":[[0,29.6995656,0],[40.6,29.6995656,0],[58.6333333,29.6995656,20],[59.6,57,23],[60.8666666,92,38]]},
+    "fase3-1": {"curva":"degrau","chaves":[[0,0],[40.6,0],[60.9,1],[60.9666666,0]]},
+    "fase3-3": {"curva":"degrau","chaves":[[0,0],[40.6,0],[60.9666666,1],[61.0333333,0]]},
+    "fase3-5": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.0333333,1],[61.1,0]]},
+    "fase3-7": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.1,1],[61.1666666,0]]},
+    "fase3-9": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.1666666,1],[61.2333333,0]]},
+    "fase3-11": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.2333333,1],[61.3,0]]},
+    "fase3-13": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.3,1],[61.3666666,0]]},
+    "fase3-15": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.3666666,1],[61.4333333,0]]},
+    "fase3-17": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.4333333,1],[61.5,0]]},
+    "fase3-19": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.5,1],[61.5666666,0]]},
+    "fase3-21": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.5666666,1],[61.6333333,0]]},
+    "fase3-23": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.6333333,1],[61.7,0]]},
+    "fase3-25": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.7,1],[61.7666666,0]]},
+    "fase3-27": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.7666666,1],[61.8333333,0]]},
+    "fase3-29": {"curva":"degrau","chaves":[[0,0],[40.6,0],[61.8333333,1]]},
+    "centroX3": {"curva":"tangentes","chaves":[[0,-44.4730491,0],[40.6,-44.4730491,0],[60.8666666,-44.4730491,0],[62.4666666,-53,0]]},
+    "centroY3": {
+      "curva": "tangentes",
+      "chaves": [[0,132.5392741,0],[40.6,132.5392741,0],[60.8666666,132.5392741,27],[62.4333333,171,5],[64.3,348,184],[65.1,620,350]]
+    },
+    "cx": {"curva":"linear","chaves":[[0,315],[40.6,315],[55.6666666,315],[57.3,192],[58.6333333,73.5140155]]},
+    "cy": {"curva":"tangentes","chaves":[[0,695,0],[40.6,695,0],[55.6666666,695,-146],[57.2,367,-174],[58.6333333,140.9684167,-122]]},
+    "dx": {"curva":"tangentes","chaves":[[0,-293,0],[40.6,-293,0],[58.5333333,-293,0],[59.6666666,-243,66],[60.8666666,-176.4533504,69]]},
+    "dy": {"curva":"tangentes","chaves":[[0,701,0],[40.6,701,0],[57.7333333,701,0],[59.7333333,451,-185],[60.8666666,255.6128962,-137]]},
+    "terceira": {"curva":"degrau","chaves":[[0,0],[40.6,0],[55.0666666,1],[58.6666666,0]]},
+    "quarta": {"curva":"degrau","chaves":[[0,0],[40.6,0],[57.7,1],[60.9,0]]},
+    "vistaAmplia": {"curva":"suave","chaves":[[0,0.58],[40.6,0.58],[43.1,0.58],[62.6,0.58],[65.6,0.58]]},
+    "olhar": {"curva":"suave","chaves":[[0,0],[40.47,0],[41.42,1],[64.71,1],[65.51,0]]},
+    "medida": {"curva":"suave","chaves":[[0,0],[40.51,0],[41.37,1],[63.89,1],[65.03,0]]},
+    "aSeta": {"curva":"suave","chaves":[[0,0],[46,0],[46.8,1],[48.8,1],[49.44,0]]},
+    "tamanhoGotinha": {"curva":"suave","chaves":[[0,0.02],[25.38,0.02],[27.62,1.16],[29.39,1.06],[30.8,1.95],[32.36,2.26],[35,2.26],[36,1.4]]},
+    "tamanhoPoeira": {"curva":"suave","chaves":[[0,0.1],[29.3,0.24],[31.3,0.85],[33.7,0.83],[35.6,0.3]]},
+    "fundoGotas": {"curva":"suave","chaves":[[0,0.1],[25.89,0.1],[28.61,0.92],[31.24,0.24],[34.74,0.26],[36,1]]},
+    "aumento": {"curva":"suave","chaves":[[0,0.1],[25.7,0.1],[26.74,0.58],[37.33,0.58],[38.55,0.16]]},
+    "flutua0": {"curva":"suave","chaves":[[0,-178],[25.7,-178],[29.3,-150],[33.3,-198],[38.5,-137]]},
+    "flutua1": {"curva":"suave","chaves":[[0,219],[25.7,219],[29.3,247],[33.3,199],[38.5,260]]},
+    "flutua2": {"curva":"suave","chaves":[[0,-190],[25.7,-190],[29.3,-162],[33.3,-210],[38.5,-149]]},
+    "flutua3": {"curva":"suave","chaves":[[0,180],[25.7,180],[29.3,208],[33.3,160],[38.5,221]]},
+    "flutua4": {"curva":"suave","chaves":[[0,110],[25.7,110],[29.3,138],[33.3,90],[38.5,151]]},
+    "flutua5": {"curva":"suave","chaves":[[0,-172],[25.7,-172],[29.3,-144],[33.3,-192],[38.5,-131]]},
+    "flutua6": {"curva":"suave","chaves":[[0,210],[25.7,210],[29.3,238],[33.3,190],[38.5,251]]},
+    "flutua7": {"curva":"suave","chaves":[[0,-246],[25.7,-246],[29.3,-218],[33.3,-266],[38.5,-205]]},
+    "flutua8": {"curva":"suave","chaves":[[0,3],[25.7,3],[29.3,31],[33.3,-17],[38.5,44]]},
+    "flutua9": {"curva":"suave","chaves":[[0,45],[25.7,45],[29.3,73],[33.3,25],[38.5,86]]},
+    "flutua10": {"curva":"suave","chaves":[[0,57],[25.7,57],[29.3,85],[33.3,37],[38.5,98]]},
+    "flutua11": {"curva":"suave","chaves":[[0,228],[25.7,228],[29.3,256],[33.3,208],[38.5,269]]},
+    "flutua12": {"curva":"suave","chaves":[[0,-29],[25.7,-29],[29.3,-1],[33.3,-49],[38.5,12]]},
+    "flutua13": {"curva":"suave","chaves":[[0,-116],[25.7,-116],[29.3,-88],[33.3,-136],[38.5,-75]]},
+    "outras": {"curva":"suave","chaves":[[0,0],[25.99,0],[27.91,1],[30.8,0.18],[34.8,0.18],[36.1,1]]},
+    "ajusteY": {"curva":"suave","chaves":[[0,0],[29.8,-41],[31.75,67],[35,60],[36.18,0]]},
+    "textoPoeira": {"curva":"suave","chaves":[[0,0],[31.24,0],[31.94,1],[34.87,1],[35.42,0]]},
+    "centroLente": {"curva":"suave","chaves":[[0,723],[37.2,723],[38.6,538]]},
+    "partes": {"curva":"suave","chaves":[[0,0],[25.74,0],[26.44,1],[40.46,1],[41.35,0]]},
+    "passagem": {"curva":"suave","chaves":[[0,0],[25.9,0],[26.56,1],[40,1],[41.12,0]]},
+    "muitas": {"curva":"suave","chaves":[[0,0],[35.6,0],[36.3,1],[40.24,1],[41,0]]},
+    "juntas": {"curva":"suave","chaves":[[0,0.23],[37.29,0.23],[38.25,1.09],[39.6,0.88]]},
+    "passeio": {"curva":"suave","chaves":[[0,513],[37.1,513],[40.08,584],[41.48,636]]},
+    "volume": {"curva":"suave","chaves":[[0,0.1],[37.8,0.1],[39.81,0.579],[41.7,0.38]]},
+    "nasce": {"curva":"suave","chaves":[[0,0],[37.21,0],[38.39,1],[40.68,1],[41.55,0]]},
+    "saindo": {"curva":"linear","chaves":[[0,294],[65.08,302],[66.32,407],[67.6,492],[68.66,552],[69.67,616],[70.43,693],[70.86,791]]},
+    "tamanhoFinal": {"curva":"suave","chaves":[[0,0.96],[65.85,0.96],[67.88,0.82],[69.67,0.6],[70.77,0.57],[70.91,0.06]]},
+    "quedaFinal": {"curva":"suave","chaves":[[0,0],[65.11,0],[65.59,1],[70.8,1],[70.92,0]]},
+    "correnteFinal": {"curva":"suave","chaves":[[0,0],[64.72,0],[65.25,1],[69.61,1],[70.36,0]]},
+    "solVolta": {"curva":"suave","chaves":[[0,0],[78.69,0],[79.78,1]]},
+    "pocaVolta": {"curva":"suave","chaves":[[0,0.1],[70.4,0.1],[70.9,0.36],[72.6,0.55],[75,0.79],[78.5,1],[86.56,1],[88.96,0.55]]},
+    "solFimX": {"curva":"suave","chaves":[[0,418],[78.5,418],[80.2,502],[81.6,496],[88.95,471]]},
+    "solFimY": {"curva":"suave","chaves":[[0,271],[78.5,271],[82.7,287],[88.96,281]]},
+    "solFimT": {"curva":"suave","chaves":[[0,0.76],[78.65,0.76],[80.2,1.52],[81.7,1.51],[84.1,1.46],[89,1.5]]},
+    "ilumina": {"curva":"suave","chaves":[[0,0],[80.14,0],[81.9,0.82],[84.1,1],[85.6,0.88],[87.74,1]]},
+    "lembrar": {"curva":"suave","chaves":[[0,0],[85.78,0],[86.39,1],[88.48,1],[89,0]]},
+    "molhar": {"curva":"suave","chaves":[[0,0],[70.46,0],[70.94,1]]},
+    "nimbusX": {"curva":"suave","chaves":[[0,381],[68.7,381],[71.21,390],[74.51,372],[79.12,383],[81.65,183],[89,163]]},
+    "nimbusY": {"curva":"suave","chaves":[[0,272],[71,276],[74.7,273],[79.12,277],[81.7,243],[89,246]]},
+    "nimbusZ": {"curva":"suave","chaves":[[0,0.556],[71.4,0.566],[74.3,0.557],[79.15,0.555],[81.7,0.24],[89,0.21]]},
+    "saidaNuvem": {"curva":"suave","chaves":[[0,0],[64.56,0],[65.44,1]]},
+    "caminhoX": {"curva":"suave","chaves":[[0,376],[64.51,376],[67,338],[69.5,367],[70.86,341]]},
+    "chuva0z": {"curva":"suave","chaves":[[0,0.03],[70.8,0.03],[71.03,0.68],[71.38,0.025]]},
+    "chuva0anel": {"curva":"suave","chaves":[[0,0.01],[70.86,0.01],[71.69,0.64]]},
+    "chuva0reflexo": {"curva":"suave","chaves":[[0,0],[70.85,0],[71.08,1],[71.21,1],[71.72,0]]},
+    "chuva0salto": {"curva":"suave","chaves":[[0,0],[70.81,0],[70.92,1],[71.17,1],[71.37,0]]},
+    "chuva1Y": {"curva":"linear","chaves":[[0,277],[71.05,277],[71.31,335],[71.63,460]]},
+    "chuva1cai": {"curva":"suave","chaves":[[0,0],[71.02,0],[71.19,1],[71.58,1],[71.69,0]]},
+    "chuva1z": {"curva":"suave","chaves":[[0,0.03],[71.57,0.03],[71.8,0.4692],[72.15,0.025]]},
+    "chuva1anel": {"curva":"suave","chaves":[[0,0.01],[71.63,0.01],[72.46,0.4416]]},
+    "chuva1reflexo": {"curva":"suave","chaves":[[0,0],[71.62,0],[71.85,1],[71.98,1],[72.49,0]]},
+    "chuva1salto": {"curva":"suave","chaves":[[0,0],[71.58,0],[71.69,1],[71.94,1],[72.14,0]]},
+    "chuva2Y": {"curva":"linear","chaves":[[0,277],[71.78,277],[72.04,335],[72.36,460]]},
+    "chuva2cai": {"curva":"suave","chaves":[[0,0],[71.75,0],[71.92,1],[72.31,1],[72.42,0]]},
+    "chuva2z": {"curva":"suave","chaves":[[0,0.03],[72.3,0.03],[72.53,0.3944],[72.88,0.025]]},
+    "chuva2anel": {"curva":"suave","chaves":[[0,0.01],[72.36,0.01],[73.19,0.3712]]},
+    "chuva2reflexo": {"curva":"suave","chaves":[[0,0],[72.35,0],[72.58,1],[72.71,1],[73.22,0]]},
+    "chuva2salto": {"curva":"suave","chaves":[[0,0],[72.31,0],[72.42,1],[72.67,1],[72.87,0]]},
+    "chuva3Y": {"curva":"linear","chaves":[[0,277],[72.47,277],[72.73,335],[73.05,460]]},
+    "chuva3cai": {"curva":"suave","chaves":[[0,0],[72.44,0],[72.61,1],[73,1],[73.11,0]]},
+    "chuva3z": {"curva":"suave","chaves":[[0,0.03],[72.99,0.03],[73.22,0.4216],[73.57,0.025]]},
+    "chuva3anel": {"curva":"suave","chaves":[[0,0.01],[73.05,0.01],[73.88,0.3968]]},
+    "chuva3reflexo": {"curva":"suave","chaves":[[0,0],[73.04,0],[73.27,1],[73.4,1],[73.91,0]]},
+    "chuva3salto": {"curva":"suave","chaves":[[0,0],[73,0],[73.11,1],[73.36,1],[73.56,0]]},
+    "chuva4Y": {"curva":"linear","chaves":[[0,277],[72.98,277],[73.24,335],[73.56,460]]},
+    "chuva4cai": {"curva":"suave","chaves":[[0,0],[72.95,0],[73.12,1],[73.51,1],[73.62,0]]},
+    "chuva4z": {"curva":"suave","chaves":[[0,0.03],[73.5,0.03],[73.73,0.476],[74.08,0.025]]},
+    "chuva4anel": {"curva":"suave","chaves":[[0,0.01],[73.56,0.01],[74.39,0.448]]},
+    "chuva4reflexo": {"curva":"suave","chaves":[[0,0],[73.55,0],[73.78,1],[73.91,1],[74.42,0]]},
+    "chuva4salto": {"curva":"suave","chaves":[[0,0],[73.51,0],[73.62,1],[73.87,1],[74.07,0]]},
+    "chuva5Y": {"curva":"linear","chaves":[[0,277],[73.55,277],[73.81,335],[74.13,460]]},
+    "chuva5cai": {"curva":"suave","chaves":[[0,0],[73.52,0],[73.69,1],[74.08,1],[74.19,0]]},
+    "chuva5z": {"curva":"suave","chaves":[[0,0.03],[74.07,0.03],[74.3,0.612],[74.65,0.025]]},
+    "chuva5anel": {"curva":"suave","chaves":[[0,0.01],[74.13,0.01],[74.96,0.576]]},
+    "chuva5reflexo": {"curva":"suave","chaves":[[0,0],[74.12,0],[74.35,1],[74.48,1],[74.99,0]]},
+    "chuva5salto": {"curva":"suave","chaves":[[0,0],[74.08,0],[74.19,1],[74.44,1],[74.64,0]]},
+    "chuva6Y": {"curva":"linear","chaves":[[0,277],[74.28,277],[74.54,335],[74.86,460]]},
+    "chuva6cai": {"curva":"suave","chaves":[[0,0],[74.25,0],[74.42,1],[74.81,1],[74.92,0]]},
+    "chuva6z": {"curva":"suave","chaves":[[0,0.03],[74.8,0.03],[75.03,0.4624],[75.38,0.025]]},
+    "chuva6anel": {"curva":"suave","chaves":[[0,0.01],[74.86,0.01],[75.69,0.4352]]},
+    "chuva6reflexo": {"curva":"suave","chaves":[[0,0],[74.85,0],[75.08,1],[75.21,1],[75.72,0]]},
+    "chuva6salto": {"curva":"suave","chaves":[[0,0],[74.81,0],[74.92,1],[75.17,1],[75.37,0]]},
+    "chuva7Y": {"curva":"linear","chaves":[[0,277],[74.86,277],[75.12,335],[75.44,460]]},
+    "chuva7cai": {"curva":"suave","chaves":[[0,0],[74.83,0],[75,1],[75.39,1],[75.5,0]]},
+    "chuva7z": {"curva":"suave","chaves":[[0,0.03],[75.38,0.03],[75.61,0.4964],[75.96,0.025]]},
+    "chuva7anel": {"curva":"suave","chaves":[[0,0.01],[75.44,0.01],[76.27,0.4672]]},
+    "chuva7reflexo": {"curva":"suave","chaves":[[0,0],[75.43,0],[75.66,1],[75.79,1],[76.3,0]]},
+    "chuva7salto": {"curva":"suave","chaves":[[0,0],[75.39,0],[75.5,1],[75.75,1],[75.95,0]]},
+    "chuva8Y": {"curva":"linear","chaves":[[0,277],[75.58,277],[75.84,335],[76.16,460]]},
+    "chuva8cai": {"curva":"suave","chaves":[[0,0],[75.55,0],[75.72,1],[76.11,1],[76.22,0]]},
+    "chuva8z": {"curva":"suave","chaves":[[0,0.03],[76.1,0.03],[76.33,0.3604],[76.68,0.025]]},
+    "chuva8anel": {"curva":"suave","chaves":[[0,0.01],[76.16,0.01],[76.99,0.3392]]},
+    "chuva8reflexo": {"curva":"suave","chaves":[[0,0],[76.15,0],[76.38,1],[76.51,1],[77.02,0]]},
+    "chuva8salto": {"curva":"suave","chaves":[[0,0],[76.11,0],[76.22,1],[76.47,1],[76.67,0]]},
+    "chuva9Y": {"curva":"linear","chaves":[[0,277],[76.28,277],[76.54,335],[76.86,460]]},
+    "chuva9cai": {"curva":"suave","chaves":[[0,0],[76.25,0],[76.42,1],[76.81,1],[76.92,0]]},
+    "chuva9z": {"curva":"suave","chaves":[[0,0.03],[76.8,0.03],[77.03,0.306],[77.38,0.025]]},
+    "chuva9anel": {"curva":"suave","chaves":[[0,0.01],[76.86,0.01],[77.69,0.288]]},
+    "chuva9reflexo": {"curva":"suave","chaves":[[0,0],[76.85,0],[77.08,1],[77.21,1],[77.72,0]]},
+    "chuva9salto": {"curva":"suave","chaves":[[0,0],[76.81,0],[76.92,1],[77.17,1],[77.37,0]]},
+    "chuva10Y": {"curva":"linear","chaves":[[0,277],[76.88,277],[77.14,335],[77.46,460]]},
+    "chuva10cai": {"curva":"suave","chaves":[[0,0],[76.85,0],[77.02,1],[77.41,1],[77.52,0]]},
+    "chuva10z": {"curva":"suave","chaves":[[0,0.03],[77.4,0.03],[77.63,0.3604],[77.98,0.025]]},
+    "chuva10anel": {"curva":"suave","chaves":[[0,0.01],[77.46,0.01],[78.29,0.3392]]},
+    "chuva10reflexo": {"curva":"suave","chaves":[[0,0],[77.45,0],[77.68,1],[77.81,1],[78.32,0]]},
+    "chuva10salto": {"curva":"suave","chaves":[[0,0],[77.41,0],[77.52,1],[77.77,1],[77.97,0]]},
+    "chuva11Y": {"curva":"linear","chaves":[[0,277],[77.59,277],[77.85,335],[78.17,460]]},
+    "chuva11cai": {"curva":"suave","chaves":[[0,0],[77.56,0],[77.73,1],[78.12,1],[78.23,0]]},
+    "chuva11z": {"curva":"suave","chaves":[[0,0.03],[78.11,0.03],[78.34,0.3264],[78.69,0.025]]},
+    "chuva11anel": {"curva":"suave","chaves":[[0,0.01],[78.17,0.01],[79,0.3072]]},
+    "chuva11reflexo": {"curva":"suave","chaves":[[0,0],[78.16,0],[78.39,1],[78.52,1],[79.03,0]]},
+    "chuva11salto": {"curva":"suave","chaves":[[0,0],[78.12,0],[78.23,1],[78.48,1],[78.68,0]]},
+    "garoando": {"curva":"suave","chaves":[[0,0],[71.5,0],[73.23,1],[76.65,1],[78.16,0]]},
+    "mostrarComMaos": {"curva":"suave","chaves":[[0,0],[86.13,0],[86.6,1],[88.41,1],[88.98,0]]},
+    "janelaY": {"curva":"suave","chaves":[[0,470],[37.54,470],[39.65,592],[40.3,590],[41.6,470]]},
+    "ampliar": {"curva":"suave","chaves":[[0,0.637],[37.52,0.637],[39.3,0.376],[40.37,0.37],[41.63,0.637]]},
+    "aviso": {"curva":"suave","chaves":[[0,0],[25.9,0],[26.6,1],[63.4,1],[64.17,0]]}
+  },
+  "relacoes": [],
+  "grupos": [
+    {
+      "id": "monte",
+      "camadas": [
+        {"arte":"pequena","x":60,"y":0,"escala":0.46},
+        {"arte":"pequena","x":-63,"y":28,"escala":0.59},
+        {"arte":"pequena","x":9,"y":-50,"escala":0.72},
+        {"arte":"pequena","x":74,"y":46,"escala":0.85},
+        {"arte":"pequena","x":-133,"y":-11,"escala":0.46},
+        {"arte":"pequena","x":125,"y":-38,"escala":0.59},
+        {"arte":"pequena","x":-42,"y":74,"escala":0.72},
+        {"arte":"pequena","x":-79,"y":-73,"escala":0.85},
+        {"arte":"pequena","x":170,"y":30,"escala":0.46},
+        {"arte":"pequena","x":-177,"y":35,"escala":0.59},
+        {"arte":"pequena","x":85,"y":-87,"escala":0.72},
+        {"arte":"pequena","x":63,"y":96,"escala":0.85},
+        {"arte":"pequena","x":-188,"y":-53,"escala":0.46},
+        {"arte":"pequena","x":221,"y":-23,"escala":0.59},
+        {"arte":"pequena","x":-135,"y":92,"escala":0.72},
+        {"arte":"pequena","x":-31,"y":-115,"escala":0.85},
+        {"arte":"pequena","x":190,"y":77,"escala":0.46},
+        {"arte":"pequena","x":-256,"y":5,"escala":0.59},
+        {"arte":"pequena","x":187,"y":-89,"escala":0.72},
+        {"arte":"pequena","x":-13,"y":130,"escala":0.85},
+        {"arte":"pequena","x":-177,"y":-102,"escala":0.46},
+        {"arte":"pequena","x":281,"y":18,"escala":0.59},
+        {"arte":"pequena","x":-238,"y":79,"escala":0.72},
+        {"arte":"pequena","x":65,"y":-139,"escala":0.85},
+        {"arte":"pequena","x":150,"y":126,"escala":0.46},
+        {"arte":"pequena","x":-293,"y":-45,"escala":0.59},
+        {"arte":"pequena","x":285,"y":-63,"escala":0.72},
+        {"arte":"pequena","x":-124,"y":142,"escala":0.85},
+        {"arte":"pequena","x":-110,"y":-147,"escala":0.46}
+      ]
+    },
+    {
+      "id": "fundo",
+      "camadas": [
+        {"arte":"vale","x":0,"y":232},
+        {"arte":"longe","x":["tempo",8,-10],"y":180,"escala":0.78,"alfa":0.28},
+        {"arte":"longe","x":["tempo",-7,1030],"y":176,"escala":0.85,"alfa":0.28},
+        {"arte":"longe","x":["tempo",-4,770],"y":95,"escala":0.29,"alfa":0.28},
+        {"arte":"soloPe","x":0,"y":0}
+      ]
+    },
+    {
+      "id": "lago",
+      "camadas": [
+        {"arte":"poca","x":0,"y":0},
+        {"arte":"brilho","x":-301,"y":-3,"escala":"brilha"},
+        {"arte":"brilho","x":260,"y":14,"escala":["brilha",-0.7,0.95]}
+      ]
+    },
+    {"id":"astro","camadas":[{"arte":"raios","x":0,"y":0,"giro":["tempo",12,-23]},{"arte":"sol","x":0,"y":0}]},
+    {
+      "id": "faiscas",
+      "camadas": [{"arte":"estrela","x":-224,"y":-29,"escala":"brilha"},{"arte":"estrela","x":149,"y":10,"escala":["brilha",-0.65,1.11]}]
+    },
+    {
+      "id": "foco",
+      "camadas": [
+        {"grupo":"lago","x":332,"y":791,"escala":["nivel",0.68,0]},
+        {"arte":"feixe","x":"solX","y":"solY","alfa":"luz","escala":1.73},
+        {"grupo":"astro","x":"solX","y":"solY","escala":"calor"},
+        {"arte":"nuvem","x":"nuvemX","y":"nuvemY","escala":"fofa"},
+        {"arte":"onda","x":345,"y":793,"escala":["raio1",0.79,0],"alfa":"pulso1"},
+        {"arte":"onda","x":345,"y":793,"escala":["raio2",0.79,0],"alfa":"pulso2"},
+        {"arte":"onda","x":331,"y":793,"escala":["raio3",0.79,0],"alfa":"pulso3"},
+        {"arte":"onda","x":307,"y":793,"escala":["raio4",0.79,0],"alfa":"pulso4"},
+        {"arte":"onda","x":307,"y":793,"escala":["raio5",0.79,0],"alfa":"pulso5"},
+        {"arte":"gota","x":351,"y":"queda","escala":"gota","alfa":"vis"},
+        {"arte":"velo","x":351,"y":"queda","escala":"gota","alfa":"vis"},
+        {"arte":"salto","x":351,"y":791,"alfa":"fimSalto","escala":["coroa",1.21,0]},
+        {"arte":"gota","x":["abrir",-236.08,351],"y":["arco",-258.72,789],"escala":0.21,"alfa":"impulso"},
+        {"arte":"gota","x":["abrir",290.56,351],"y":["arco",-183.48000000000002,789],"escala":0.17,"alfa":"impulso"},
+        {"arte":"gota","x":["abrir",-136.20000000000002,351],"y":["arco",-304.92,789],"escala":0.146,"alfa":"impulso"},
+        {"arte":"gota","x":["abrir",127.12,351],"y":["arco",-323.40000000000003,789],"escala":0.19,"alfa":"impulso"},
+        {"arte":"gota","x":["abrir",187.95600000000002,351],"y":["arco",-154.44,789],"escala":0.087,"alfa":"impulso"},
+        {"arte":"gota","x":["abrir",-297.824,351],"y":["arco",-138.6,789],"escala":0.105,"alfa":"impulso"},
+        {"arte":"gota","x":352,"y":"ultimoPingo","escala":0.6,"alfa":"final"},
+        {"arte":"velo","x":352,"y":"ultimoPingo","escala":0.6,"alfa":"final"},
+        {"grupo":"faiscas","x":332,"y":791,"escala":["nivel",0.68,0],"alfa":"tarde"}
+      ]
+    },
+    {
+      "id": "paisagemAlta",
+      "camadas": [
+        {"arte":"altitude","x":0,"y":0},
+        {"arte":"longe","x":["tempo",-4,415],"y":["altura",0.49,13],"escala":0.85,"alfa":0.46},
+        {"arte":"longe","x":["tempo",5,667],"y":["altura",1,44],"escala":1.04,"alfa":0.6},
+        {"arte":"longe","x":["tempo",-4,330],"y":["altura",0.89,686],"escala":1.3,"alfa":0.65},
+        {"arte":"longe","x":["tempo",-6,1300],"y":["altura",0.72,847],"escala":1.2,"alfa":0.7},
+        {"arte":"longe","x":["tempo",6,-64],"y":["altura",0.75,1176],"escala":0.58},
+        {"arte":"brisaClara","x":["tempo",4,633],"y":["altura",0.55,1198],"escala":0.68,"alfa":0.58},
+        {"arte":"plataforma","x":218,"y":1380}
+      ]
+    },
+    {
+      "id": "trajeto",
+      "camadas": [{"grupo":"fundo","x":0,"y":0},{"grupo":"paisagemAlta","x":0,"y":0,"alfa":"alto"},{"arte":"cortina","x":0,"y":0,"alfa":"garoa"}]
+    },
+    {
+      "id": "termometro",
+      "camadas": [
+        {"arte":"medidor","x":0,"y":0},
+        {"arte":"coluna","x":0,"y":"sobeMedidor","recorte":"tubo"},
+        {"arte":"calido","x":0,"y":0,"alfa":"quente"},
+        {"arte":"reflexo","x":0,"y":0}
+      ]
+    },
+    {
+      "id": "arEmAlta",
+      "camadas": [
+        {"arte":"seta-ar","percurso":{"pontos":[[90,604],[90,231]],"passo":191,"fase":["tempo",154,93],"tamanho":0.94,"orientar":false}},
+        {"arte":"seta-ar","percurso":{"pontos":[[236,612],[236,278]],"passo":182,"fase":["tempo",160,34],"tamanho":0.93,"orientar":false}},
+        {"arte":"placaAr","x":166,"y":667,"escala":0.767,"papel":"rotulo"}
+      ]
+    },
+    {
+      "id": "goticulas",
+      "camadas": [
+        {"arte":"gota","x":"baixaX","y":"baixaY","escala":0.53},
+        {"arte":"gota","x":"longeX","y":"longeY","escala":0.62},
+        {"arte":"gota","x":-302,"y":["baixaY",0.41,-393],"escala":0.42},
+        {"arte":"gota","x":126,"y":["longeY",1,-550],"escala":0.36}
+      ]
+    },
+    {
+      "id": "profundidade",
+      "camadas": [
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[-471,550],[-537,271,-402,-306,-471,-550]],"passo":132,"fase":["aoFundo",0.59,12],"tamanho":0.46,"orientar":false},
+          "alfa": 0.43
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[-410,550],[-476,271,-341,-306,-410,-550]],"passo":161,"fase":["aoFundo",0.72,40],"tamanho":0.51,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[-324,550],[-390,271,-255,-306,-324,-550]],"passo":182,"fase":["aoFundo",0.85,10],"tamanho":0.6,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[-258,550],[-324,271,-189,-306,-258,-550]],"passo":166,"fase":["aoFundo",0.98,72],"tamanho":0.65,"orientar":false},
+          "alfa": 0.43
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[-128,550],[-194,271,-59,-306,-128,-550]],"passo":198,"fase":["aoFundo",0.59,130],"tamanho":0.37,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[47,550],[-19,271,116,-306,47,-550]],"passo":217,"fase":["aoFundo",0.72,123],"tamanho":0.48,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[140,550],[74,271,209,-306,140,-550]],"passo":266,"fase":["aoFundo",0.85,55],"tamanho":0.44,"orientar":false},
+          "alfa": 0.43
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[260,550],[194,271,329,-306,260,-550]],"passo":215,"fase":["aoFundo",0.98,90],"tamanho":0.53,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[326,550],[260,271,395,-306,326,-550]],"passo":195,"fase":["aoFundo",0.59,132],"tamanho":0.56,"orientar":false},
+          "alfa": 0.29
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[413,550],[347,271,482,-306,413,-550]],"passo":166,"fase":["aoFundo",0.72,150],"tamanho":0.71,"orientar":false},
+          "alfa": 0.43
+        },
+        {
+          "arte": "distante",
+          "percurso": {"pontos":[[468,550],[402,271,537,-306,468,-550]],"passo":151,"fase":["aoFundo",0.85,72],"tamanho":0.43,"orientar":false},
+          "alfa": 0.29
+        }
+      ]
+    },
+    {
+      "id": "correntes",
+      "camadas": [
+        {
+          "arte": "seta-ar",
+          "percurso": {"pontos":[[-385,297],[-411,124,-359,-124,-385,-297]],"passo":249,"fase":["fluxo",1,18],"tamanho":0.92,"orientar":false},
+          "alfa": "ar"
+        },
+        {
+          "arte": "seta-ar",
+          "percurso": {"pontos":[[385,297],[359,124,411,-124,385,-297]],"passo":249,"fase":["fluxo",1,112],"tamanho":0.92,"orientar":false},
+          "alfa": "ar"
+        },
+        {
+          "arte": "seta-ar",
+          "percurso": {"pontos":[[0,297],[-26,124,26,-124,0,-297]],"passo":249,"fase":["fluxo",1,96],"tamanho":0.92,"orientar":false},
+          "alfa": "arcentro"
+        }
+      ]
+    },
+    {
+      "id": "dupla",
+      "camadas": [
+        {"arte":"rastro","x":"ax","y":"ay","escala":1,"alfa":"quedaInicial"},
+        {"arte":"rastro","x":"bx","y":"by","escala":1,"alfa":"quedaInicial"},
+        {"arte":"gota","x":"ax","y":"ay"},
+        {"arte":"gota","x":"bx","y":"by"},
+        {"arte":"foco","x":"ax","y":"ay","alfa":"atencao","giro":-64},
+        {"arte":"foco","x":"bx","y":"by","alfa":"atencao","giro":23}
+      ]
+    },
+    {
+      "id": "uniao1",
+      "camadas": [
+        {"arte":"juncao1-1","x":0,"y":0,"alfa":"fase1-1"},
+        {"arte":"juncao1-3","x":0,"y":0,"alfa":"fase1-3"},
+        {"arte":"juncao1-5","x":0,"y":0,"alfa":"fase1-5"},
+        {"arte":"juncao1-7","x":0,"y":0,"alfa":"fase1-7"},
+        {"arte":"juncao1-9","x":0,"y":0,"alfa":"fase1-9"},
+        {"arte":"juncao1-11","x":0,"y":0,"alfa":"fase1-11"},
+        {"arte":"juncao1-13","x":0,"y":0,"alfa":"fase1-13"},
+        {"arte":"juncao1-15","x":0,"y":0,"alfa":"fase1-15"},
+        {"arte":"juncao1-17","x":0,"y":0,"alfa":"fase1-17"},
+        {"arte":"juncao1-19","x":0,"y":0,"alfa":"fase1-19"},
+        {"arte":"juncao1-21","x":0,"y":0,"alfa":"fase1-21"},
+        {"arte":"juncao1-23","x":0,"y":0,"alfa":"fase1-23"},
+        {"arte":"juncao1-25","x":0,"y":0,"alfa":"fase1-25"},
+        {"arte":"juncao1-27","x":0,"y":0,"alfa":"fase1-27"},
+        {"arte":"rastro","x":0,"y":0,"escala":1.259921,"alfa":"quedaMacro"},
+        {"arte":"gota","x":0,"y":0,"alfa":"fase1-29","escala":1.259921}
+      ]
+    },
+    {
+      "id": "uniao2",
+      "camadas": [
+        {"arte":"juncao2-1","x":0,"y":0,"alfa":"fase2-1"},
+        {"arte":"juncao2-3","x":0,"y":0,"alfa":"fase2-3"},
+        {"arte":"juncao2-5","x":0,"y":0,"alfa":"fase2-5"},
+        {"arte":"juncao2-7","x":0,"y":0,"alfa":"fase2-7"},
+        {"arte":"juncao2-9","x":0,"y":0,"alfa":"fase2-9"},
+        {"arte":"juncao2-11","x":0,"y":0,"alfa":"fase2-11"},
+        {"arte":"juncao2-13","x":0,"y":0,"alfa":"fase2-13"},
+        {"arte":"juncao2-15","x":0,"y":0,"alfa":"fase2-15"},
+        {"arte":"juncao2-17","x":0,"y":0,"alfa":"fase2-17"},
+        {"arte":"juncao2-19","x":0,"y":0,"alfa":"fase2-19"},
+        {"arte":"juncao2-21","x":0,"y":0,"alfa":"fase2-21"},
+        {"arte":"juncao2-23","x":0,"y":0,"alfa":"fase2-23"},
+        {"arte":"juncao2-25","x":0,"y":0,"alfa":"fase2-25"},
+        {"arte":"juncao2-27","x":0,"y":0,"alfa":"fase2-27"},
+        {"arte":"gota","x":0,"y":0,"alfa":"fase2-29","escala":1.4190218}
+      ]
+    },
+    {
+      "id": "uniao3",
+      "camadas": [
+        {"arte":"juncao3-1","x":0,"y":0,"alfa":"fase3-1"},
+        {"arte":"juncao3-3","x":0,"y":0,"alfa":"fase3-3"},
+        {"arte":"juncao3-5","x":0,"y":0,"alfa":"fase3-5"},
+        {"arte":"juncao3-7","x":0,"y":0,"alfa":"fase3-7"},
+        {"arte":"juncao3-9","x":0,"y":0,"alfa":"fase3-9"},
+        {"arte":"juncao3-11","x":0,"y":0,"alfa":"fase3-11"},
+        {"arte":"juncao3-13","x":0,"y":0,"alfa":"fase3-13"},
+        {"arte":"juncao3-15","x":0,"y":0,"alfa":"fase3-15"},
+        {"arte":"juncao3-17","x":0,"y":0,"alfa":"fase3-17"},
+        {"arte":"juncao3-19","x":0,"y":0,"alfa":"fase3-19"},
+        {"arte":"juncao3-21","x":0,"y":0,"alfa":"fase3-21"},
+        {"arte":"juncao3-23","x":0,"y":0,"alfa":"fase3-23"},
+        {"arte":"juncao3-25","x":0,"y":0,"alfa":"fase3-25"},
+        {"arte":"juncao3-27","x":0,"y":0,"alfa":"fase3-27"},
+        {"arte":"gota","x":0,"y":0,"alfa":"fase3-29","escala":1.5602946}
+      ]
+    },
+    {
+      "id": "ampliacao",
+      "camadas": [
+        {"arte":"fundo","papel":"instrumento"},
+        {"grupo":"profundidade","papel":"apoio"},
+        {"grupo":"correntes","x":"brisa"},
+        {"grupo":"goticulas","x":0,"y":0,"alfa":"outros"},
+        {"grupo":"dupla","x":0,"y":0,"alfa":"inicio"},
+        {"arte":"gota","x":"cx","y":"cy","escala":0.95,"alfa":"terceira"},
+        {"arte":"gota","x":"dx","y":"dy","escala":0.98,"alfa":"quarta"},
+        {"grupo":"uniao1","x":"centroX1","y":"centroY1"},
+        {"grupo":"uniao2","x":"centroX2","y":"centroY2"},
+        {"grupo":"uniao3","x":"centroX3","y":"centroY3"}
+      ]
+    },
+    {
+      "id": "lupaAtiva",
+      "camadas": [{"arte":"lupa","x":0,"y":0,"giro":-173,"papel":"instrumento"},{"grupo":"ampliacao","x":0,"y":0,"recorte":"lente"}]
+    },
+    {"id":"lupaCurta","camadas":[{"arte":"ampliadas","x":336,"y":809,"papel":"rotulo"}]},
+    {
+      "id": "emVolta",
+      "camadas": [
+        {"arte":"fundo","x":0,"y":0,"papel":"instrumento"},
+        {"grupo":"profundidade","x":0,"y":0,"alfa":0.59,"papel":"apoio"},
+        {"arte":"gota","x":-371,"y":"flutua0","escala":["fundoGotas",0.65,0],"alfa":"outras"},
+        {"arte":"gota","x":319,"y":"flutua1","escala":["fundoGotas",0.76,0],"alfa":"outras"},
+        {"arte":"gota","x":286,"y":"flutua2","escala":["fundoGotas",0.7,0],"alfa":"outras"},
+        {"arte":"gota","x":-291,"y":"flutua3","escala":["fundoGotas",0.48,0],"alfa":"outras"},
+        {"arte":"gota","x":150,"y":"flutua4","escala":["fundoGotas",0.45,0],"alfa":"outras"},
+        {"arte":"gota","x":-138,"y":"flutua5","escala":["fundoGotas",0.35,0],"alfa":"outras"},
+        {"arte":"gota","x":-106,"y":"flutua6","escala":["fundoGotas",0.55,0],"alfa":"outras"},
+        {"arte":"gota","x":62,"y":"flutua7","escala":["fundoGotas",0.56,0],"alfa":"outras"},
+        {"arte":"gota","x":439,"y":"flutua8","escala":["fundoGotas",0.36,0],"alfa":"outras"},
+        {"arte":"gota","x":-421,"y":"flutua9","escala":["fundoGotas",0.45,0],"alfa":"outras"},
+        {"arte":"gota","x":311,"y":"flutua10","escala":["fundoGotas",0.45,0],"alfa":"outras"},
+        {"arte":"gota","x":44,"y":"flutua11","escala":["fundoGotas",0.47,0],"alfa":"outras"},
+        {"arte":"gota","x":-175,"y":"flutua12","escala":["fundoGotas",0.46,0],"alfa":"outras"},
+        {"arte":"gota","x":120,"y":"flutua13","escala":["fundoGotas",0.34,0],"alfa":"outras"},
+        {"arte":"gota","x":0,"y":"ajusteY","escala":"tamanhoGotinha"},
+        {"arte":"particula","x":0,"y":"ajusteY","escala":"tamanhoPoeira"},
+        {"arte":"sinalPoeira","x":0,"y":-11,"alfa":"textoPoeira","papel":"rotulo"},
+        {"grupo":"monte","x":0,"y":0,"escala":1.36,"alfa":"muitas"}
+      ]
+    },
+    {
+      "id": "primeiroPlano",
+      "camadas": [{"arte":"lupa","x":0,"y":0,"giro":-173,"papel":"instrumento"},{"grupo":"emVolta","x":0,"y":0,"recorte":"lente"}]
+    },
+    {
+      "id": "contraste",
+      "camadas": [
+        {"arte":"fluxoVertical","x":593,"y":599},
+        {"arte":"fluxoVertical","x":90,"y":599},
+        {
+          "arte": "seta-ar",
+          "percurso": {"pontos":[[90,796],[40,668,120,487,90,409]],"passo":212,"fase":["tempo",146,21],"tamanho":1.05,"orientar":false}
+        },
+        {
+          "arte": "seta-ar",
+          "percurso": {"pontos":[[593,796],[543,668,623,487,593,409]],"passo":209,"fase":["tempo",158,122],"tamanho":1.05,"orientar":false}
+        },
+        {"arte":"placaAr","x":333,"y":788,"escala":0.82,"papel":"rotulo"}
+      ]
+    },
+    {
+      "id": "chuvinha",
+      "camadas": [
+        {
+          "arte": "chuvisco",
+          "percurso": {"pontos":[[83.4,457],[78.60000000000002,786.12]],"passo":183,"fase":["tempo",414.64,0],"tamanho":0.5658,"orientar":false}
+        },
+        {
+          "arte": "chuvisco",
+          "percurso": {
+            "pontos": [[166.20000000000002,457],[161.4,786.12]],
+            "passo": 199,
+            "fase": ["tempo",431.67999999999995,65],
+            "tamanho": 0.6888000000000001,
+            "orientar": false
+          }
+        },
+        {
+          "arte": "chuvisco",
+          "percurso": {
+            "pontos": [[249,457],[244.2,786.12]],
+            "passo": 215,
+            "fase": ["tempo",448.71999999999997,130],
+            "tamanho": 0.8118000000000001,
+            "orientar": false
+          }
+        },
+        {
+          "arte": "chuvisco",
+          "percurso": {"pontos":[[331.8,457],[327,786.12]],"passo":231,"fase":["tempo",465.76,195],"tamanho":0.5658,"orientar":false}
+        },
+        {
+          "arte": "chuvisco",
+          "percurso": {
+            "pontos": [[414.6,457],[409.8,786.12]],
+            "passo": 247,
+            "fase": ["tempo",482.79999999999995,260],
+            "tamanho": 0.6888000000000001,
+            "orientar": false
+          }
+        },
+        {
+          "arte": "chuvisco",
+          "percurso": {"pontos":[[497.4,457],[492.6,786.12]],"passo":263,"fase":["tempo",499.84,325],"tamanho":0.8118000000000001,"orientar":false}
+        },
+        {
+          "arte": "chuvisco",
+          "percurso": {"pontos":[[580.2,457],[575.4,786.12]],"passo":279,"fase":["tempo",516.88,390],"tamanho":0.5658,"orientar":false}
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "camadas": [
+        {"grupo":"foco","x":0,"y":0,"alfa":"sai"},
+        {"grupo":"arEmAlta","x":0,"y":0,"alfa":"vento"},
+        {"grupo":"termometro","x":529,"y":407,"escala":1.955,"alfa":"medir"},
+        {"grupo":"lupaAtiva","x":373,"y":"janelaY","escala":"ampliar","alfa":"olhar"},
+        {"arte":"subida","x":367,"y":686,"escala":0.778,"alfa":"aSeta","papel":"rotulo"},
+        {"arte":"nuvem","x":383,"y":274,"escala":0.56,"alfa":"nasce"},
+        {"grupo":"primeiroPlano","x":373,"y":"janelaY","escala":"ampliar","alfa":"partes"},
+        {"grupo":"contraste","x":0,"y":0,"alfa":"correnteFinal"},
+        {"arte":"marcaChao","x":332,"y":791,"alfa":"lembrar","escala":0.728},
+        {"grupo":"lago","x":332,"y":791,"escala":["pocaVolta",0.685,0],"alfa":"molhar"},
+        {"arte":"feixe","x":"solFimX","y":"solFimY","alfa":"ilumina","escala":1.74},
+        {"grupo":"astro","x":"solFimX","y":"solFimY","alfa":"solVolta","escala":"solFimT"},
+        {"arte":"nuvem","x":"nimbusX","y":"nimbusY","escala":"nimbusZ","alfa":"saidaNuvem"},
+        {"arte":"gota","x":"caminhoX","y":"saindo","escala":"tamanhoFinal","alfa":"quedaFinal"},
+        {"arte":"onda","x":341,"y":791,"escala":["chuva0anel",0.81,0],"alfa":"chuva0reflexo"},
+        {"arte":"salto","x":341,"y":791,"escala":"chuva0z","alfa":"chuva0salto"},
+        {"arte":"gota","x":433,"y":["chuva1Y",1.79,-32.4],"escala":0.29145600000000005,"alfa":"chuva1cai"},
+        {"arte":"velo","x":433,"y":["chuva1Y",1.79,-32.4],"escala":0.29145600000000005,"alfa":"chuva1cai"},
+        {"arte":"onda","x":433,"y":791,"escala":["chuva1anel",0.81,0],"alfa":"chuva1reflexo"},
+        {"arte":"salto","x":433,"y":791,"escala":"chuva1z","alfa":"chuva1salto"},
+        {"arte":"gota","x":297.76,"y":["chuva2Y",1.79,-32.4],"escala":0.244992,"alfa":"chuva2cai"},
+        {"arte":"velo","x":297.76,"y":["chuva2Y",1.79,-32.4],"escala":0.244992,"alfa":"chuva2cai"},
+        {"arte":"onda","x":297.76,"y":791,"escala":["chuva2anel",0.81,0],"alfa":"chuva2reflexo"},
+        {"arte":"salto","x":297.76,"y":791,"escala":"chuva2z","alfa":"chuva2salto"},
+        {"arte":"gota","x":203.92,"y":["chuva3Y",1.79,-32.4],"escala":0.261888,"alfa":"chuva3cai"},
+        {"arte":"velo","x":203.92,"y":["chuva3Y",1.79,-32.4],"escala":0.261888,"alfa":"chuva3cai"},
+        {"arte":"onda","x":203.92,"y":791,"escala":["chuva3anel",0.81,0],"alfa":"chuva3reflexo"},
+        {"arte":"salto","x":203.92,"y":791,"escala":"chuva3z","alfa":"chuva3salto"},
+        {"arte":"gota","x":356.64,"y":["chuva4Y",1.79,-32.4],"escala":0.29568,"alfa":"chuva4cai"},
+        {"arte":"velo","x":356.64,"y":["chuva4Y",1.79,-32.4],"escala":0.29568,"alfa":"chuva4cai"},
+        {"arte":"onda","x":356.64,"y":791,"escala":["chuva4anel",0.81,0],"alfa":"chuva4reflexo"},
+        {"arte":"salto","x":356.64,"y":791,"escala":"chuva4z","alfa":"chuva4salto"},
+        {"arte":"gota","x":490.04,"y":["chuva5Y",1.79,-32.4],"escala":0.38016,"alfa":"chuva5cai"},
+        {"arte":"velo","x":490.04,"y":["chuva5Y",1.79,-32.4],"escala":0.38016,"alfa":"chuva5cai"},
+        {"arte":"onda","x":490.04,"y":791,"escala":["chuva5anel",0.81,0],"alfa":"chuva5reflexo"},
+        {"arte":"salto","x":490.04,"y":791,"escala":"chuva5z","alfa":"chuva5salto"},
+        {"arte":"gota","x":263.72,"y":["chuva6Y",1.79,-32.4],"escala":0.287232,"alfa":"chuva6cai"},
+        {"arte":"velo","x":263.72,"y":["chuva6Y",1.79,-32.4],"escala":0.287232,"alfa":"chuva6cai"},
+        {"arte":"onda","x":263.72,"y":791,"escala":["chuva6anel",0.81,0],"alfa":"chuva6reflexo"},
+        {"arte":"salto","x":263.72,"y":791,"escala":"chuva6z","alfa":"chuva6salto"},
+        {"arte":"gota","x":402.64,"y":["chuva7Y",1.79,-32.4],"escala":0.308352,"alfa":"chuva7cai"},
+        {"arte":"velo","x":402.64,"y":["chuva7Y",1.79,-32.4],"escala":0.308352,"alfa":"chuva7cai"},
+        {"arte":"onda","x":402.64,"y":791,"escala":["chuva7anel",0.81,0],"alfa":"chuva7reflexo"},
+        {"arte":"salto","x":402.64,"y":791,"escala":"chuva7z","alfa":"chuva7salto"},
+        {"arte":"gota","x":531.44,"y":["chuva8Y",1.79,-32.4],"escala":0.22387200000000002,"alfa":"chuva8cai"},
+        {"arte":"velo","x":531.44,"y":["chuva8Y",1.79,-32.4],"escala":0.22387200000000002,"alfa":"chuva8cai"},
+        {"arte":"onda","x":531.44,"y":791,"escala":["chuva8anel",0.81,0],"alfa":"chuva8reflexo"},
+        {"arte":"salto","x":531.44,"y":791,"escala":"chuva8z","alfa":"chuva8salto"},
+        {"arte":"gota","x":175.4,"y":["chuva9Y",1.79,-32.4],"escala":0.19008,"alfa":"chuva9cai"},
+        {"arte":"velo","x":175.4,"y":["chuva9Y",1.79,-32.4],"escala":0.19008,"alfa":"chuva9cai"},
+        {"arte":"onda","x":175.4,"y":791,"escala":["chuva9anel",0.81,0],"alfa":"chuva9reflexo"},
+        {"arte":"salto","x":175.4,"y":791,"escala":"chuva9z","alfa":"chuva9salto"},
+        {"arte":"gota","x":428.4,"y":["chuva10Y",1.79,-32.4],"escala":0.22387200000000002,"alfa":"chuva10cai"},
+        {"arte":"velo","x":428.4,"y":["chuva10Y",1.79,-32.4],"escala":0.22387200000000002,"alfa":"chuva10cai"},
+        {"arte":"onda","x":428.4,"y":791,"escala":["chuva10anel",0.81,0],"alfa":"chuva10reflexo"},
+        {"arte":"salto","x":428.4,"y":791,"escala":"chuva10z","alfa":"chuva10salto"},
+        {"arte":"gota","x":339.16,"y":["chuva11Y",1.79,-32.4],"escala":0.20275200000000002,"alfa":"chuva11cai"},
+        {"arte":"velo","x":339.16,"y":["chuva11Y",1.79,-32.4],"escala":0.20275200000000002,"alfa":"chuva11cai"},
+        {"arte":"onda","x":339.16,"y":791,"escala":["chuva11anel",0.81,0],"alfa":"chuva11reflexo"},
+        {"arte":"salto","x":339.16,"y":791,"escala":"chuva11z","alfa":"chuva11salto"},
+        {"grupo":"chuvinha","x":0,"y":0,"alfa":"garoando"},
+        {"grupo":"faiscas","x":332,"y":791,"escala":["pocaVolta",0.685,0],"alfa":"ilumina"},
+        {"arte":"apertar","x":["pocaVolta",276.9,332],"y":717,"giro":180,"alfa":"mostrarComMaos","escala":0.83},
+        {"arte":"apertar","x":["pocaVolta",-276.9,332],"y":717,"giro":0,"alfa":"mostrarComMaos","escala":0.83},
+        {"grupo":"lupaCurta","alfa":"aviso","papel":"rotulo"}
+      ]
+    }
+  ],
+  "paisagem": "trajeto",
+  "vista": "video",
+  "conferencias": [
+    {"nome":"Queda até a superfície","soma":["queda"],"limites":[463,792]},
+    {"nome":"Poça menor ao fim da exposição ao Sol","soma":["nivel"],"limites":[0.49,1]},
+    {"nome":"Sem chuva quando a poça diminui","soma":["final"],"limites":[0,0],"quadros":[339,450]},
+    {"nome":"Eixo horizontal da união 1","soma":["centroX1"],"limites":[-0.01,0.01],"quadros":[1548,1549]},
+    {"nome":"Eixo vertical da união 1","soma":["centroY1"],"limites":[-218.01,-217.99],"quadros":[1548,1549]},
+    {"nome":"Eixo horizontal da união 2","soma":["centroX2"],"limites":[-33.9470649,-33.9270649],"quadros":[1759,1760]},
+    {"nome":"Eixo vertical da união 2","soma":["centroY2"],"limites":[29.6895656,29.7095656],"quadros":[1759,1760]},
+    {"nome":"Eixo horizontal da união 3","soma":["centroX3"],"limites":[-44.4830491,-44.4630491],"quadros":[1826,1827]},
+    {"nome":"Eixo vertical da união 3","soma":["centroY3"],"limites":[132.5292741,132.5492741],"quadros":[1826,1827]},
+    {
+      "nome": "Continuidade da gota principal",
+      "soma": [
+        "inicio",
+        "fase1-1",
+        "fase1-3",
+        "fase1-5",
+        "fase1-7",
+        "fase1-9",
+        "fase1-11",
+        "fase1-13",
+        "fase1-15",
+        "fase1-17",
+        "fase1-19",
+        "fase1-21",
+        "fase1-23",
+        "fase1-25",
+        "fase1-27",
+        "fase1-29",
+        "fase2-1",
+        "fase2-3",
+        "fase2-5",
+        "fase2-7",
+        "fase2-9",
+        "fase2-11",
+        "fase2-13",
+        "fase2-15",
+        "fase2-17",
+        "fase2-19",
+        "fase2-21",
+        "fase2-23",
+        "fase2-25",
+        "fase2-27",
+        "fase2-29",
+        "fase3-1",
+        "fase3-3",
+        "fase3-5",
+        "fase3-7",
+        "fase3-9",
+        "fase3-11",
+        "fase3-13",
+        "fase3-15",
+        "fase3-17",
+        "fase3-19",
+        "fase3-21",
+        "fase3-23",
+        "fase3-25",
+        "fase3-27",
+        "fase3-29"
+      ],
+      "limites": [1,1],
+      "quadros": [1218,1878]
+    },
+    {"nome":"Contato horizontal da dupla","soma":["bx",["ax",-1,0]],"limites":[199.999,200.001],"quadros":[1548,1549]},
+    {"nome":"Altura no encontro","soma":["by",["ay",-1,0]],"limites":[-0.001,0.001],"quadros":[1548,1549]},
+    {"nome":"Contato 2 em x","soma":["cx",["centroX1",-1,0]],"limites":[153.5130155,153.5150155],"quadros":[1759,1760]},
+    {"nome":"Contato 2 em y","soma":["cy",["centroY1",-1,0]],"limites":[158.9674167,158.9694167],"quadros":[1759,1760]},
+    {"nome":"Contato 3 em x","soma":["dx",["centroX2",-1,0]],"limites":[-175.4543504,-175.4523504],"quadros":[1826,1827]},
+    {"nome":"Contato 3 em y","soma":["dy",["centroY2",-1,0]],"limites":[163.6118962,163.6138962],"quadros":[1826,1827]},
+    {"nome":"Subida das duas gotas com o ar","soma":["ay","by"],"limites":[-430,-120],"quadros":[1468,1484]},
+    {"nome":"A poça fica cheia durante a pergunta","soma":["pocaVolta"],"quadros":[2456,2567],"limites":[1,1]},
+    {"nome":"A poça encolhe com o Sol","soma":["pocaVolta"],"quadros":[2655,2670],"limites":[0.549,0.615]},
+    {"nome":"Gota na superfície","soma":["saindo"],"limites":[790,792],"quadros":[2126,2127]}
+  ],
+  "ritmo": "referencia"
+}

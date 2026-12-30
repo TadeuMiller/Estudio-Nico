@@ -1,0 +1,46 @@
+COMO A CHUVA SE FORMA?   •   ESTÚDIO NICO
+
+REFERÊNCIAS CIENTÍFICAS
+
+00:00 – 00:19,6 e 01:18,6 – 01:29
+O calor do Sol favorece a evaporação. O vapor de água é invisível e se mistura ao ar.
+USGS Water Science School • Evaporation and the Water Cycle
+https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle
+
+00:19,6 – 00:26
+À medida que o ar sobe, ele pode esfriar. Atingidas as condições necessárias, parte do vapor se condensa.
+Met Office • What is the difference between rain and showers?
+https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/rain/rain-and-showers
+
+00:26 – 00:40,6
+Gotinhas podem se formar em torno de partículas no ar. A poeira é um dos exemplos.
+NASA Science • How Do Clouds Form?
+https://science.nasa.gov/kids/earth/how-do-clouds-form/
+
+00:40,6 – 00:49,4 e 01:02,6 – 01:10,6
+As menores gotinhas caem lentamente em relação ao ar. Uma corrente ascendente pode levá-las para cima. Para descer em direção ao chão, a gota precisa cair em relação ao ar mais depressa do que a corrente sobe.
+National Weather Service • Clouds and Precipitation, primeira página
+https://www.weather.gov/media/zhu/ZHU_Training_Page/clouds/cloud_precipitation/cloud_precipitation.pdf#page=1
+
+00:49,4 – 01:02,6 e 01:10,6 – 01:18,6
+Em nuvens com água líquida, algumas gotinhas se encontram, se unem e crescem. Há também chuva que começa com a formação de gelo.
+National Weather Service • Cloud Development
+https://www.weather.gov/source/zhu/ZHU_Training_Page/clouds/cloud_development/clouds.htm
+
+LEITURA DO DESENHO
+
+A poça e o céu mostram etapas do ciclo da água. Não há garantia de que a mesma água retorne àquela poça. A história acompanha um dos caminhos possíveis da chuva.
+As setas para cima representam a corrente de ar. A lupa amplia gotas e partículas. O termômetro indica resfriamento, sem representar uma medição.
+As distâncias, os tamanhos e o tempo de secagem são ilustrativos. No desafio final supõe-se que a poça esteja sobre superfície impermeável, sem receber mais água.
+
+MATERIAIS E LICENÇAS
+
+• Roteiro, cenas e capa foram montados para o Estúdio Nico com os desenhos do projeto e novas peças vetoriais. O personagem e o modelo visual vieram do acervo local do Estúdio Nico. A autorização de uso do personagem e dos materiais preexistentes depende dos direitos que o Estúdio possui sobre eles. Não foi realizada uma auditoria independente dessa titularidade.
+• As páginas científicas foram usadas como referência factual. O pacote não contém fotos, vídeos, logotipos ou gravações das instituições.
+• Os efeitos de pulo, gota e apito foram sintetizados por código no modelo do Estúdio Nico, sem gravações de terceiros. Não há voz ou música.
+• Balão e título usam Montserrat Bold, versão local 9.000, The Montserrat Project Authors. Licença SIL Open Font License 1.1.
+https://github.com/JulietaUla/Montserrat
+https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/OFL.txt
+• Os rótulos dos desenhos usam DejaVu Sans Bold. Licença DejaVu Fonts, com as condições da Bitstream Vera e os respectivos avisos de autoria.
+https://dejavu-fonts.github.io/License.html
+• A capa e os dois vídeos contêm os textos renderizados em pixels. Nenhum arquivo de fonte é distribuído neste pacote.

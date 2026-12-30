@@ -63,7 +63,7 @@ def defs():
     put('<clipPath id="janela"><rect x="44" y="48" rx="44" width="992" height="624"/></clipPath>')
     put('</defs>')
 
-def iniciar(familia="cotidiano"):
+def iniciar(familia="cotidiano",redes=False):
     from .cenarios import desenhar_fundo, escuro
     global _noturno
     _noturno=escuro(familia)
@@ -71,6 +71,10 @@ def iniciar(familia="cotidiano"):
     put(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{HEIGHT}" viewBox="0 0 {W} {HEIGHT}" stroke-linejoin="round" stroke-linecap="round">')
     defs()
     desenhar_fundo(familia)
+    if redes:
+        group()
+        group()
+        return
     group(transform=f'translate({ORIGEM_X} {ORIGEM_Y}) scale({ESCALA_CENA})')
     group(extra='clip-path="url(#cena)"')
 

@@ -44,6 +44,14 @@ def apresentar(x,y,z,estado,t,olhar,bracos):
     rect(14, 190, 77, 67, dark, 15)
     rect(14, 190, 77, 32, teal, 10)
     bolt(52, 218, 0.65)
+    cabeca(estado,t,olhar)
+    c.restore()
+
+
+def cabeca(estado,t,olhar):
+    """Mesma geometria na animação e na conferência de pixels do rosto e do boné."""
+    c=d.c
+    _,faixa,bone=d.ROUPAS["casual"]
     tilt=estado.face[5]
     acento=estado.gesto
     at(0,acento,1,tilt+1.5*sin(3*t)+acento*.45)
@@ -63,5 +71,4 @@ def apresentar(x,y,z,estado,t,olhar,bracos):
     c.restore()
     from .rosto import desenhar
     desenhar(estado,t,olhar)
-    c.restore()
     c.restore()

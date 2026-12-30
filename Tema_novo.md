@@ -1,4 +1,6 @@
-# Tema novo no Estúdio Nico
+# Tema novo no Estúdio Nico • Versão 1
+
+Para novos episódios, siga o [guia do motor oficial v2](Guia_v2.md). Este documento preserva o fluxo anterior.
 
 **Mande só a pergunta neste chat.** Por exemplo, “Como uma lagarta se transforma em borboleta?” Se abrir outra conversa, indique também a pasta do [modelo visual](README.md).
 

@@ -7,7 +7,7 @@ Um pacote é uma pasta com um `plano.json` e o SVG indicado em `arte`. O nome da
 Na pasta do modelo independente, use o Python com Skia e NumPy já instalado. A renderização também depende das bibliotecas Cairo e librsvg do sistema, das fontes do modelo, do FFmpeg e do FFprobe. O comando antigo continua separado.
 
 ```bash
-cd "$HOME/Estudio-Nico"
+cd "$(dirname "$(readlink -f ~/nico)")"
 PY="$HOME/EstudioNico/.venv/bin/python"
 "$PY" -I -B ler.py exemplos/vapor/plano.json
 "$PY" -I -B ler.py exemplos/vapor/plano.json --imagem quadro.png --quadro 330
