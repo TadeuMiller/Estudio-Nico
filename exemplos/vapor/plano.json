@@ -1,0 +1,322 @@
+{
+  "versao": 1,
+  "titulo": "Como o pistão volta?",
+  "familia": "maquinas",
+  "arte": "pecas.svg",
+  "nota": "Trecho 9 a 11 do roteiro aprovado. Corte didático, válvula esquemática e tempo de observação. As setas indicam sentido, as cores identificam entrada e saída.",
+  "ritmo": "referencia",
+  "alvos": {"cilindro":[205,360],"guia":[546,1230],"centro":[540,265],"escape":[548,541]},
+  "cenas": [
+    {
+      "id": "impulso",
+      "objetivo": "Mostrar o avanço e perguntar como ocorre a volta.",
+      "texto": "O vapor entra de um lado e empurra o pistão. Mas como o pistão volta?",
+      "cartoes": [
+        {"texto":"O vapor entra|de um lado","quadros":74,"destaque":"vapor entra","rosto":"explicacao","alvo":"cilindro"},
+        {"texto":"e empurra|o pistão.","quadros":60,"destaque":"empurra pistão","rosto":"atencao","alvo":"guia"},
+        {"texto":"Mas como|o pistão volta?","quadros":75,"destaque":"pistão volta","rosto":"duvida","alvo":"publico"}
+      ]
+    },
+    {
+      "id": "troca",
+      "objetivo": "Identificar a troca de passagens e o escape.",
+      "texto": "Uma válvula abre uma saída pro vapor que acabou de empurrar o pistão.",
+      "cartoes": [
+        {"texto":"Uma válvula|abre uma saída","quadros":82,"destaque":"válvula saída","rosto":"descoberta","alvo":"centro"},
+        {"texto":"pro vapor|que acabou de|empurrar o pistão.","quadros":127,"destaque":"vapor pistão","rosto":"atencao","alvo":"escape"}
+      ]
+    },
+    {
+      "id": "volta",
+      "objetivo": "Acompanhar o retorno do conjunto.",
+      "texto": "Agora entra vapor do outro lado, e o pistão volta!",
+      "cartoes": [
+        {"texto":"Agora entra vapor|do outro lado,","quadros":99,"destaque":"outro lado","rosto":"surpresa","alvo":"cilindro"},
+        {"texto":"e o pistão|volta!","quadros":83,"destaque":"pistão volta","rosto":"satisfacao","alvo":"guia"}
+      ]
+    }
+  ],
+  "trilhas": {
+    "giro": {
+      "curva": "tangentes",
+      "chaves": [
+        [0,180,25.139664804469273],
+        [7.16,360,0],
+        [9.1,360,0],
+        [9.13333333333,360.00000074029,0.00006440523],
+        [9.16666666667,360.00000895498,0.00048292104],
+        [9.23333333333,360.00010806186,0.00290981234],
+        [9.33333333333,360.00080434027,0.01235090323],
+        [9.43333333333,360.00288332731,0.03092717235],
+        [9.55277777778,360.00860740119,0.06779596676],
+        [10.00555555556,360.10085291954,0.39316666765],
+        [10.45833333333,360.41898323788,1.07698729253],
+        [10.91111111111,361.13759583949,2.16701538749],
+        [11.36388888889,362.44492071427,3.67749113316],
+        [11.81666666667,364.52958339965,5.59682564984],
+        [12.26944444444,367.56995559659,7.89186863346],
+        [12.72222222222,371.72505544736,10.51065959265],
+        [13.175,377.12649254717,13.38436604913],
+        [13.62777777778,383.87117127131,16.42873247835],
+        [14.08055555556,392.01457327788,19.54521066462],
+        [14.53333333333,401.56449918935,22.62187028623],
+        [14.98611111111,412.47518485876,25.53415105168],
+        [15.43888888889,424.64173017183,28.14549653757],
+        [15.89166666667,437.89479340694,30.30789716583],
+        [16.34444444444,451.99551465082,31.86236173907],
+        [16.79722222222,466.63063928718,32.63933168312],
+        [17.25,481.40781812168,32.45904856466],
+        [17.70277777778,495.85106489155,31.13188294576],
+        [18.15555555556,509.39635512952,28.45863083909],
+        [18.60833333333,521.38735287496,24.23078270975],
+        [19.06111111111,531.07125373058,18.2307689848],
+        [19.51388888889,537.59473438008,10.23218528303],
+        [19.96666666667,540,0]
+      ]
+    },
+    "abrir": {"curva":"suave","chaves":[[0,0],[7.16,0],[9.1,90]]},
+    "fluxo": {"curva":"suave","chaves":[[0,0],[0.24,1],[6.61,1],[7.16,0],[9.1,0],[9.5,1],[19.58,1],[19.96,0]]},
+    "volta": {"curva":"degrau","chaves":[[0,0],[9.1,1]]},
+    "pausa": {"curva":"suave","chaves":[[0,0],[6.9,0],[7.13,1],[9.1,1],[9.45,0]]},
+    "lupa": {"curva":"linear","chaves":[[0,0],[6.25,0],[7.24,1],[13.32,1],[14.42,0]]},
+    "saida": {"curva":"suave","chaves":[[0,0],[9.6,0],[10.15,1]]},
+    "brilho": {"curva":"suave","chaves":[[0,0.6],[6.48,0.6],[7.22,0],[13.4,0],[14.2,0.6]]},
+    "relogio": {"curva":"linear","chaves":[[0,0],[7.16,7.16],[9.1,7.16],[20,18.06]]},
+    "brisa": {"curva":"linear","chaves":[[0,0],[7.16,7.16],[9.1,7.16],[20,-3.74]]}
+  },
+  "relacoes": [
+    {"tipo":"orbita","id":"pino","centro":[849,1420],"raio":83,"angulo":"giro"},
+    {"tipo":"guia","id":"junta","ponto":"pino","y":1420,"distancia":309,"lado":-1}
+  ],
+  "conferencias": [
+    {"nome":"Curso na área do cilindro","soma":[["junta.x",1,-310]],"limites":[147,313]},
+    {"nome":"Posição de início","soma":["junta.x"],"limites":[457,457],"quadros":[0,1]},
+    {"nome":"Avanço pela esquerda","soma":["volta","abrir"],"limites":[0,0],"quadros":[0,215]},
+    {"nome":"Parada no extremo direito","soma":["junta.x"],"limites":[623,623],"quadros":[215,274]},
+    {"nome":"Não há fluxo durante a troca","soma":["fluxo"],"limites":[0,0],"quadros":[215,274]},
+    {"nome":"Aviso visível durante a pausa","soma":["pausa"],"limites":[1,1],"quadros":[215,274]},
+    {"nome":"Admissão pela direita","soma":["volta","abrir"],"limites":[91,91],"quadros":[273,600]},
+    {"nome":"Ciclo completo","soma":["junta.x"],"limites":[457,457],"quadros":[599,600]},
+    {"nome":"Sentido de rotação após a pausa","soma":["giro"],"limites":[360,540],"quadros":[273,600]}
+  ],
+  "grupos": [
+    {
+      "id": "camara",
+      "camadas": [
+        {"arte":"cilindro"},
+        {"arte":"split","x":["junta.x",1,-310],"y":0,"recorte":"cuba","alfa":["volta",-1,1]},
+        {"arte":"split-volta","x":["junta.x",1,-310],"y":0,"recorte":"cuba","alfa":"volta"},
+        {"arte":"encaixe-ida","x":0,"y":0,"alfa":["volta",-1,1]},
+        {"arte":"encaixe","x":0,"y":0,"alfa":"volta"}
+      ]
+    },
+    {
+      "id": "pressao-ida",
+      "camadas": [{"arte":"forca","x":["junta.x",0.5,-136],"y":1417,"escala":1.1},{"arte":"retorno","x":["junta.x",0.5,56],"y":1381,"escala":0.93}]
+    },
+    {
+      "id": "pressao-volta",
+      "camadas": [
+        {"arte":"retorno","x":["junta.x",0.5,-136],"y":1417,"escala":0.93,"giro":180},
+        {"arte":"forca","x":["junta.x",0.5,56],"y":1381,"escala":1.1,"giro":180}
+      ]
+    },
+    {
+      "id": "pressao",
+      "camadas": [
+        {"grupo":"pressao-ida","x":0,"y":0,"alfa":["volta",-1,1]},
+        {"grupo":"pressao-volta","x":0,"y":0,"alfa":"volta"},
+        {"arte":"fagulha","y":1354,"percurso":{"passo":57,"fase":["brisa",64,0],"pontos":[[56,0],[403,0]]},"alfa":0.7},
+        {"arte":"fagulha","y":1369,"percurso":{"passo":59,"fase":["brisa",66,19],"pontos":[[56,0],[403,0]]},"alfa":0.7},
+        {"arte":"fagulha","y":1453,"percurso":{"passo":61,"fase":["brisa",68,38],"pontos":[[56,0],[403,0]]},"alfa":0.7},
+        {"arte":"fagulha","y":1464,"percurso":{"passo":63,"fase":["brisa",70,57],"pontos":[[56,0],[403,0]]},"alfa":0.7},
+        {"arte":"fagulha","y":1481,"percurso":{"passo":65,"fase":["brisa",72,76],"pontos":[[56,0],[403,0]]},"alfa":0.7},
+        {"arte":"fagulha","y":1492,"percurso":{"passo":67,"fase":["brisa",74,95],"pontos":[[56,0],[403,0]]},"alfa":0.7}
+      ]
+    },
+    {
+      "id": "corte",
+      "camadas": [
+        {"grupo":"camara"},
+        {"grupo":"pressao","x":0,"y":0,"alfa":"fluxo","recorte":"cuba"},
+        {"arte":"haste","x":"junta.x"},
+        {"arte":"vedacao"}
+      ]
+    },
+    {
+      "id": "valvula",
+      "camadas": [
+        {"arte":"ramais-ida","x":0,"y":0,"alfa":["volta",-1,1]},
+        {"arte":"ramais","x":0,"y":0,"alfa":"volta"},
+        {"arte":"estator"},
+        {"arte":"bocais"},
+        {"arte":"lados-ida","x":0,"y":0,"alfa":["volta",-1,1]},
+        {"arte":"lados","x":0,"y":0,"alfa":"volta"},
+        {"arte":"rotor-fechado","x":232,"y":1083,"giro":"abrir","recorte":"rebaixo"},
+        {"arte":"rotor","x":232,"y":1083,"giro":"abrir","recorte":"rebaixo","alfa":"fluxo"}
+      ]
+    },
+    {
+      "id": "setas-ida",
+      "camadas": [
+        {
+          "arte": "seta",
+          "percurso": {
+            "pontos": [[232,966],[232,978],[232,1041,190,1083,127,1083],[116,1083],[88,1083,88,1111],[88,1366]],
+            "fase": ["relogio",150,0],
+            "passo": 87,
+            "tamanho": 0.77
+          }
+        },
+        {
+          "arte": "seta",
+          "percurso": {
+            "pontos": [[374,1366],[374,1111],[374,1083,346,1083],[337,1083],[274,1083,232,1125,232,1188],[232,1210]],
+            "fase": ["relogio",142,0],
+            "passo": 87,
+            "tamanho": 0.77
+          }
+        }
+      ]
+    },
+    {
+      "id": "setas-volta",
+      "camadas": [
+        {
+          "arte": "seta",
+          "percurso": {
+            "pontos": [[232,966],[232,978],[232,1041,274,1083,337,1083],[346,1083],[374,1083,374,1111],[374,1366]],
+            "fase": ["relogio",150,0],
+            "passo": 87,
+            "tamanho": 0.77
+          }
+        },
+        {
+          "arte": "seta",
+          "percurso": {
+            "pontos": [[88,1366],[88,1111],[88,1083,116,1083],[127,1083],[190,1083,232,1125,232,1188],[232,1210]],
+            "fase": ["relogio",142,0],
+            "passo": 87,
+            "tamanho": 0.77
+          }
+        }
+      ]
+    },
+    {
+      "id": "escoamento",
+      "camadas": [
+        {"grupo":"setas-ida","x":0,"y":0,"alfa":["volta",-1,1]},
+        {"grupo":"setas-volta","x":0,"y":0,"alfa":"volta"},
+        {
+          "arte": "nuvem",
+          "x": 232,
+          "y": 1208,
+          "escala": 0.3,
+          "percurso": {"pontos":[[0,0],[28,62,-24,135,10,228]],"orientar":false,"passo":82,"fase":["relogio",202,0],"crescer":1.3}
+        }
+      ]
+    },
+    {
+      "id": "movimento",
+      "camadas": [
+        {
+          "arte": "seta",
+          "percurso": {
+            "pontos": [[971,823],[971,845],[971,906,910,906],[290,906],[232,906,232,964],[232,976]],
+            "fase": ["relogio",157,0],
+            "passo": 118,
+            "tamanho": 1
+          }
+        },
+        {"arte":"sentido","x":526,"y":1325,"giro":["volta",180,0]},
+        {"arte":"giro"},
+        {"grupo":"escoamento"}
+      ]
+    },
+    {
+      "id": "mecanismo",
+      "camadas": [
+        {"arte":"cano"},
+        {"grupo":"valvula"},
+        {"arte":"roda","x":849,"y":1420,"giro":"giro"},
+        {"grupo":"corte"},
+        {"arte":"barra","x":"junta.x","y":"junta.y","giro":"junta.angulo"},
+        {"grupo":"movimento","x":0,"y":0,"alfa":"fluxo"},
+        {"arte":"realce-valvula","x":0,"y":0,"alfa":"lupa"},
+        {"arte":"realce-corte","x":0,"y":0,"alfa":"brilho"}
+      ]
+    },
+    {
+      "id": "principal",
+      "camadas": [
+        {"arte":"fundo","escala":1,"y":6},
+        {"grupo":"mecanismo","x":19,"y":-116,"escala":0.965},
+        {"arte":"pausa","x":485,"y":883,"alfa":"pausa"}
+      ]
+    },
+    {
+      "id": "canais-ida",
+      "camadas": [
+        {"arte":"seta","percurso":{"pontos":[[88,1222],[88,1368]],"fase":["relogio",147,0],"passo":71,"tamanho":0.93}},
+        {"arte":"seta","percurso":{"pontos":[[374,1367],[374,1221]],"fase":["relogio",147,0],"passo":71,"tamanho":0.93}}
+      ]
+    },
+    {
+      "id": "canais-volta",
+      "camadas": [
+        {"arte":"seta","percurso":{"pontos":[[374,1222],[374,1368]],"fase":["relogio",147,0],"passo":71,"tamanho":0.93}},
+        {"arte":"seta","percurso":{"pontos":[[88,1367],[88,1221]],"fase":["relogio",147,0],"passo":71,"tamanho":0.93}}
+      ]
+    },
+    {
+      "id": "canais",
+      "camadas": [{"grupo":"canais-ida","x":0,"y":0,"alfa":["volta",-1,1]},{"grupo":"canais-volta","x":0,"y":0,"alfa":"volta"}]
+    },
+    {
+      "id": "ampliacao-corte",
+      "camadas": [
+        {"arte":"entrada-curta-ida","x":0,"y":0,"alfa":["volta",-1,1]},
+        {"arte":"entrada-curta","x":0,"y":0,"alfa":"volta"},
+        {"grupo":"corte"},
+        {"grupo":"canais","x":0,"y":0,"alfa":"fluxo"}
+      ]
+    },
+    {
+      "id": "etiquetas",
+      "camadas": [{"arte":"placa-entra","x":0,"y":0,"alfa":["volta",-1,1]},{"arte":"placa-sai","x":0,"y":0,"alfa":"volta"}]
+    },
+    {
+      "id": "etiquetas-opostas",
+      "camadas": [{"arte":"placa-sai","x":0,"y":0,"alfa":["volta",-1,1]},{"arte":"placa-entra","x":0,"y":0,"alfa":"volta"}]
+    },
+    {
+      "id": "detalhe-corte",
+      "camadas": [
+        {"grupo":"ampliacao-corte","x":35.36,"y":-1774.4,"escala":1.52},
+        {"grupo":"etiquetas","x":232,"y":114,"alfa":"fluxo"},
+        {"grupo":"etiquetas-opostas","x":619,"y":114,"alfa":"fluxo"},
+        {"arte":"sentido","x":870,"y":295,"giro":["volta",180,0],"alfa":"fluxo","escala":0.86},
+        {
+          "rotulo": "Pistão",
+          "x": 460,
+          "y": 630,
+          "tamanho": 56,
+          "ligacao": [[["junta.x",1.52,-895.84],-116],[["junta.x",1.52,-895.84],-79],[-8,-45]]
+        }
+      ]
+    },
+    {"id":"ampliacao-valvula","camadas":[{"arte":"topo"},{"grupo":"valvula"},{"grupo":"escoamento","x":0,"y":0,"alfa":"fluxo"}]},
+    {
+      "id": "detalhe-valvula",
+      "camadas": [
+        {"grupo":"ampliacao-valvula","x":201.28,"y":-1316.18,"escala":1.46},
+        {"grupo":"etiquetas","x":168,"y":540,"escala":0.82,"alfa":"fluxo"},
+        {"grupo":"etiquetas-opostas","x":912,"y":540,"escala":0.82,"alfa":"fluxo"},
+        {"rotulo":"Válvula","x":196,"y":179,"tamanho":48,"ligacao":[[216,8],[168,-16],[118,-16]]},
+        {"rotulo":"Saída","x":548,"y":603,"tamanho":48,"cor":"#345d9b","ligacao":[[25,-159],[65,-109],[65,-55]],"alfa":"saida"}
+      ]
+    }
+  ],
+  "vista": "principal",
+  "janela": {"a":"detalhe-corte","b":"detalhe-valvula","mistura":"lupa","escala":1.082}
+}
