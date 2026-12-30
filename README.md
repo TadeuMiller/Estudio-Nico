@@ -1,6 +1,6 @@
 # Estúdio Nico • Modelo visual comum
 
-[Guia Tema novo](Tema_novo.md) · [Regras visuais](Regras_visuais.md) · [Cenários](Cenarios.png)
+[Leitor de planos v1](Plano_de_cena.md) · [Guia Tema novo](Tema_novo.md) · [Regras visuais](Regras_visuais.md) · [Cenários](Cenarios.png)
 
 O modelo independente aplica o mesmo padrão à prévia em PNG e à geração de quadros de vídeo. O projeto original em `~/EstudioNico` e o comando antigo `./nico` permanecem inalterados. As bibliotecas instaladas no ambiente Python do computador foram reutilizadas.
 
@@ -47,7 +47,9 @@ Os 15 testes passaram. As cinco famílias foram rasterizadas e comparadas. A tro
 
 O diagnóstico cobre duas cenas ilustradas e seus planos de leitura. Os vídeos completos não foram renderizados com este layout. A conferência de MP4 só poderá ser confirmada de ponta a ponta nesta versão quando houver um episódio integral.
 
-## Desenvolvimento de um tema
+## Caminho anterior para pranchas em Python
+
+Para um pacote de dados com arte em SVG, siga o [formato do plano de cena](Plano_de_cena.md) e execute `ler.py`. As instruções abaixo servem apenas para os exemplos anteriores de `previa.py`.
 
 No JSON, cada grupo representa uma linha do roteiro aprovado. Cada tela traz o texto com `|` para sugerir quebras de linha, duração em segundos, palavras em destaque, expressão e alvo. Declare alvos como coordenadas da prancheta em `alvos`, ou use `aceno`, `olhar` e `publico`. Informe a família uma vez por plano.
 

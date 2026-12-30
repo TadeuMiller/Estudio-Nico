@@ -69,7 +69,8 @@ class Instante:
     leitura: float
 
 class Plano:
-    def __init__(self,falas,grupos,alvos,familia=None):
+    def __init__(self,falas,grupos,alvos,familia=None,*,limite_cps=9):
+        exigir(limite_cps in (9,10),"Ritmo de leitura inválido")
         self.familia=escolher(familia)
         exigir(len(falas)==len(grupos)>0,"Número de falas diferente do roteiro")
         self.alvos={}
@@ -99,7 +100,7 @@ class Plano:
                 msg=f'Cena {k} / {texto}'
                 exigir(isfinite(seg) and seg>=2,msg+' — menos de 2 s')
                 frames=round(seg*FPS)
-                exigir(len(limpo)*FPS<=9*frames,msg+' — leitura acima de 9 caracteres/s')
+                exigir(len(limpo)*FPS<=limite_cps*frames,msg+f' — leitura acima de {limite_cps} caracteres/s')
                 exigir(len(linhas)<=3 and all(l and l.strip()==l for l in linhas),msg+' — linhas')
                 exigir(len(limpo.split())<=10 and tamanho(texto)>=65,msg+' — reduza a linha')
                 exigir(rosto in ROSTOS,msg+' — expressão desconhecida')
