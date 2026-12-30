@@ -1,0 +1,4 @@
+# Versões usadas para produzir a chuva com Python 3.11 no Ubuntu.
+numpy==2.4.6
+pybind11==3.1.0
+skia-python==144.1

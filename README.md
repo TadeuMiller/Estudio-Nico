@@ -10,6 +10,19 @@ Para produzir a chuva no Ubuntu deste computador, execute
 
 O comando produz dois vídeos, capa, textos, legendas e ZIP a partir do plano e da arte aprovados. A preparação de um tema novo começa com a pergunta no chat. O programa executa o plano localmente.
 
+## Rodar a partir de uma cópia do GitHub
+
+Na raiz do projeto, use Ubuntu ou WSL com Python 3.11 e suporte a ambientes virtuais. Instale os pacotes do sistema `ffmpeg` (inclui o FFprobe), `libcairo2`, `librsvg2-2` e `fonts-dejavu-core`. O repositório inclui a Montserrat Bold e a [licença da fonte](modelo/OFL-Montserrat.txt).
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+./nico chuva --conferir
+./nico chuva
+```
+
+As versões em [requirements.txt](requirements.txt) correspondem ao ambiente usado para produzir a chuva. O comando `./nico` funciona a partir desta pasta sem o atalho `~/nico`. A produção grava em `saidas/`. Para começar outro episódio, consulte o [fluxo de criação e aprovação](AGENTS.md).
+
 ## Arquivo da versão 1
 
 [Leitor de planos v1](Plano_de_cena.md) · [Guia anterior](Tema_novo.md) · [Cenários](Cenarios.png)
