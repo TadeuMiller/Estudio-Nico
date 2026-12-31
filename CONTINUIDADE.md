@@ -18,4 +18,8 @@ Onze testes passaram com rede bloqueada. O cliente usa diretório descartável, 
 
 Quatorze testes passaram sem rede. A leitura é calculada pelo v2 antes da arte, com vínculos por cartão, avisos, filtros infantis e comparação com edições anteriores. O catálogo inicial importa sete peças e referencia os movimentos originais. A presença do trecho não comprova sozinha a interpretação.
 
-A seguir, transformar a direção por cartão em plano e SVG, ligar a revisão independente e testar o comando inteiro com o simulador. Depois, vapor, áudio, documentação e uma execução real se houver cota.
+## 2D. Direção e desenhos
+
+Dezesseis testes passaram sem rede. A direção declarativa produz SVG e plano v2 com movimentos, expressões, capa e créditos. Os testes mediram 22 cartões sintéticos em 66 segundos de vídeo e conferiram a criação de miniaturas de revisão. Ainda não foi feita a exportação integral simulada.
+
+A seguir, ligar o comando ao fluxo de pesquisa, roteiro, desenho e revisão com retomada e limite de correções. Testar o pacote sem rede antes da única geração real. Depois, vapor, áudio e guias.

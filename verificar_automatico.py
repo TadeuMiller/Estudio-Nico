@@ -170,5 +170,41 @@ class Editorial(unittest.TestCase):
             ET.ElementTree(svg).write(pasta/'arte.svg',encoding='unicode')
             self.assertTrue(acervo.keys()<=ler_arte(pasta,'arte.svg')[0].keys())
 
+def desenho():
+    return dict(pecas={'bola':"<circle r='204' fill='#F4B643' stroke='#183756' stroke-width='10'/>"},
+                cartoes={str(i):dict(ver='Bola',muda='Rola',ligacao='Rola pela quadra',lupa=True,
+                                camadas=[['bola',294,456,456,456,1,1,0,45]]) for i in range(1,23)})
+
+
+class Direcao(unittest.TestCase):
+    def test_compilar_e_medir(self):
+        from modelo.editorial import planejar,biblioteca
+        from modelo.direcao import montar,imagens
+        from modelo.previa import validar
+        from types import SimpleNamespace
+        from tempfile import TemporaryDirectory
+        f,r=amostra()
+        p=planejar(r,f,'',[])[0]
+        with TemporaryDirectory() as tmp:
+            pasta=Path(tmp)
+            t=SimpleNamespace(raiz=RAIZ,base=pasta,id='teste')
+            (pasta/'roteiro.txt').write_text('\n'.join(c['texto'] for c in r['cartoes']))
+            montar(t,pasta,p,r,desenho(),f,biblioteca(t))
+            self.assertEqual(validar(pasta,pasta/'pranchas')['cartoes_medidos'],22)
+            self.assertEqual(len(imagens(pasta,pasta/'pranchas',[1,2])),3)
+
+    def test_rejeita_svg_e_camadas(self):
+        from modelo.direcao import fragmento,animar
+        from modelo.editorial import planejar
+        for svg in ['<script/>','<image/>','<path d="M1e20 0"/>','<!ENTITY x>']:
+            with self.assertRaises(ValueError):fragmento('peca',svg)
+        f,r=amostra()
+        p=planejar(r,f,'',[])[0]
+        d=desenho()
+        for c in d['cartoes'].values():c['lupa']=False
+        del d['cartoes']['6']
+        d['cartoes']['17']['camadas'][0][0]='sem-peca'
+        with self.assertRaisesRegex(ValueError,'(?s)Cartão 6.*Cartão 17'):animar(p,d,{})
+
 if __name__=='__main__':
     unittest.main(verbosity=2)
