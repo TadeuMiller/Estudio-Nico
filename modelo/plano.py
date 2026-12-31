@@ -43,7 +43,10 @@ def leitura(d):
         grupos.append(grupo)
     ritmo = d.get('ritmo','leitura')
     exigir(ritmo in ('leitura','referencia'), 'Ritmo desconhecido')
-    return Plano(falas, grupos, d['alvos'], d['familia'], limite_cps=10 if ritmo=='referencia' else 9, versao=d['versao'])
+    p=Plano(falas, grupos, d['alvos'], d['familia'], limite_cps=10 if ritmo=='referencia' else 9, versao=d['versao'])
+    p.realce_pausa=d.get('realce_pausa',False)
+    exigir(type(p.realce_pausa) is bool,'Realce de pausa inválido')
+    return p
 
 
 class Leitor:
@@ -51,7 +54,7 @@ class Leitor:
         arquivo = Path(arquivo).resolve()
         d = json.loads(arquivo.read_text('utf-8-sig'), object_pairs_hook=sem_repetidos)
         campos(d, 'versao titulo familia arte cenas alvos trilhas relacoes grupos vista conferencias',
-               'ritmo nota '+('paisagem sons' if d.get('versao')==2 else 'janela'))
+               'ritmo nota '+('paisagem sons realce_pausa' if d.get('versao')==2 else 'janela'))
         exigir(type(d['versao']) is int and d['versao'] in (1,2), 'Versão do plano incompatível')
         self.plano = leitura(d)
         if self.plano.versao==2:

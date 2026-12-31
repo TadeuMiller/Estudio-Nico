@@ -4,7 +4,7 @@ import re
 from xml.etree import ElementTree as ET
 from .cota import Interrupcao
 from .fontes import simples
-from .leitura import exigir, conferir
+from .leitura import exigir, conferir, palavra
 from .pacote import ler_json
 from .plano import leitura
 from .redes import compor
@@ -103,11 +103,22 @@ def campo(d,k,maximo=200):
     return ' '.join(s.split())
 
 
+def destaque(txt,sugestao):
+    ignorar=set('a o as os um uma uns umas e de da do das dos para por que se em no na nos nas com sem '
+                'qual onde como quando porque mais ou mas sua seu isso esse essa aqui ali ele ela '
+                'voce vai vem vamos e esta ao aos vira tem sao'.split())
+    candidatas=[palavra(w) for w in txt.split() if w.isalpha() or palavra(w).isalpha()]
+    uteis=[w for w in candidatas if simples(w) not in ignorar]
+    pedido=simples(sugestao).split() if isinstance(sugestao,str) else []
+    escolha=[w for w in uteis if simples(w) in pedido]
+    return ' '.join(dict.fromkeys(escolha[:2])) or max(uteis,key=len,default='')
+
+
 def planejar(r,fontes,aviso,passado):
     lista=r['cartoes']
     exigir(isinstance(lista,list) and 22<=len(lista)<=30,'Use de 22 a 30 cartões.')
     p=dict(versao=2,titulo=campo(r,'titulo',80),familia=r['familia'],arte='pecas.svg',
-           ritmo='referencia',alvos={'foco':[384,480]},cenas=[],trilhas={},relacoes=[],
+           ritmo='referencia',realce_pausa=True,alvos={'foco':[384,480]},cenas=[],trilhas={},relacoes=[],
            conferencias=[],grupos=[],vista='geral',sons=[])
     compor(campo(r,'capa',27))
     campo(r,'descricao',450)
@@ -128,7 +139,7 @@ def planejar(r,fontes,aviso,passado):
             fim=i==len(lista)
             rosto='convite' if fim else 'curiosidade' if '?' in txt else 'surpresa' if '!' in txt else (
                     'atencao','descoberta','explicacao','alegre')[i%4]
-            cartao=dict(texto=txt,quadros=max(90,len(txt)*3+3),destaque='',rosto=rosto,
+            cartao=dict(texto=txt,quadros=max(90,len(txt)*3+3),destaque=destaque(txt,c.get('destaque')),rosto=rosto,
                         alvo='aceno' if fim else 'publico' if '?' in txt else 'foco' if i%3==0 else 'olhar')
             p['cenas'].append(dict(id='c'+str(i),objetivo=txt,texto=txt,cartoes=[cartao]))
         except (KeyError,TypeError,ValueError) as exc:erros.append(f'Cartão {i} · {exc}')

@@ -471,5 +471,26 @@ class Fluxo(unittest.TestCase):
             consultar(t,self.ia,'revisao',{})
         self.assertEqual(len(self.ia.chamadas),10)
 
+    def test_destaque_automatico_visivel_na_pausa(self):
+        import skia as sk
+        from modelo.editorial import planejar
+        from modelo.plano import leitura
+        from modelo.redes import balao
+        r=self.ia.pedir('roteiro','')
+        r['cartoes'][0]['destaque']='a BOLA?'
+        r['cartoes'][1].update(texto='A água vira vapor.',destaque='fumacinha')
+        plano=planejar(r,amostra()[0],'',[])[0]
+        p=leitura(plano)
+        self.assertEqual(p.cartoes[0][3],['bola'])
+        self.assertTrue(set(p.cartoes[1][3]) & {'água','vapor'})
+        def antes_e_depois(n):
+            tela=sk.Surface(1080,1920)
+            balao(tela.getCanvas(),p,p.instante(n))
+            return bytes(tela.makeImageSnapshot().encodeToData())
+        fim=p.marcos[1]-1
+        a=antes_e_depois(fim)
+        p.cartoes[0][3].clear()
+        self.assertNotEqual(a,antes_e_depois(fim))
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

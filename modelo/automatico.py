@@ -48,7 +48,7 @@ trecho a partir de 1. Vincule TODO cartão aos trechos corretos (até perguntas 
 Inclua literalmente o aviso fornecido, se houver. Entregue
 {"titulo":"...","capa":"até 20 caracteres","descricao":"...","estrutura":"...","cenario":"...",
 "familia":"natureza ou espaco ou maquinas ou cotidiano ou corpo_humano",
-"cartoes":[{"texto":"...","fontes":["1.1","2.1"]}]}."""
+"cartoes":[{"texto":"...","fontes":["1.1","2.1"],"destaque":"uma ou duas palavras essenciais do próprio cartão"}]}."""
 ARTE="""Direção visual para TODOS os cartões indicados. Retorne
 {"pecas":{"bola":"<circle r='90' fill='#EC8933' stroke='#123349' stroke-width='8'/>"},
 "cartoes":{"1":{"ver":"...","muda":"...","ligacao":"...","lupa":true,

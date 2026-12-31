@@ -83,4 +83,8 @@ Os dois testes novos falharam antes da correção. Oito testes passaram em 1,284
 
 Antes, três falhas na pesquisa impediam corrigir o roteiro. Agora cada fase preserva seu próprio contador. Quatro testes passaram em 1,637 s. O simulador recuperou três falhas de pesquisa e três de roteiro, permitiu a décima chamada e bloqueou a décima primeira. A documentação acompanha os limites.
 
-A seguir, item 6, palavras importantes no balão. Depois, movimentos e revisão visual. Apenas testes simulados.
+## Revisão 6 de 8 • Destaca as palavras importantes durante a pausa de leitura
+
+Antes, o teste encontrava uma lista vazia em vez da palavra sugerida. Seis testes passaram em 17,823 s, incluindo a comparação de pixels. Nos planos novos, o destaque usa palavras existentes no texto e ganha cor na pausa. O campo realce_pausa é opcional e desligado por padrão nos planos antigos.
+
+A seguir, item 7, ampliar a direção usando os movimentos já validados pelo leitor e demonstrar gotas e mecanismo só com o simulador. Depois, item 8, revisão visual em três instantes.

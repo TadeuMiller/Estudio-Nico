@@ -5,7 +5,7 @@ from math import cos, sin, pi
 import skia as sk
 from . import desenho as d, gestos
 from .layout import APRESENTADOR, PALCO, seguro, TOPO, BASE, ESQUERDA, DIREITA, DEGRAU, BOTOES, CENTRO_BALAO, RAIOS_BALAO
-from .leitura import exigir, font, atuar
+from .leitura import exigir, font, atuar, palavra
 from .tempo import step
 
 X,Y=CENTRO_BALAO
@@ -83,7 +83,7 @@ def contorno():
 
 def balao(cv,plano,inst):
     i=inst.cartao
-    inicio,_,fr,*_=plano.cartoes[i]
+    inicio,_,fr,chaves,*_=plano.cartoes[i]
     dt=inst.t-inicio
     antes=plano.cartoes[max(0,i-1)][2]
     tom=cor(borda(antes),borda(fr),step(0,.24,dt))
@@ -97,14 +97,18 @@ def balao(cv,plano,inst):
     cv.drawPath(p,d.paint('102341',21))
     cv.drawPath(p,d.paint(tom,13))
     cv.drawPath(p,d.paint('132c4b'))
-    ativo,peso=acender(plano.articulacoes[i],inst.quadro-plano.marcos[i])
+    local=inst.quadro-plano.marcos[i]
+    fala=plano.articulacoes[i]
+    ativo,peso=acender(fala,local)
+    pausa=step(fala.fim,fala.fim+5,local) if getattr(plano,'realce_pausa',False) else 0.
     tam,celulas=compor(fr)
     for k,(w,x,y,l) in enumerate(celulas):
         q=peso if k==ativo else 0.
         cv.save()
         cv.translate(x,y)
         cv.scale(CONDENSACAO*(1+.06*q),1+.06*q)
-        cv.drawString(w,-l/(2*CONDENSACAO),tam*.33,font(tam),d.paint(cor('fffdf5','ffce49',q)))
+        luz=max(q,pausa) if palavra(w) in chaves else q
+        cv.drawString(w,-l/(2*CONDENSACAO),tam*.33,font(tam),d.paint(cor('fffdf5','ffce49',luz)))
         cv.restore()
     cv.restore()
 
