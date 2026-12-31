@@ -50,4 +50,15 @@ Após o diagnóstico, a pesquisa ganhou uma alternativa. O modelo pode indicar p
 
 A suíte agora soma 73 testes distintos aprovados, sem falhas ou pulos. São 21 do modelo, 18 do leitor, 8 oficiais, 25 automáticos e 1 exportação simulada. As duas últimas suítes foram repetidas após o ajuste. A última exportação de 66 s levou 146,15 s no teste integral.
 
-A seguir, confirmar as duas exportações offline e identificar a versão congelada. Aguardar as três perguntas do usuário. Manter o motor inalterado entre elas e registrar diagnóstico ou pacote, tempos, cota e nota humana.
+## 7. Candidato congelado para aceitação • v2.1.0-rc.1
+
+Os comandos oficiais de vapor e chuva foram executados com a entrada fechada e rede bloqueada. Cada pacote verificado tem dois vídeos, capa, legendas, publicação, fontes e ZIP. As edições anteriores permanecem no computador.
+
+| Episódio | Vídeo | Conferência | Renderização e pacote | Reuso |
+|---|---:|---:|---:|---:|
+| Máquina a vapor | 88,9 s | 26,1 s | 977,5 s | 1,6 s |
+| Chuva | 89 s | 30,7 s | 333,0 s | 1,2 s |
+
+A faixa H.264 da chuva coincide por SHA-256 com a da edição anterior. Capa, SRT e MP4 sem som são idênticos byte a byte. O teste técnico não substitui a revisão de uma pessoa no celular. Não foram validadas com o Codex real a pesquisa alternativa nem a criação e revisão visual completas de um assunto inédito.
+
+A seguir, aguardar as três perguntas de famílias diferentes escolhidas pelo usuário. Verificar o saldo das duas janelas antes de iniciar cada execução. Usar a mesma etiqueta, o comando com entrada fechada e nenhum ajuste manual no plano ou desenho. Para cada pergunta, registrar pacote ou diagnóstico, tempos por fase, variação de cota disponível e nota dada pelo usuário. Não declarar automação universal.
