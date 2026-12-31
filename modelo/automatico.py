@@ -54,6 +54,15 @@ ARTE="""Direção visual para TODOS os cartões indicados. Retorne
 "cartoes":{"1":{"ver":"...","muda":"...","ligacao":"...","lupa":true,
 "camadas":[["bola",300,470,440,495,1,1,0,25]]}},"capa":1}.
 Cada camada é [id,xInicial,yInicial,xFinal,yFinal,escalaInicial,escalaFinal,grausInicial,grausFinal].
+Para ações complexas, pode misturar listas com camadas nomeadas. Exemplo de campos do cartão:
+"trilhas":{"giro":{"curva":"linear","chaves":[[0,0],[0.5,180],[1,360]]}},
+"relacoes":[{"tipo":"orbita","id":"pino","centro":[520,480],"raio":60,"angulo":"giro"},
+{"tipo":"guia","id":"junta","ponto":"pino","y":480,"distancia":210,"lado":-1}],
+"camadas":[{"arte":"barra","x":"junta.x","y":"junta.y","giro":"junta.angulo"}],"transicao":0.1.
+Tempo local de 0 a 1, curva suave, linear ou degrau. x,y,escala,giro,alfa aceitam número,
+canal ou [canal,fator,soma]. Transição é fração de entrada de 0 a 0.25. Uma camada pode incluir
+"percurso":{"pontos":[[0,0],[50,90,140,80]],"passo":60,"fase":"giro","orientar":true}.
+Pontos são pares para linhas, quartetos para quadráticas ou sextetos para cúbicas.
 Ao menos uma ação útil em movimento por cartão. Não desloque tudo sem motivo.
 Peças vetoriais próprias centradas na origem. Use peças da biblioteca pelo id sem redesenhá-las
 quando couberem. A lupa é automática apenas com lupa=true. Sem fundo retangular, texto,
@@ -203,6 +212,8 @@ def remendar(antigo,novo,ids):
     d=deepcopy(antigo)
     outros=[c for k,c in d['cartoes'].items() if k not in ids and isinstance(c,dict)]
     protegidas={linha[0] for c in outros for linha in c.get('camadas',[]) if isinstance(linha,list) and linha and isinstance(linha[0],str)}
+    protegidas.update(linha['arte'] for c in outros for linha in c.get('camadas',[])
+                      if isinstance(linha,dict) and isinstance(linha.get('arte'),str))
     for k,v in novo.get('pecas',{}).items():
         if k not in protegidas:d.setdefault('pecas',{})[k]=v
     for k in ids:

@@ -492,5 +492,92 @@ class Fluxo(unittest.TestCase):
         p.cartoes[0][3].clear()
         self.assertNotEqual(a,antes_e_depois(fim))
 
+
+def prova_simulada(pasta):
+    from modelo.editorial import planejar,biblioteca
+    from modelo.pacote import ler_json
+    from modelo.direcao import montar
+    from modelo.plano import Leitor
+    from types import SimpleNamespace
+    f,r=amostra()
+    r['capa']='Gotas e rodas'
+    for c,txt in zip(r['cartoes'],['As gotas se juntam?','A barra gira a roda.']):
+        c['texto']=txt
+    p=planejar(r,f,'',[])[0]
+    p['cenas']=p['cenas'][:2]
+    r['cartoes']=r['cartoes'][:2]
+    ia=Simulado({'arte':ler_json(RAIZ/'testes/direcao_simulada.json')})
+    t=SimpleNamespace(raiz=RAIZ,base=pasta,id='demo')
+    (pasta/'roteiro.txt').write_text('\n'.join(c['texto'] for c in r['cartoes']))
+    montar(t,pasta,p,r,ia.pedir('arte',''),f,biblioteca(t))
+    return Leitor(pasta/'plano.json')
+
+
+class MovimentosSimulados(unittest.TestCase):
+    def test_uniao_e_biela(self):
+        from tempfile import TemporaryDirectory
+        from math import radians,cos,sin
+        from modelo.movimento import valor
+        from modelo.producao import quadro
+        from modelo.tamanho import conferir_cenas
+        with TemporaryDirectory() as tmp:
+            leitor=prova_simulada(Path(tmp))
+            p=leitor.plano
+            self.assertEqual(len(conferir_cenas(leitor)),2)
+            a=p.marcos[1]
+            inicio,toque,fim=[leitor.estado(n) for n in (0,round(.42*(a-1)),a-1)]
+            setas=leitor.grupos['quadro1'][1:3]
+            self.assertEqual(len(leitor.caminhos),2)
+            self.assertNotEqual(valor(setas[0]['percurso']['fase'],inicio),
+                                valor(setas[0]['percurso']['fase'],toque))
+            esq,dir,unida=leitor.grupos['quadro1'][-3:]
+            distancia=lambda e:valor(dir['x'],e)-valor(esq['x'],e)
+            self.assertGreater(distancia(inicio),distancia(toque))
+            self.assertAlmostEqual(distancia(toque),148,delta=1)
+            self.assertEqual([valor(c['alfa'],fim) for c in (esq,dir,unida)],[0,0,1])
+            self.assertAlmostEqual(valor(unida['escala'],fim)**3,2*.7**3,places=6)
+            self.assertAlmostEqual(valor(unida['x'],fim),valor(esq['x'],fim))
+            pesos=[valor(c['alfa'],leitor.estado(a+3)) for c in leitor.grupos['geral']]
+            self.assertTrue(all(0<v<1 for v in pesos))
+            self.assertAlmostEqual(sum(pesos),1)
+            pistao,roda,barra=leitor.grupos['quadro2'][-3:]
+            pos=[]
+            for n in range(a,p.total):
+                e=leitor.estado(n)
+                x,y,ang=[valor(barra[k],e) for k in ('x','y','giro')]
+                pos.append(x)
+                self.assertAlmostEqual(x,valor(pistao['x'],e)+165*valor(pistao['escala'],e))
+                self.assertEqual(y,valor(pistao['y'],e))
+                g=radians(valor(roda['giro'],e))
+                self.assertAlmostEqual(x+224*cos(radians(ang)),roda['x']+65*cos(g))
+                self.assertAlmostEqual(y+224*sin(radians(ang)),roda['y']+65*sin(g))
+            self.assertGreater(max(pos)-min(pos),129)
+            for n in (0,a//2,a-1,a+3,a+38,p.total-1):
+                self.assertTrue(quadro(p,leitor,n))
+
+    def test_remendo_protege_camadas_nomeadas(self):
+        from modelo.automatico import remendar
+        from modelo.pacote import ler_json
+        d=Simulado({'arte':ler_json(RAIZ/'testes/direcao_simulada.json')}).pedir('arte','')
+        novo=remendar(d,{'pecas':{'biela':'errado'}},['1'])
+        self.assertEqual(novo['pecas']['biela'],d['pecas']['biela'])
+
+    def test_recusa_canais_caminhos_e_ligacoes_invalidas(self):
+        from modelo.pacote import ler_json
+        from modelo.direcao import movimentos
+        from copy import deepcopy
+        dados=Simulado({'arte':ler_json(RAIZ/'testes/direcao_simulada.json')}).pedir('arte','')
+        def compilar(c):return movimentos(dict(trilhas={},relacoes=[]),c,1,0,90)
+        gotas=deepcopy(dados['cartoes']['1'])
+        camada=compilar(gotas)
+        with self.assertRaises(ValueError):camada(dict(arte='gota',x='fantasma'))
+        gotas['camadas'][0]['percurso']['passo']=0
+        with self.assertRaises(ValueError):camada(gotas['camadas'][0])
+        gotas['trilhas']['centro']['chaves'][1][0]=1.5
+        with self.assertRaises(ValueError):compilar(gotas)
+        motor=dados['cartoes']['2']
+        motor['relacoes'][1]['ponto']='outro'
+        with self.assertRaises(ValueError):compilar(motor)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

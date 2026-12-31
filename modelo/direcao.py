@@ -7,7 +7,8 @@ import skia as sk
 from .editorial import campo, importar
 from .execucao import gravar
 from .leitura import exigir
-from .movimento import numero
+from .movimento import numero, Trilha, Percurso
+from .plano import campos
 from .pacote import preparar, capa
 from .pecas import ID,ler_arte
 from .tempo import FPS
@@ -30,6 +31,101 @@ def fragmento(nome,svg):
                 for n in re.findall(r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?',v):
                     exigir(abs(float(n))<=20000,'Coordenada excessiva em '+nome)
     return g
+
+
+def movimentos(p,c,i,inicio,fim):
+    """Converte um relógio local de 0 a 1 em segundos do episódio."""
+    canais=c.get('trilhas',{})
+    relacoes=c.get('relacoes',[])
+    exigir(isinstance(canais,dict) and len(canais)<=48 and
+           isinstance(relacoes,list) and len(relacoes)<=16,'Excesso de canais ou ligações')
+    prefixo=f'c{i}_'
+    conhecidos={}
+    def declarar(nome):
+        exigir(re.fullmatch(ID,nome) and len(nome)<=60 and nome not in conhecidos,'Nome de canal inválido')
+        return prefixo+nome
+
+    def expressao(v):
+        if isinstance(v,list):
+            ref,m,b=v
+            exigir(isinstance(ref,str),'Falta referência do canal')
+            return [expressao(ref),numero(m),numero(b)]
+        if isinstance(v,str):
+            exigir(v in conhecidos,'Canal ausente ou fora de ordem: '+v)
+            return prefixo+v
+        return numero(v)
+
+    def varia(v):
+        if isinstance(v,list):return varia(v[0]) and v[1]!=0
+        return isinstance(v,str) and conhecidos.get(v,False)
+
+    for nome,dados in canais.items():
+        chave=declarar(nome)
+        exigir(2<=len(dados['chaves'])<=48 and dados.get('curva','suave') in ('suave','linear','degrau'),
+               'Use de 2 a 48 pontos com curva suave, linear ou degrau')
+        trilha=Trilha(dados)
+        exigir(trilha.tempos[-1]<=1,'Os tempos do cartão vão de zero a um')
+        pontos=[[(inicio+t*(fim-inicio-1))/FPS,v] for t,v in trilha.chaves]
+        if inicio:pontos.insert(0,[0,pontos[0][1]])
+        p['trilhas'][chave]=dict(curva=trilha.modo,chaves=pontos)
+        conhecidos[nome]=len({v for _,v in pontos})>1
+
+    for rel in relacoes:
+        nome=rel['id']
+        r=dict(rel,id=declarar(nome))
+        if rel['tipo']=='orbita':
+            campos(rel,'tipo id centro raio angulo')
+            x,y=rel['centro']
+            r.update(centro=[expressao(x),expressao(y)],angulo=expressao(rel['angulo']))
+            exigir(0<numero(rel['raio'])<=1300,'Raio inválido')
+            muda=any(varia(v) for v in (x,y,rel['angulo']))
+        else:
+            exigir(rel['tipo']=='guia','Relação desconhecida')
+            campos(rel,'tipo id ponto y distancia lado')
+            fonte=rel['ponto']
+            exigir(fonte+'.x' in conhecidos and fonte+'.y' in conhecidos,'Ponto da guia ausente')
+            r['ponto']=prefixo+fonte
+            muda=conhecidos[fonte+'.x'] or conhecidos[fonte+'.y']
+            conhecidos[nome+'.angulo']=muda
+        p['relacoes'].append(r)
+        conhecidos[nome]=False
+        conhecidos[nome+'.x']=conhecidos[nome+'.y']=muda
+
+    def camada(linha):
+        campos(linha,'arte','x y escala giro alfa percurso')
+        saida=dict(arte=linha['arte'])
+        movel=False
+        for k in ('x','y','escala','giro','alfa'):
+            if k not in linha:continue
+            saida[k]=expressao(linha[k])
+            movel|=varia(linha[k])
+        if 'percurso' in linha:
+            caminho=linha['percurso']
+            campos(caminho,'pontos fase passo','orientar tamanho crescer')
+            exigir(2<=len(caminho['pontos'])<=48,'Percurso inválido')
+            rota=Percurso(caminho['pontos'])
+            passo=numero(caminho['passo'])
+            exigir(passo>0 and rota.distancias[-1]/passo<256,'Espaçamento inválido')
+            saida['percurso']=dict(caminho,fase=expressao(caminho['fase']))
+            movel|=varia(caminho['fase'])
+        return saida,movel
+    return camada
+
+
+def visibilidade(trilhas,ativo,i,a,b,transicao):
+    """Dissolve o cartão anterior durante a entrada do seguinte."""
+    trecho=numero(transicao)
+    exigir(0<=trecho<=.25,'Transição acima de um quarto do cartão')
+    pontos=([[0,0]] if a else [])+[[a,1],[b,0]]
+    curva='degrau'
+    if trecho and i>1:
+        ate=a+(b-a)*trecho
+        anterior=trilhas['ativo'+str(i-1)]
+        anterior['curva']='suave'
+        anterior['chaves'][-1:]=[[a,1],[ate,0]]
+        pontos=[[0,0],[a,0],[ate,1],[b-1/FPS,1],[b,0]]
+        curva='suave'
+    trilhas[ativo]=dict(curva=curva,chaves=pontos)
 
 
 def animar(p,d,acervo):
@@ -64,9 +160,17 @@ def animar(p,d,acervo):
             ativo='ativo'+str(i)
             grupo='quadro'+str(i)
             a,b=inicio/FPS,fim/FPS
-            trilhas[ativo]=dict(curva='degrau',chaves=([[0,0]] if a else [])+[[a,1],[b,0]])
+            visibilidade(trilhas,ativo,i,a,b,c.get('transicao',0))
+            compilar=movimentos(p,c,i,inicio,fim)
             movel=False
             for j,linha in enumerate(c['camadas']):
+                if isinstance(linha,dict):
+                    camada,muda=compilar(linha)
+                    usar(camada['arte'])
+                    exigir(camada['arte']!='lupa','Use o campo lupa para ampliar')
+                    camadas.append(camada)
+                    movel|=muda
+                    continue
                 nome,x,y,u,v,z,w,r,s=linha
                 usar(nome)
                 exigir(nome!='lupa','Use o campo lupa para ampliar')

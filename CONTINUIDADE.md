@@ -87,4 +87,8 @@ Antes, três falhas na pesquisa impediam corrigir o roteiro. Agora cada fase pre
 
 Antes, o teste encontrava uma lista vazia em vez da palavra sugerida. Seis testes passaram em 17,823 s, incluindo a comparação de pixels. Nos planos novos, o destaque usa palavras existentes no texto e ganha cor na pausa. O campo realce_pausa é opcional e desligado por padrão nos planos antigos.
 
-A seguir, item 7, ampliar a direção usando os movimentos já validados pelo leitor e demonstrar gotas e mecanismo só com o simulador. Depois, item 8, revisão visual em três instantes.
+## Revisão 7 de 8 • Liga peças e anima percursos e transições a partir dos dados do cartão
+
+As duas primeiras provas falharam com camadas nomeadas e a troca indevida de uma peça compartilhada. Depois, cinco testes passaram em 0,902 s. O compilador aceita tempos relativos, mudanças de opacidade, percursos, órbitas, guias e transição entre cartões. Os exemplos em testes/direcao_simulada.json comprovam a união de duas esferas por volume e o contato entre pistão, barra e pino nos 90 quadros de uma volta. As pranchas locais mostram quatro instantes de cada exemplo. Dados de teste fornecidos ao simulador, sem criação por IA real.
+
+A seguir, item 8, revisão em uma imagem com três instantes e testes de regressão sem rede. Não fazer geração real.
