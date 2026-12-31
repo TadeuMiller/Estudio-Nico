@@ -10,4 +10,8 @@ Concluído. O CLI oficial Linux 0.170.0 funciona em `~/.local/bin/codex` com log
 
 Oito testes automáticos e sete testes oficiais passaram sem rede. O comando agora protege a edição por hashes do motor, materiais e sete arquivos de entrega, mede o tempo por fase, registra eventos privados, bloqueia concorrência e aceita notas. Uma aprovação explícita permite guardar peças. A conferência agrupa falhas e ocorre antes de abrir o codificador.
 
-A seguir, implementar a criação, a revisão independente e a retomada a partir de perguntas. A entrada de temas novos continua bloqueada até o simulador passar. Em seguida vêm o vapor local ainda sem commit, o áudio no FFmpeg 6.1.1 e os guias. Não iniciar uma geração real antes dos testes integrais.
+## 2B. Fontes e cliente
+
+Onze testes passaram com rede bloqueada. O cliente usa diretório descartável, sem shell, com busca apenas na pesquisa. O verificador abre páginas HTTPS públicas e confere trechos literais normalizados em pelo menos dois domínios. Não houve geração real.
+
+A seguir, ligar o roteiro, os desenhos e a revisão ao comando, testar a entrega simulada inteira, resolver o vapor e o áudio e atualizar os guias. Antes da execução real, conferir a cota.
