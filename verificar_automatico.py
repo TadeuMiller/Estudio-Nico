@@ -277,5 +277,34 @@ class Fluxo(unittest.TestCase):
         with self.assertRaisesRegex(Interrupcao,'dez chamadas'):self.chamar()
         self.assertFalse(self.ia.chamadas)
 
+    def test_preserva_cartoes_bons(self):
+        from modelo.automatico import etapa_inicial
+        from modelo.execucao import Trabalho
+        from modelo.editorial import planejar
+        from copy import deepcopy
+        f,r=amostra()
+        primeiro=deepcopy(r)
+        primeiro['cartoes'][2]['fontes']=[]
+        r['cartoes'][4]['texto']='Não deve substituir.'
+        ia=Simulado({'roteiro':r},{'roteiro':[primeiro]})
+        t=Trabalho(RAIZ,self.base,'primeira versão')
+        def verificar(obj):
+            planejar(obj,f,'',[])
+            return obj
+        novo=etapa_inicial(t,ia,'roteiro',{},verificar)
+        self.assertEqual(novo['cartoes'][4],primeiro['cartoes'][4])
+        self.assertEqual(novo['cartoes'][2],r['cartoes'][2])
+
+    def test_recusa_imagem_nao_gera_mp4(self):
+        recusa=parecer()
+        recusa['cartoes'][1].update(ok=False,problemas=['Arte sem relação'])
+        self.ia.respostas['revisao']=recusa
+        self.ia.respostas['arte']=desenho()
+        with patch('modelo.automatico.montar'),patch('modelo.automatico.validar'),\
+             patch('modelo.automatico.imagens',return_value=[]),patch('modelo.automatico.materiais',return_value='teste'),\
+             patch('produzir.produzir') as video:
+            with self.assertRaisesRegex(Interrupcao,'Três rodadas'):self.chamar()
+            video.assert_not_called()
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

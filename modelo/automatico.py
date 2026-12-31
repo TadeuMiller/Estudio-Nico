@@ -104,7 +104,7 @@ def consultar(t,ia,fase,dados,anexos=()):
 
 
 def dados_seguros(t,r):
-    if r.get('recusa'):interromper(t,'Tema recusado pelo controle de segurança infantil.')
+    if r.get('recusa'):interromper(t,'Tema recusado pelo controle de segurança infantil. '+str(r['recusa'])[:180])
     if r.get('lacuna'):interromper(t,'Não foi possível concluir. '+str(r['lacuna'])[:250])
     return r
 
@@ -138,12 +138,19 @@ def etapa_inicial(t,ia,fase,dados,validar_resposta):
     pedido=dados.copy()
     while True:
         r=dados_seguros(t,consultar(t,ia,fase,pedido))
+        anterior=pedido.get('anterior',{})
+        if fase=='roteiro' and pedido.get('ids') and isinstance(r.get('cartoes'),list):
+            if len(r['cartoes'])==len(anterior['cartoes']):
+                for i,item in enumerate(anterior['cartoes'],1):
+                    if str(i) not in pedido['ids']:r['cartoes'][i-1]=item
         try:
             with t.etapa('Conferência de '+fase,170):
                 valido=validar_resposta(r)
         except Interrupcao:raise
         except ERROS as e:
             pedido=dict(dados,**corrigir(t,e,r))
+            if fase=='roteiro':
+                pedido['ids']=re.findall(r'Cartão (\d+)',str(e))
             continue
         salvar(t,fase,valido)
         return valido

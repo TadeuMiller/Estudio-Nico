@@ -34,4 +34,8 @@ A versão de 88,9 s passou em 26 s na conferência local de 2.667 quadros. São 
 
 Reprodução confirmada no FFmpeg 6.1.1-3ubuntu5 extraído dos pacotes assinados do Ubuntu 24.04. A codificação AAC padrão a 128 kb/s alterou o pulo inicial seguido de silêncio. O erro relativo no sinal foi de 21,323% contra o máximo permitido de 15%. Com o quantizador fast ficou em 0,214%, também no 4.2.7. Os oito testes oficiais passaram nas duas versões, inclusive a recusa de uma trilha com efeito divergente. O sistema permaneceu no FFmpeg original.
 
-A seguir, concluir guias e testes de regressão, verificar a cota e rodar uma única produção criativa sem entrada interativa. Registrar o resultado e etiquetar a versão testada.
+## 5A. Revisão seletiva
+
+Os 23 testes do modo automático passaram. Há cobertura para uma reprovação visual persistente sem gerar vídeo e para preservar os demais cartões ao corrigir problemas identificados no texto. A publicação inclui as três redes.
+
+A seguir, registrar os dois modos de uso, concluir as regressões já iniciadas e executar uma única pergunta real após verificar a cota. Congelar a versão e aguardar os três temas escolhidos pelo usuário.

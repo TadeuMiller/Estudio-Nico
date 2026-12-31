@@ -22,7 +22,7 @@ def seguranca(tema):
     for motivo,padrao in grupos:
         if re.search(r'\b('+padrao+r')\b',s):
             raise Interrupcao('Tema recusado para o público infantil por '+motivo+'.')
-    if re.search(r'\b(eclipse solar|(?:ver|olhar|observar|mirar) (?:para )?o sol)\b',s):
+    if re.search(r'\b(eclipse solar|(?:ver|olhar|observar|mirar) (?:para )?o sol|observacao do sol)\b',s):
         return 'Nunca olhe para o Sol.'
     if re.search(r'\b(experimento\w*|experiencia\w*|em casa|faca voce)\b',s):
         return 'Peça ajuda a um adulto.'

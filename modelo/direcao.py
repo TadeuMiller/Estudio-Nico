@@ -107,7 +107,10 @@ def montar(t,pasta,plano,r,d,fontes,acervo):
     q=sum(tempos[:escolhido-1])+tempos[escolhido-1]//2
     gravar(pasta/'edicao.json',dict(arquivo='Nico_'+t.id[:12],
            capa=dict(quadro=q,texto=r['capa'],palavra=1,rosto='curiosidade',alvo='publico')))
-    (pasta/'Publicacao.txt').write_text(f"{p['titulo']}\n\n{r['descricao']}\n\n#EstudioNico #Curiosidades #Aprender\n",encoding='utf8')
+    publicacao=[p['titulo']]
+    for rede,tag in [('TikTok','#Curiosidades'),('YouTube Shorts','#Shorts'),('Kwai','#Aprender')]:
+        publicacao.append(f"{rede}\n{r['descricao']} #EstudioNico {tag}")
+    (pasta/'Publicacao.txt').write_text('\n\n'.join(publicacao)+'\n',encoding='utf8')
     creditos=['Fontes consultadas. A numeração indica página e trecho na pesquisa privada.']
     creditos.extend(f"{i}. {f['titulo']} · {f['url']}" for i,f in enumerate(fontes,1))
     creditos.extend(f"Cartão {i} · "+', '.join(c['fontes']) for i,c in enumerate(r['cartoes'],1))
