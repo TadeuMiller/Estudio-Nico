@@ -1,0 +1,54 @@
+{
+  "licenca": "Arte original do Estúdio Nico para reuso interno. Conferir os créditos do episódio antes de distribuir.",
+  "pecas": [
+    {
+      "nome": "sol",
+      "descricao": "Disco amarelo com reflexo, raio 110",
+      "origem": "chuva_completa",
+      "arte": "sol",
+      "movimento": "solX"
+    },
+    {
+      "nome": "nuvem",
+      "descricao": "Nuvem arredondada, 1300 × 820",
+      "origem": "chuva_completa",
+      "arte": "nuvem",
+      "movimento": "nuvemX"
+    },
+    {
+      "nome": "gota",
+      "descricao": "Gota redonda, raio 105",
+      "origem": "chuva_completa",
+      "arte": "gota",
+      "movimento": "queda"
+    },
+    {
+      "nome": "lupa",
+      "descricao": "Lente com cabo, raio 575",
+      "origem": "chuva_completa",
+      "arte": "lupa",
+      "movimento": "ampliar"
+    },
+    {
+      "nome": "roda",
+      "descricao": "Roda metálica, raio 190",
+      "origem": "vapor",
+      "arte": "roda",
+      "movimento": "giro"
+    },
+    {
+      "nome": "pistao",
+      "descricao": "Pistão com haste, 340 × 170",
+      "origem": "vapor",
+      "arte": "haste",
+      "movimento": "giro"
+    },
+    {
+      "nome": "moeda",
+      "descricao": "Moeda dourada, raio 130",
+      "origem": "dinheiro",
+      "arte": "moeda",
+      "movimento": "pagamento"
+    }
+  ]
+}

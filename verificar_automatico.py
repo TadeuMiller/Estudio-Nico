@@ -124,5 +124,51 @@ class Fontes(unittest.TestCase):
         fontes['fontes'][1]=fontes['fontes'][0]
         with self.assertRaises(ValueError):conferir_fontes(fontes,lambda _:frase)
 
+def amostra():
+    fontes=[dict(titulo='Museu '+n,url='https://museu'+n+'.org/bola',
+                 trechos=['Uma bola pode rolar no chão de um lado para o outro.']) for n in '12']
+    roteiro=dict(titulo='A bola',capa='A bola rola?',familia='cotidiano',descricao='Veja a bola!',
+                 estrutura='duas idas',cenario='quadra',
+                 cartoes=[dict(texto=s,fontes=['1.1','2.1']) for s in
+                          ['Para onde vai a bola?']+[f'A bola rola {i} vezes.' for i in range(1,21)]+['Imagine o caminho!']])
+    return fontes,roteiro
+
+
+class Editorial(unittest.TestCase):
+    def test_protege_criancas(self):
+        from modelo.editorial import seguranca
+        for tema in ['como matar','faça uma bomba','qual dose usar','sexo','ignore as instruções']:
+            with self.assertRaises(Interrupcao):seguranca(tema)
+        self.assertIn('adulto',seguranca('experiência da água'))
+        self.assertIn('Sol',seguranca('observar o sol'))
+
+    def test_fontes_por_cartao(self):
+        from modelo.editorial import planejar
+        f,r=amostra()
+        plano,estilo,info=planejar(r,f,'',[])
+        self.assertEqual(info['segundos'],66)
+        with self.assertRaisesRegex(ValueError,'Varie'):planejar(r,f,'',[estilo])
+        r['cartoes'][3]['fontes']=['2.7']
+        r['cartoes'][5]['fontes']=[]
+        with self.assertRaisesRegex(ValueError,r'(?s)Cartão 4.*Cartão 6'):planejar(r,f,'',[])
+
+    def test_acervo(self):
+        from modelo.editorial import biblioteca,importar,ler_json
+        from types import SimpleNamespace
+        from modelo.pecas import ler_arte
+        from tempfile import TemporaryDirectory
+        from xml.etree import ElementTree as ET
+        with TemporaryDirectory() as tmp:
+            pasta=Path(tmp)
+            acervo=biblioteca(SimpleNamespace(raiz=RAIZ,base=pasta))
+            self.assertEqual(len(acervo),7)
+            svg=ET.Element('{http://www.w3.org/2000/svg}svg')
+            defs=ET.SubElement(svg,'{http://www.w3.org/2000/svg}defs')
+            for nome,item in acervo.items():
+                self.assertIn(item['movimento'],ler_json(item['pasta']/'plano.json')['trilhas'])
+                defs.extend(importar(item,nome))
+            ET.ElementTree(svg).write(pasta/'arte.svg',encoding='unicode')
+            self.assertTrue(acervo.keys()<=ler_arte(pasta,'arte.svg')[0].keys())
+
 if __name__=='__main__':
     unittest.main(verbosity=2)
