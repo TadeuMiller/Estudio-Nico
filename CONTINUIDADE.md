@@ -38,4 +38,8 @@ Reprodução confirmada no FFmpeg 6.1.1-3ubuntu5 extraído dos pacotes assinados
 
 Os 23 testes do modo automático passaram. Há cobertura para uma reprovação visual persistente sem gerar vídeo e para preservar os demais cartões ao corrigir problemas identificados no texto. A publicação inclui as três redes.
 
-A seguir, registrar os dois modos de uso, concluir as regressões já iniciadas e executar uma única pergunta real após verificar a cota. Congelar a versão e aguardar os três temas escolhidos pelo usuário.
+## 5B. Uso e documentação
+
+README, guia rápido e AGENTS.md agora distinguem produção automática, produção por etapas e desenvolvimento. Links locais validados e guia com menos de 300 palavras. A criação não depende do editor. A versão consultada foi o Codex CLI oficial 0.170.0 com login ChatGPT.
+
+A seguir, confirmar o resultado da regressão em cópia isolada, testar os exemplos offline e fazer uma única execução nova com entrada fechada se a semana tiver pelo menos 20%. Abaixo de 15%, parar. Registrar o resultado sem a pergunta privada e etiquetar a versão congelada.
