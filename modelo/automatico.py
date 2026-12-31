@@ -274,11 +274,24 @@ def criar(t,tema,pasta,args,provedor):
                 textos=[k for k,v in falhas.items() if v['tipo']=='texto' and k!='capa']
                 if textos:
                     pedido=dict(contexto,**corrigir(t,falhas,r),ids=textos)
-                    corrigido=dados_seguros(t,consultar(t,ia,'roteiro',pedido))
-                    candidato=deepcopy(r)
-                    for k in textos:
-                        candidato['cartoes'][int(k)-1]=corrigido['cartoes'][int(k)-1]
-                    r=validar_texto(candidato)
+                    resposta=consultar(t,ia,'roteiro',pedido)
+                    if isinstance(resposta,dict):
+                        dados_seguros(t,resposta)
+                    try:
+                        novos=resposta.get('cartoes') if isinstance(resposta,dict) else None
+                        exigir(isinstance(novos,list) and len(novos)==len(r['cartoes']),
+                               'Esperada a lista completa de cartões na ordem original.')
+                        candidato=deepcopy(r)
+                        for k in textos:
+                            i=int(k)-1
+                            exigir(isinstance(novos[i],dict),'Cartão ausente ou malformado.')
+                            candidato['cartoes'][i]=novos[i]
+                        r=validar_texto(candidato)
+                    except Interrupcao:
+                        raise
+                    except (ValueError,TypeError,KeyError,IndexError,AttributeError) as erro:
+                        interromper(t,'Correção de texto inválida nos cartões '+', '.join(textos)+
+                                    f'. Roteiro anterior preservado. {erro}')
                     salvar(t,'roteiro',r)
                     t.salvar(texto_ok=None)
                     args.aprovar_roteiro=False

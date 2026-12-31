@@ -326,5 +326,30 @@ class Fluxo(unittest.TestCase):
         self.assertEqual(self.ia.chamadas.count('pesquisa'),3)
         self.assertTrue((self.destino/'pesquisa.json').exists())
 
+    def test_correcao_de_texto_invalida_preserva_progresso(self):
+        from modelo.pacote import ler_json
+        recusa=parecer()
+        recusa['cartoes'][1].update(ok=False,tipo='texto',problemas=['Falta clareza'])
+        f,original=amostra()
+        for i,ruim in enumerate([{}, {'cartoes':[]}, {'cartoes':[None]*22},
+                                {'cartoes':[{'texto':'Sem fonte'}]*22}, None]):
+            with self.subTest(caso=i),patch('modelo.automatico.montar'),\
+                 patch('modelo.automatico.validar'),patch('modelo.automatico.imagens',return_value=[]),\
+                 patch('modelo.automatico.materiais',return_value='teste'),patch('produzir.produzir') as video:
+                self.pergunta=f'Como a bola rola no teste {i}?'
+                from modelo.execucao import chave
+                local=self.base/chave(self.pergunta)
+                self.ia.respostas['revisao']=recusa
+                self.ia.falhas={'roteiro':[original]}
+                self.ia.respostas['roteiro']=lambda _,valor=ruim:valor
+                with self.assertRaisesRegex(Interrupcao,'Correção de texto inválida.*2'):
+                    self.chamar()
+                video.assert_not_called()
+                self.assertEqual(ler_json(local/'roteiro.json'),original)
+                self.assertEqual(ler_json(local/'pesquisa.json'),f)
+                self.assertEqual(ler_json(local/'parecer.json'),recusa)
+                self.assertTrue((local/'desenhos.json').is_file())
+                self.assertEqual(ler_json(local/'estado.json')['chamadas'],5)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

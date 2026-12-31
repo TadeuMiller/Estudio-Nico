@@ -61,4 +61,18 @@ Os comandos oficiais de vapor e chuva foram executados com a entrada fechada e r
 
 A faixa H.264 da chuva coincide por SHA-256 com a da edição anterior. Capa, SRT e MP4 sem som são idênticos byte a byte. O teste técnico não substitui a revisão de uma pessoa no celular. Não foram validadas com o Codex real a pesquisa alternativa nem a criação e revisão visual completas de um assunto inédito.
 
-A seguir, aguardar as três perguntas de famílias diferentes escolhidas pelo usuário. Verificar o saldo das duas janelas antes de iniciar cada execução. Usar a mesma etiqueta, o comando com entrada fechada e nenhum ajuste manual no plano ou desenho. Para cada pergunta, registrar pacote ou diagnóstico, tempos por fase, variação de cota disponível e nota dada pelo usuário. Não declarar automação universal.
+## 8. Revisão após v2.1.0-rc.1 • item 1 de 8
+
+A etiqueta original permanece intacta. Na main, o novo teste Fluxo.test_correcao_de_texto_invalida_preserva_progresso falhou nos cinco casos antes da correção (24,474 s). Foram simulados objeto vazio, lista vazia, cartões nulos, cartão sem fonte e resposta nula. Agora criar() valida a resposta antes de substituir os cartões e o roteiro. A interrupção indica os cartões afetados e a pasta do progresso. O teste verifica a preservação de pesquisa, roteiro, arte, parecer e contagem das chamadas, sem exportar.
+
+Após a correção, os 26 testes de verificar_automatico.py passaram em 24,604 s em cópia temporária, sem rede, com HOME temporário e entrada fechada. Sem geração real ou otimização. Pausa solicitada entre itens por cota curta. As demais suítes não foram repetidas neste bloco.
+
+A seguir, retomar no item 2. Começar sempre com um teste que falhe no simulador, fazer a menor correção e um único commit por item, incluindo este registro. Sem geração real. Medir os tempos sem otimizar o renderizador. Não alterar a etiqueta anterior. Adiar a aceitação real durante esta revisão.
+
+2. Em editorial.seguranca, permitir bomba de água, tomada e coração como bomba em contexto educativo, conservando bloqueios de pedidos perigosos.
+3. Em criador, registrar tipos de evento, erros e chamada de busca web sem dados sensíveis.
+4. Em fontes, exigir pertinência, contar instituições e validar cada destino de redirecionamento.
+5. Em automatico.corrigir, separar correções por fase preservando o teto total de chamadas.
+6. Em editorial.planejar, destacar palavras importantes como na chuva.
+7. Em direcao, admitir percursos, pontos intermediários, transições e vínculos existentes no leitor. Provar com a união das gotas e o mecanismo pistão-barra-roda exclusivamente em dados do simulador.
+8. Na revisão visual, reunir início, meio e fim de cada cartão com movimento numa imagem só, sem novas chamadas.
