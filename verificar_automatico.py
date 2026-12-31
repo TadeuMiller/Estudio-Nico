@@ -579,5 +579,40 @@ class MovimentosSimulados(unittest.TestCase):
         motor['relacoes'][1]['ponto']='outro'
         with self.assertRaises(ValueError):compilar(motor)
 
+    def test_tres_instantes_um_anexo_por_cartao(self):
+        import numpy as np
+        import skia as sk
+        from tempfile import TemporaryDirectory
+        from modelo.direcao import imagens
+        from modelo.previa import validar
+        from modelo.producao import imagem
+        from modelo.execucao import Trabalho
+        from modelo.automatico import consultar
+        with TemporaryDirectory() as tmp:
+            pasta=Path(tmp)
+            leitor=prova_simulada(pasta)
+            pranchas=pasta/'quadros'
+            validar(pasta,pranchas)
+            anexos=imagens(pasta,pranchas,[1,2])
+            ia=Simulado({'revisao':parecer()})
+            consultar(Trabalho(RAIZ,pasta,'ensaio'),ia,'revisao',dict(ordem=[1,2]),anexos)
+            self.assertEqual(ia.chamadas,['revisao'])
+            self.assertEqual(len(ia.imagens[0]),3)
+            def ler(path):
+                return sk.Image.MakeFromEncoded(sk.Data.MakeWithCopy(path.read_bytes()))
+            self.assertEqual(ler(anexos[-1]).width(),405)
+            p=leitor.plano
+            for i,(a,b) in enumerate(zip(p.marcos,p.marcos[1:]+[p.total])):
+                folha=ler(anexos[i]).toarray()
+                self.assertEqual(folha.shape[:2],(720,1231))
+                for j,n in enumerate([a,(a+b)//2,b-1]):
+                    arquivo=pasta/'controle.png'
+                    imagem(p,leitor,n,arquivo)
+                    tela=sk.Surface(405,720)
+                    tela.getCanvas().drawImageRect(ler(arquivo),sk.Rect.MakeWH(405,720),
+                                                  sk.SamplingOptions(sk.FilterMode.kLinear))
+                    pixels=tela.makeImageSnapshot().toarray()
+                    self.assertTrue(np.array_equal(folha[:,j*413:j*413+405],pixels),n)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

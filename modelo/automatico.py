@@ -76,7 +76,10 @@ Em cada cartão, ver é o que se vê, muda é a mudança, ligacao explica o vín
 Escolha um número de cartão para a capa. Pode incluir som "gota" ou "apito" se fizer sentido.
 Se os movimentos disponíveis não bastarem, informe a lacuna."""
 REVISAO="""Você é o revisor independente. Confira TODAS as imagens anexas na ordem dos números
-indicados, mais a capa por último. Leia falas, direção, deslocamentos e evidências. Verifique
+indicados, mais a capa por último. Cada cartão tem uma só prancha com três painéis da
+esquerda para a direita: primeiro quadro, meio e último quadro. Compare os três e a direção
+com a fala e as evidências. Em uma dissolução, o primeiro quadro pode mostrar o cartão anterior.
+Verifique continuidade, trajetória, vínculos entre peças e o resultado da ação. Verifique
 causa e efeito, precisão e vínculo científico de cada afirmação, presença do objeto e ação
 compatível, legibilidade, cortes, sobreposições, contraste, pertinência, segurança infantil,
 variedade, resposta e convite final. Reprove se houver dúvida, se faltar imagem ou a ação não

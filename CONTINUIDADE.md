@@ -91,4 +91,10 @@ Antes, o teste encontrava uma lista vazia em vez da palavra sugerida. Seis teste
 
 As duas primeiras provas falharam com camadas nomeadas e a troca indevida de uma peça compartilhada. Depois, cinco testes passaram em 0,902 s. O compilador aceita tempos relativos, mudanças de opacidade, percursos, órbitas, guias e transição entre cartões. Os exemplos em testes/direcao_simulada.json comprovam a união de duas esferas por volume e o contato entre pistão, barra e pino nos 90 quadros de uma volta. As pranchas locais mostram quatro instantes de cada exemplo. Dados de teste fornecidos ao simulador, sem criação por IA real.
 
-A seguir, item 8, revisão em uma imagem com três instantes e testes de regressão sem rede. Não fazer geração real.
+## Revisão 8 de 8 • Reúne início, meio e fim de cada cartão em uma única imagem para revisão
+
+O teste inicial encontrou só o instante central. Depois, comparou os seis painéis de dois cartões com quadros gerados separadamente e comprovou uma única chamada de revisão com duas pranchas e a capa. Cada prancha mede 1.231 × 720. O primeiro quadro de uma dissolução ainda contém o desenho anterior. Uma imagem maior pode custar mais cota mesmo sem aumentar o número de chamadas.
+
+Regressão em cópia temporária, entrada fechada e rede bloqueada. 84 testes passaram, sem falhas ou pulos. 36 automáticos em 29,296 s, 21 do modelo em 31,531 s, 18 do leitor em 102,004 s, 8 oficiais em 16,082 s e 1 pacote simulado em 168,478 s. No pacote de 66 s, conferência de roteiro em 0,1 s, montagem e conferências em 28,6 s, renderização e pacote em 139,0 s, reuso em 0,1 s. Sem otimização ou geração criativa real. A versão original permanece na etiqueta v2.1.0-rc.1 e as oito revisões estão na main.
+
+A seguir, os oito itens estão concluídos. Não iniciar geração real sem autorização expressa. A prova com dados sintéticos não mede a qualidade de planos concebidos pelo Codex real. Para repetir, use os cinco testes listados no README em ambiente isolado.

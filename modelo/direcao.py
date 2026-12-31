@@ -12,6 +12,9 @@ from .plano import campos
 from .pacote import preparar, capa
 from .pecas import ID,ler_arte
 from .tempo import FPS
+from .producao import imagem
+from tempfile import TemporaryDirectory
+from pathlib import Path
 
 
 def fragmento(nome,svg):
@@ -232,12 +235,33 @@ def imagens(pasta,pranchas,numeros):
     miniaturas=pranchas/'revisao'
     miniaturas.mkdir(exist_ok=True)
     arquivos=[]
-    for nome in [f'{i:03}.png' for i in numeros]+['capa.png']:
-        img=sk.Image.MakeFromEncoded((pranchas/nome).read_bytes())
+    p=leitor.plano
+    limites=p.marcos+[p.total]
+
+    def miniatura(arquivo):
+        img=sk.Image.MakeFromEncoded(sk.Data.MakeWithCopy(arquivo.read_bytes()))
         exigir(img and img.width()==1080 and img.height()==1920,'Quadro de revisão incompleto')
         tela=sk.Surface(405,720)
         tela.getCanvas().drawImageRect(img,sk.Rect.MakeWH(405,720),sk.SamplingOptions(sk.FilterMode.kLinear))
+        return tela.makeImageSnapshot()
+
+    def anexar(nome,img):
         destino=miniaturas/nome
-        destino.write_bytes(bytes(tela.makeImageSnapshot().encodeToData(sk.kPNG,100)))
+        destino.write_bytes(bytes(img.encodeToData(sk.kPNG,100)))
         arquivos.append(destino)
+
+    # Todos os cartões automáticos exigem movimento. O quadro central já foi medido.
+    with TemporaryDirectory(dir=pranchas) as tmp:
+        amostra=Path(tmp)/'amostra.png'
+        for i in numeros:
+            a,b=limites[i-1:i+1]
+            nome=f'{i:03}.png'
+            tela=sk.Surface(3*405+2*8,720)
+            cv=tela.getCanvas()
+            cv.clear(0xff102341)
+            for j,n in enumerate((a,(a+b)//2,b-1)):
+                if j!=1:imagem(p,leitor,n,amostra)
+                cv.drawImage(miniatura(pranchas/nome if j==1 else amostra),j*413,0)
+            anexar(nome,tela.makeImageSnapshot())
+    anexar('capa.png',miniatura(pranchas/'capa.png'))
     return arquivos
