@@ -133,12 +133,14 @@ def salvar(t,nome,dados):
     t.salvar(**{nome:soma(arq)})
 
 
-def corrigir(t,erro,candidato):
-    n=t.estado.get('correcoes',0)
-    if n>=RODADAS:interromper(t,'Três rodadas de correção já realizadas. '+str(erro)[:1800])
-    t.salvar(correcoes=n+1)
-    t.evento('correção',rodada=n+1)
-    print(f'Nico · correção {n+1}/{RODADAS}',flush=True)
+def corrigir(t,fase,erro,candidato):
+    contagem=dict(t.estado.get('correcoes_por_fase',{}))
+    n=contagem.get(fase,0)
+    if n>=RODADAS:interromper(t,f'Três rodadas de correção já realizadas em {fase}. '+str(erro)[:1800])
+    contagem[fase]=n+1
+    t.salvar(correcoes_por_fase=contagem)
+    t.evento('correção',destino=fase,rodada=n+1)
+    print(f'Nico · correção de {fase} {n+1}/{RODADAS}',flush=True)
     return dict(ajuste=f'Rodada {n+1}. Corrija apenas os erros indicados. Conserve o que já funciona.',
                 erros=str(erro)[:2800],anterior=candidato)
 
@@ -172,7 +174,7 @@ def etapa_inicial(t,ia,fase,dados,validar_resposta):
                     valido=validar_resposta(r)
         except Interrupcao:raise
         except ERROS as e:
-            pedido=dict(dados,**corrigir(t,e,r))
+            pedido=dict(dados,**corrigir(t,fase,e,r))
             if fase=='roteiro':
                 pedido['ids']=re.findall(r'Cartão (\d+)',str(e))
             continue
@@ -256,7 +258,7 @@ def criar(t,tema,pasta,args,provedor):
                 anexos=imagens(pasta,pranchas,numeros)
         except (ParseError,*ERROS) as e:
             ids=sorted(set(re.findall(r'cartão (\d+)',str(e),re.I)))
-            pendente=dict(corrigir(t,e,d),ids=ids)
+            pendente=dict(corrigir(t,'arte',e,d),ids=ids)
             salvar(t,'pendente',pendente)
             continue
         assinatura=resumo(materiais(pasta)+t.versao+t.estado['pesquisa']+t.estado['desenhos'])
@@ -266,14 +268,14 @@ def criar(t,tema,pasta,args,provedor):
                 parecer=dados_seguros(t,consultar(t,ia,'revisao',revisao,anexos))
                 try:falhas=avaliar(parecer,numeros)
                 except ERROS as e:
-                    revisao.update(corrigir(t,e,parecer))
+                    revisao.update(corrigir(t,'revisao',e,parecer))
                     continue
                 break
             salvar(t,'parecer',parecer)
             if falhas:
                 textos=[k for k,v in falhas.items() if v['tipo']=='texto' and k!='capa']
                 if textos:
-                    pedido=dict(contexto,**corrigir(t,falhas,r),ids=textos)
+                    pedido=dict(contexto,**corrigir(t,'roteiro',falhas,r),ids=textos)
                     resposta=consultar(t,ia,'roteiro',pedido)
                     if isinstance(resposta,dict):
                         dados_seguros(t,resposta)
@@ -298,7 +300,7 @@ def criar(t,tema,pasta,args,provedor):
                     pendente=dict(ajuste='Adapte só os cartões indicados ao texto corrigido.',
                                    erros=falhas,anterior=d,ids=list(falhas))
                 else:
-                    pendente=dict(corrigir(t,falhas,d),ids=list(falhas))
+                    pendente=dict(corrigir(t,'arte',falhas,d),ids=list(falhas))
                 pendente['ajuste']+=' Retorne apenas cartões em ids e peças novas. Não mude peças dos demais.'
                 salvar(t,'pendente',pendente)
                 continue

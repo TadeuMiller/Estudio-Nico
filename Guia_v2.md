@@ -10,7 +10,7 @@
 
 O Codex pesquisa, escreve, desenha e revisa os cartões. O leitor verifica, anima e empacota. O programa não pergunta nada. A pasta indicada ao fim contém MP4 com efeitos, MP4 sem faixa de áudio, capa, SRT, publicação, fontes e ZIP. Veja o vídeo no celular e confira os fatos antes de publicar. O Nico não publica.
 
-**Retomar.** Repita o mesmo comando. Uma edição íntegra é reaproveitada. O Nico salva a pesquisa validada, o roteiro e as tentativas em `~/.local/state/estudio-nico/`. Se a cota parar, aguarde a data indicada. Com a reserva insuficiente, o Nico não inicia novas consultas. Após três correções ou dez chamadas, leia o diagnóstico antes de mudar algo. `--refazer` reexporta o material e não zera os limites.
+**Retomar.** Repita o mesmo comando. Uma edição íntegra é reaproveitada. O Nico salva a pesquisa validada, o roteiro e as tentativas em `~/.local/state/estudio-nico/`. Se a cota parar, aguarde a data indicada. Com a reserva insuficiente, o Nico não inicia novas consultas. Após três correções por fase ou dez chamadas, leia o diagnóstico antes de mudar algo. `--refazer` reexporta o material e não zera os limites.
 
 **Por etapas.** Só se quiser aprovar antes. Confira os arquivos que o terminal indicar antes de avançar.
 

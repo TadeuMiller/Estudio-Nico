@@ -456,5 +456,20 @@ class Fluxo(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'institui'):
                 conferir_fontes(dict(fontes=[fonte,outra]),lambda u:pagina if u==origem else str(pagina))
 
+    def test_correcoes_independentes_com_teto_global(self):
+        from modelo.pacote import ler_json
+        from modelo.automatico import consultar
+        from modelo.execucao import Trabalho
+        self.ia.falhas={'pesquisa':['errado']*3,'roteiro':['incompleto']*3}
+        self.chamar('--por-etapas')
+        estado=ler_json(self.destino/'estado.json')
+        self.assertEqual(estado['correcoes_por_fase'],{'pesquisa':3,'roteiro':3})
+        self.assertEqual(estado['chamadas'],8)
+        t=Trabalho(RAIZ,self.base,self.pergunta)
+        for i in (1,2):consultar(t,self.ia,'arte',dict(tentativa=i))
+        with self.assertRaisesRegex(Interrupcao,'dez chamadas'):
+            consultar(t,self.ia,'revisao',{})
+        self.assertEqual(len(self.ia.chamadas),10)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

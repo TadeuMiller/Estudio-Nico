@@ -79,4 +79,8 @@ O processo simulado emitia dois fluxos e deixava zero registros. Agora fases.jso
 
 Os dois testes novos falharam antes da correção. Oito testes passaram em 1,284 s. O programa confere até cinco saltos HTTPS com DNS e endereço validados a cada salto. Usa libpsl já presente no Ubuntu e agrupa domínio final e nomes institucionais. Termos em comum são uma triagem, sem prova de independência ou de sentido. Sinônimos e traduções podem ficar de fora.
 
-A seguir, item 5, limites de correção por fase sem aumentar as dez chamadas. Depois, destaques, movimentos e revisão visual. Sem geração real.
+## Revisão 5 de 8 • Separa as tentativas de correção por fase e mantém o teto de dez chamadas
+
+Antes, três falhas na pesquisa impediam corrigir o roteiro. Agora cada fase preserva seu próprio contador. Quatro testes passaram em 1,637 s. O simulador recuperou três falhas de pesquisa e três de roteiro, permitiu a décima chamada e bloqueou a décima primeira. A documentação acompanha os limites.
+
+A seguir, item 6, palavras importantes no balão. Depois, movimentos e revisão visual. Apenas testes simulados.
