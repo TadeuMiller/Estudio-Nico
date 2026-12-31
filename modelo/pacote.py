@@ -115,7 +115,7 @@ def salvar_edicao(origem,raiz,nome):
     raise ValueError('Pasta de saídas cheia')
 
 
-def produzir(pasta,saida,processos):
+def produzir(pasta,saida,processos,*,antes_de_entregar=None):
     leitor,config,textos=preparar(pasta)
     p=leitor.plano
     nome=config['arquivo']
@@ -132,4 +132,5 @@ def produzir(pasta,saida,processos):
         exportar(p,leitor,com,sem_som=sem,processos=processos,progresso=True)
         exigir(faixa_video(com)==faixa_video(sem),'As cópias não têm a mesma imagem')
         compactar(trabalho,arquivos,trabalho/(nome+'.zip'))
+        if antes_de_entregar:antes_de_entregar()
         return salvar_edicao(trabalho,saida,nome)

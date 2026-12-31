@@ -30,16 +30,18 @@ def medir_quadro(leitor,n):
     return dict(quadro=n,largura=largura,altura=altura,area=area,assunto=miolo,ok=bool(ok))
 
 
-def conferir_cenas(leitor):
+def conferir_cenas(leitor, erros=None):
     """Três instantes por cartão. Tolera uma transição breve numa das pontas."""
     plano=leitor.plano
     resultados=[]
     for i,(a,b) in enumerate(zip(plano.marcos,plano.marcos[1:]+[plano.total])):
         amostras=[medir_quadro(leitor,a+round((b-a)*k)) for k in (.25,.5,.75)]
         m=amostras[1]
-        exigir(m['ok'] and sum(q['ok'] for q in amostras)>=2,
-               f"Desenho pequeno ou ausente na cena {plano.instante(a).cena}, cartão {i+1}. "
-               f"Medidas em pixels {[(q['largura'],q['altura']) for q in amostras]}. "
-               f"Mínimos de {ceil(PALCO[2]*LARGURA_MIN)} × {ceil(HEIGHT*ALTURA_MIN)} e assunto visível.")
+        if not m['ok'] or sum(q['ok'] for q in amostras)<2:
+            motivo=(f"Desenho pequeno ou ausente na cena {plano.instante(a).cena}, cartão {i+1}. "
+                    f"Medidas em pixels {[(q['largura'],q['altura']) for q in amostras]}. "
+                    f"Mínimos de {ceil(PALCO[2]*LARGURA_MIN)} × {ceil(HEIGHT*ALTURA_MIN)} e assunto visível.")
+            if erros is None:exigir(False,motivo)
+            erros.append(motivo)
         resultados.append(amostras)
     return resultados
