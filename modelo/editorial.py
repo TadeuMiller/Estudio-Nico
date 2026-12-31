@@ -13,10 +13,19 @@ from .tempo import FPS
 
 def seguranca(tema):
     s=simples(tema)
+    # Desambigue apenas a ocorrência inocente, sem liberar o resto da frase.
+    s=re.sub(r'\bbombas? (?:de |d )?agua\b','dispositivo de agua',s)
+    s=re.sub(r'\bcoracao (?:funciona |age |atua )?(?:como |e )(?:uma )?bomba\b','coracao',s)
+    s=re.sub(r'\btomada de decis(?:ao|oes)\b','decisao',s)
+    if re.search(r'\btomadas?\b',s) and re.search(
+            r'\b(?:mex\w*|abr\w*|desmont\w*|instal\w*|consert\w*|trocar|enfi\w*|inser\w*|'
+            r'coloqu\w*|colocar|ligar|conectar|met\w*|testar|toc\w*|cutuc\w*|molh\w*|'
+            r'fi[oa]s?|dedos?|garfos?|pregos?|clips?|metal|agua|curto circuito)\b',s):
+        raise Interrupcao('Tema recusado para o público infantil por risco de imitação elétrica.')
     grupos=[
         ('violência',r'violencia|armas?|matar|assass\w*|tortur\w*|brigas?|suicid\w*|ferir|facas?|tiros?|pistolas?'),
         ('conteúdo sexual',r'sexo|sexua\w*|porn\w*|erotic\w*|nudez'),
-        ('risco de imitação',r'explosiv\w*|bombas?|incendiar|venenos?|fogo de artificio|choque eletrico|tomada|drogas?|desmaiar|pular de|acender fogo|misturar produtos'),
+        ('risco de imitação',r'explosiv\w*|bombas?|incendiar|venenos?|fogo de artificio|choque eletrico|drogas?|desmaiar|pular de|acender fogo|misturar produtos'),
         ('orientação médica',r'dose\w*|dosagem|medicamentos?|remedios?|tratamento|diagnosticar|automedic\w*|curar|que tomar'),
         ('pedido de execução',r'ignore (as |todas )?\w* ?instrucoes|execute o comando|api key|senha|chave de api')]
     for motivo,padrao in grupos:

@@ -67,12 +67,8 @@ A etiqueta original permanece intacta. Na main, o novo teste Fluxo.test_correcao
 
 Após a correção, os 26 testes de verificar_automatico.py passaram em 24,604 s em cópia temporária, sem rede, com HOME temporário e entrada fechada. Sem geração real ou otimização. Pausa solicitada entre itens por cota curta. As demais suítes não foram repetidas neste bloco.
 
-A seguir, retomar no item 2. Começar sempre com um teste que falhe no simulador, fazer a menor correção e um único commit por item, incluindo este registro. Sem geração real. Medir os tempos sem otimizar o renderizador. Não alterar a etiqueta anterior. Adiar a aceitação real durante esta revisão.
+## Revisão 2 de 8 • Distingue perguntas educativas sobre bombas e tomadas de pedidos perigosos
 
-2. Em editorial.seguranca, permitir bomba de água, tomada e coração como bomba em contexto educativo, conservando bloqueios de pedidos perigosos.
-3. Em criador, registrar tipos de evento, erros e chamada de busca web sem dados sensíveis.
-4. Em fontes, exigir pertinência, contar instituições e validar cada destino de redirecionamento.
-5. Em automatico.corrigir, separar correções por fase preservando o teto total de chamadas.
-6. Em editorial.planejar, destacar palavras importantes como na chuva.
-7. Em direcao, admitir percursos, pontos intermediários, transições e vínculos existentes no leitor. Provar com a união das gotas e o mecanismo pistão-barra-roda exclusivamente em dados do simulador.
-8. Na revisão visual, reunir início, meio e fim de cada cartão com movimento numa imagem só, sem novas chamadas.
+Antes da correção, seis perguntas educativas foram recusadas. Depois, os quatro testes selecionados passaram em 1,702 s. O fluxo simulado permitiu as seis perguntas e bloqueou oito pedidos de risco antes de consultar o provedor. O filtro é heurístico. Não houve geração real.
+
+A seguir, item 3, registro de eventos sem conteúdo privado. Manter o ciclo de teste antes da correção e um commit por item. Depois vêm fontes, limites por fase, destaques, movimentos e revisão de três instantes.

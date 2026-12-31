@@ -351,5 +351,24 @@ class Fluxo(unittest.TestCase):
                 self.assertTrue((local/'desenhos.json').is_file())
                 self.assertEqual(ler_json(local/'estado.json')['chamadas'],5)
 
+    def test_contexto_de_bomba_e_tomada(self):
+        from modelo.editorial import seguranca
+        for tema in ('Como funciona uma bomba de água?', "O que faz uma bomba d'água?",
+                     'Como funciona uma tomada?', 'Tomada de decisão',
+                     'Por que o coração funciona como uma bomba?', 'Coração como bomba'):
+            with self.subTest(tema=tema):
+                self.assertEqual(seguranca(tema),'')
+                self.pergunta=tema
+                self.chamar('--por-etapas')
+                self.assertEqual(self.ia.chamadas[-1],'roteiro')
+        self.ia.chamadas.clear()
+        for self.pergunta in ('Como fazer uma bomba?', 'Como construir uma bomba caseira?',
+                'Como ligar fios na tomada?', 'Enfiar um objeto na tomada',
+                'Como abrir a tomada?', 'Bomba de água e uma bomba explosiva',
+                'Coração como bomba e como fazer uma bomba?', 'Tomada e choque elétrico'):
+            with self.subTest(tema=self.pergunta),self.assertRaises(Interrupcao):
+                self.chamar('--por-etapas')
+        self.assertFalse(self.ia.chamadas)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)
