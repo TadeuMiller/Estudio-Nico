@@ -9,7 +9,7 @@ from .criador import Codex
 from .direcao import montar, imagens
 from .editorial import biblioteca, historico, planejar, seguranca
 from .execucao import gravar, resumo, soma, materiais
-from .fontes import conferir_fontes, abrir_candidatas, selecionar
+from .fontes import Coleta, conferir_fontes, abrir_candidatas, selecionar
 from .leitura import exigir
 from .pacote import ler_json
 from .previa import validar, ERROS
@@ -25,7 +25,7 @@ Público infantil. Se houver violência, sexo, perigo imitável ou orientação 
 """
 PESQUISA="""Tente a busca web integrada, se estiver disponível. Procure 4 páginas HTML estáveis de instituições diferentes,
 universidades, museus ou órgãos oficiais. Verifique a pertinência para a pergunta. Sem PDF,
-login ou redirecionamento. Copie 2 a 4 trechos curtos contíguos e literais por página (40 a 150
+login ou página de resultados. Prefira fontes em português e pelo menos uma página que explique diretamente o mecanismo. Copie 2 a 4 trechos curtos contíguos e literais por página (40 a 150
 caracteres cada, no idioma de origem, sem reticências acrescentadas). Cubra cada elo da causa
 até o resultado. Use URLs canônicas HTTPS sem parâmetros de rastreamento. Retorne
 {"fontes":[{"instituicao":"nome oficial","titulo":"Instituição e página","url":"https://...","trechos":["..."]}]}.
@@ -157,12 +157,13 @@ def corrigir(t,fase,erro,candidato):
                 erros=str(erro)[:2800],anterior=candidato)
 
 
-def etapa_inicial(t,ia,fase,dados,validar_resposta):
+def etapa_inicial(t,ia,fase,dados,validar_resposta,*,coleta=None):
     pronto=recuperar(t,fase)
     if pronto is not None:
         print('Nico · retomando '+fase+' validado',flush=True)
         return pronto
     pedido=dados.copy()
+    coleta=coleta or Coleta()
     while True:
         r=consultar(t,ia,fase,pedido)
         if fase=='pesquisa' and r.get('lacuna') and not r.get('recusa') and 'ajuste' not in pedido:
@@ -177,16 +178,29 @@ def etapa_inicial(t,ia,fase,dados,validar_resposta):
         try:
             if fase=='pesquisa' and 'candidatas' in r:
                 with t.etapa('Abertura de páginas públicas',170):
-                    paginas,excertos=abrir_candidatas(r)
+                    try:
+                        paginas,excertos=abrir_candidatas(r,tema=dados['tema'],coleta=coleta)
+                    finally:
+                        t.evento('triagem',**coleta.resumo())
                 escolha=dados_seguros(t,consultar(t,ia,'selecao',dict(tema=dados['tema'],paginas=excertos)))
                 with t.etapa('Conferência dos trechos'):
                     valido=selecionar(escolha,paginas,excertos,tema=dados['tema'])
             else:
                 with t.etapa('Conferência de '+fase,170):
-                    valido=validar_resposta(r)
+                    try:valido=validar_resposta(r)
+                    finally:
+                        if fase=='pesquisa':t.evento('triagem',**coleta.resumo())
         except Interrupcao:raise
         except ERROS as e:
             pedido=dict(dados,**corrigir(t,fase,e,r))
+            if fase=='pesquisa':
+                pedido['ajuste']+=(' Procure páginas diferentes de novas instituições. Substitua as '
+                    'inacessíveis e as fora do tema. Busque o mecanismo que falta, de preferência '
+                    'em português. Não repita endereços tentados nem invente referências.')
+                if coleta.status:
+                    pedido['anterior']=coleta.orientacao()
+                    pedido['ajuste']+=' As páginas pertinentes já foram guardadas.'
+                    if 'candidatas' in r:pedido['ajuste']+=' Use candidatas.'
             if fase=='roteiro':
                 pedido['ids']=re.findall(r'Cartão (\d+)',str(e))
             continue
@@ -232,7 +246,9 @@ def criar(t,tema,pasta,args,provedor):
     etapas=t.estado.get('por_etapas',False)
     pasta.mkdir(exist_ok=True)
     passado=historico(t)
-    fontes=etapa_inicial(t,ia,'pesquisa',dict(tema=tema),lambda obj:conferir_fontes(obj,tema=tema))
+    coleta=Coleta()
+    fontes=etapa_inicial(t,ia,'pesquisa',dict(tema=tema),
+                         lambda obj:conferir_fontes(obj,tema=tema,coleta=coleta),coleta=coleta)
     contexto=dict(tema=tema,fontes=fontes,aviso=aviso,anteriores=passado)
     def validar_texto(r):
         planejar(r,fontes,aviso,passado)

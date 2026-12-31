@@ -614,5 +614,79 @@ class MovimentosSimulados(unittest.TestCase):
                     pixels=tela.makeImageSnapshot().toarray()
                     self.assertTrue(np.array_equal(folha[:,j*413:j*413+405],pixels),n)
 
+
+class PesquisaSimulada(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        from modelo.execucao import Trabalho
+        from modelo.automatico import etapa_inicial
+        from modelo.fontes import conferir_fontes
+        tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.t=Trabalho(RAIZ,Path(tmp.name),'assunto do simulador')
+        self.tema='Como a bola rola?'
+        self.paginas={}
+        self.lidas=[]
+        def abrir(url):
+            self.lidas.append(url)
+            if url not in self.paginas:raise ValueError('HTTP 403')
+            return self.paginas[url]
+        from modelo import fontes
+        self.abrir=abrir
+        p=patch('modelo.automatico.abrir_candidatas',side_effect=lambda pistas,**opts:
+                fontes.abrir_candidatas(pistas,leitor=abrir,**opts))
+        p.start()
+        self.addCleanup(p.stop)
+        self.rodar=lambda:etapa_inicial(self.t,self.ia,'pesquisa',dict(tema=self.tema),
+                                      lambda d:conferir_fontes(d,abrir,tema=self.tema))
+        self.escolha=dict(escolhas=[dict(pagina=i,trechos=[1]) for i in (1,2)])
+        self.ia=Simulado({'selecao':self.escolha,'pesquisa':{}})
+        self.a=self.pista('a','Quando a bola rola, sua posição muda conforme o tempo passa.')
+        self.b=self.pista('b','A bola que rola no chão também gira em torno do seu centro.')
+        self.falha=self.pista('c')
+
+    def pista(self,id_,texto=None,**extra):
+        url=f'https://{id_}.org/texto'
+        if texto:self.paginas[url]=texto
+        return dict(titulo='Instituto '+id_,url=url,**extra)
+
+    def test_reune_fontes_e_substitui_inacessiveis(self):
+        import json
+        historico=[]
+        self.ia.falhas={'pesquisa':[dict(candidatas=[self.a,self.falha])]}
+        def novas(prompt):
+            historico.append(prompt)
+            return dict(candidatas=[self.falha,self.b])
+        self.ia.respostas['pesquisa']=novas
+        resultado=self.rodar()
+        self.assertEqual({x['url'] for x in resultado},{self.a['url'],self.b['url']})
+        self.assertEqual(len(self.lidas),3)
+        self.assertEqual(self.ia.chamadas,['pesquisa','pesquisa','selecao'])
+        self.assertIn('inacessivel',historico[0])
+        self.assertIn('novas instituições',historico[0])
+        log=(self.t.local/'fases.jsonl').read_text()
+        self.assertNotIn('https://',log)
+        self.assertNotIn(self.tema,log)
+        self.assertTrue(any(json.loads(s).get('inacessiveis')==1 for s in log.splitlines()))
+
+    def test_nao_seleciona_conteudo_fora_do_tema(self):
+        extra=self.pista('d','A luz se propaga pelo espaço em todas as direções.')
+        self.ia.respostas['pesquisa']=dict(candidatas=[self.a,extra])
+        with self.assertRaisesRegex(Interrupcao,'pertinente'):self.rodar()
+        self.assertNotIn('selecao',self.ia.chamadas)
+
+    def test_trechos_diretos_de_rodadas_diferentes(self):
+        from modelo.automatico import criar
+        from types import SimpleNamespace
+        def enunciado(p):return dict(p,trechos=[self.paginas.get(p['url'],'sem página')])
+        self.ia.falhas={'pesquisa':[dict(fontes=[enunciado(self.a),enunciado(self.falha)])]}
+        self.ia.respostas.update(pesquisa=dict(fontes=[enunciado(self.falha),enunciado(self.b)]),
+                                 roteiro=amostra()[1])
+        with patch('modelo.fontes.abrir',side_effect=self.abrir):
+            criar(self.t,self.tema,self.t.local/'material',SimpleNamespace(por_etapas=True,
+                   aprovar_roteiro=False),self.ia)
+        self.assertEqual(len(self.lidas),3)
+        self.assertEqual(self.ia.chamadas,['pesquisa','pesquisa','roteiro'])
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

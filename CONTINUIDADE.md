@@ -97,4 +97,8 @@ O teste inicial encontrou só o instante central. Depois, comparou os seis pain�
 
 Regressão em cópia temporária, entrada fechada e rede bloqueada. 84 testes passaram, sem falhas ou pulos. 36 automáticos em 29,296 s, 21 do modelo em 31,531 s, 18 do leitor em 102,004 s, 8 oficiais em 16,082 s e 1 pacote simulado em 168,478 s. No pacote de 66 s, conferência de roteiro em 0,1 s, montagem e conferências em 28,6 s, renderização e pacote em 139,0 s, reuso em 0,1 s. Sem otimização ou geração criativa real. A versão original permanece na etiqueta v2.1.0-rc.1 e as oito revisões estão na main.
 
-A seguir, os oito itens estão concluídos. Não iniciar geração real sem autorização expressa. A prova com dados sintéticos não mede a qualidade de planos concebidos pelo Codex real. Para repetir, use os cinco testes listados no README em ambiente isolado.
+## Pesquisa 1 de 3 • Conserva as fontes úteis e pede novas instituições quando faltam evidências
+
+Cinco casos simulados falharam no início da revisão. O primeiro bloco reúne trechos diretos e páginas candidatas entre rodadas da mesma execução, evita reabrir endereços indisponíveis e filtra pertinência antes da seleção. O log guarda contagens sem consultas ou URLs. Nove testes passaram em 0,793 s, com rede bloqueada.
+
+A seguir, deduplicar evidências rejeitadas e diferenciar seleção vazia de resposta inválida. Depois, validar traduções ancoradas nos textos originais. Não iniciar geração real.

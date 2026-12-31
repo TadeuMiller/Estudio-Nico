@@ -146,19 +146,25 @@ def pertinente(tema,trecho):
     return bool(assunto and (assunto[0] in presentes or len(set(assunto) & presentes)>=2))
 
 
-def conferir_fontes(resposta,leitor=abrir,*,tema=''):
+def conferir_fontes(resposta,leitor=None,*,tema='',coleta=None):
+    leitor=leitor or abrir
     itens=resposta.get('fontes')
     exigir(isinstance(itens,list) and 2<=len(itens)<=6,'Indique de duas a seis fontes públicas.')
-    cache={}
-    validadas=[]
-    chaves=[]
+    cache=coleta.cache if coleta else {}
+    validadas=list(coleta.diretas.values()) if coleta else []
+    chaves=[coleta.chaves[f['url']] for f in validadas]
     erros=[]
     for i,item in enumerate(itens,1):
         try:
             url=item['url']
             publico(url)
             exigir(isinstance(item['titulo'],str) and 2<=len(item['titulo'])<=180,'Título ausente.')
-            if url not in cache:cache[url]=leitor(url)
+            if url not in cache:
+                if coleta:
+                    exigir(coleta.status.get(url)!='inacessivel','Página já inacessível.')
+                    coleta.status[url]='inacessivel'
+                cache[url]=leitor(url)
+                if coleta:coleta.status[url]='sem trecho confirmado'
             trechos=item['trechos']
             exigir(isinstance(trechos,list) and 1<=len(trechos)<=6,'Faltam trechos.')
             bruto=cache[url]
@@ -172,49 +178,108 @@ def conferir_fontes(resposta,leitor=abrir,*,tema=''):
             exigir(encontrados,'Nenhum trecho literal encontrado na página.')
             relevantes=[t for t in encontrados if pertinente(tema,t)]
             exigir(relevantes,'Nenhum trecho pertinente ao tema.')
+            if any(f['url']==destino for f in validadas):continue
             chaves.append(identidade(destino,item,bruto))
-            validadas.append(dict(titulo=item['titulo'],url=destino,trechos=relevantes))
+            fonte=dict(titulo=item['titulo'],url=destino,trechos=relevantes)
+            validadas.append(fonte)
+            if coleta:
+                coleta.diretas[destino]=fonte
+                coleta.guardar(url,destino,item,bruto,relevantes)
+            if len(validadas)>=6:
+                try:independentes(chaves)
+                except ValueError:continue
+                break
         except (ValueError,IndexError,TypeError,KeyError) as e:
             erros.append(f'Fonte {i} · {e}')
     try:independentes(chaves)
     except ValueError as e:raise ValueError(str(e)+' '+' '.join(erros)) from None
-    return validadas
+    if len(validadas)>6:
+        for i in range(1,len(chaves)):
+            if not chaves[0] & chaves[i]:
+                validadas.insert(1,validadas.pop(i))
+                break
+    return validadas[:6]
 
-def abrir_candidatas(pistas,leitor=abrir):
+class Coleta:
+    """Reúne as páginas úteis desta pesquisa sem gravar HTML ou copiar a pergunta no log."""
+    def __init__(self):
+        self.cache={}
+        self.diretas={}
+        self.paginas={}
+        self.excertos={}
+        self.status={}
+        self.chaves={}
+
+    def guardar(self,origem,url,item,pagina,amostra):
+        self.chaves[url]=identidade(url,item,pagina)
+        self.paginas[url]=pagina
+        self.excertos[url]=dict(url=url,titulo=item['titulo'],trechos=amostra,instituicao=item.get('instituicao',''))
+        self.status[origem]='pertinente'
+
+    def resumo(self):
+        estados=list(self.status.values())
+        return dict(propostas=len(estados),inacessiveis=estados.count('inacessivel'),
+                    sem_pertinencia=estados.count('fora do tema'),uteis=len(self.excertos))
+
+    def orientacao(self):
+        return [dict(endereco=url.split('?')[0],resultado=motivo)
+                for url,motivo in self.status.items()]
+
+    def conjunto(self):
+        # Se houver mais de seis páginas, priorize as novas e diversifique as origens.
+        ordem=list(self.excertos)
+        if len(ordem)>6:
+            vistos=set()
+            unicas,outras=[],[]
+            for url in reversed(ordem):
+                (outras if vistos & self.chaves[url] else unicas).append(url)
+                vistos.update(self.chaves[url])
+            ordem=(unicas+outras)[:6]
+        try:independentes([self.chaves[url] for url in ordem])
+        except ValueError as e:
+            raise ValueError(f'{e} Páginas com trechos pertinentes: {len(ordem)}. '
+                             f'Inacessíveis: {self.resumo()["inacessiveis"]}.') from None
+        return self.paginas,[self.excertos[u] for u in ordem]
+
+
+def abrir_candidatas(pistas,leitor=abrir,*,tema='',coleta=None):
     """Uma URL sugerida não é evidência. Só entrega texto efetivamente lido."""
     itens=pistas['candidatas']
     exigir(isinstance(itens,list) and 2<=len(itens)<=6,'Esperadas de duas a seis pistas de pesquisa.')
-    paginas={}
-    excertos=[]
-    chaves=[]
+    banco=coleta or Coleta()
     for item in itens:
         try:
             url=item['url']
             publico(url)
+            url=urldefrag(url).url
+            if url in banco.status:continue
+            origem=url
+            banco.status[origem]='inacessivel'
             titulo=item['titulo']
             exigir(isinstance(titulo,str) and 2<=len(titulo)<=180,'Falta o título.')
             palavras=simples(item.get('termos','')).split()[:10]
-            if url in paginas:continue
             pagina=leitor(url)
             url=getattr(pagina,'url',url)
-            if url in paginas:continue
+            if url in banco.paginas:
+                banco.status[origem]='redirecionada para página conhecida'
+                continue
+            banco.status[origem]='sem texto'
             blocos=[' '.join(t.split()) for t in re.split(r'(?<=[.?!])\s+',pagina)]
             trechos=[]
             for trecho in blocos:
                 if len(trecho)>400:
                     trecho=trecho[:400].rsplit(' ',1)[0]
                 if len(trecho)<35:continue
+                banco.status[origem]='fora do tema'
+                if not pertinente(tema,trecho):continue
                 normal=simples(trecho)
                 peso=sum(1 for termo in palavras if termo in normal)
                 trechos.append((peso,trecho))
             if not trechos:continue
             amostra=list(dict.fromkeys(t for _,t in sorted(trechos,key=lambda p:-p[0])))[:12]
-            chaves.append(identidade(url,item,pagina))
-            paginas[url]=pagina
-            excertos.append(dict(url=url,titulo=titulo,trechos=amostra,instituicao=item.get('instituicao','')))
+            banco.guardar(origem,url,item,pagina,amostra)
         except (KeyError,ValueError,TypeError,AttributeError,OSError):continue
-    independentes(chaves)
-    return paginas,excertos
+    return banco.conjunto()
 
 
 def selecionar(escolha,paginas,excertos,*,tema=''):
