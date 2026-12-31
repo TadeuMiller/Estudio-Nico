@@ -730,5 +730,65 @@ class PesquisaSimulada(unittest.TestCase):
         self.assertEqual(self.t.estado['correcoes_por_fase']['pesquisa'],1)
         self.assertEqual(self.ia.chamadas,['pesquisa','pesquisa','pesquisa','selecao'])
 
+    def test_equivalencias_confirmadas_sem_traduzir_evidencia(self):
+        self.tema='Como as aves mantêm o calor?'
+        pares=[['aves','birds'],['calor','heat']]
+        a=self.pista('aves','Birds trap heat in the layer of air held by feathers.',equivalencias=pares)
+        b=self.pista('pajaros','Feathers insulate birds and help prevent heat loss.',equivalencias=pares)
+        self.ia.respostas['pesquisa']=dict(candidatas=[a,b])
+        for e in self.escolha['escolhas']:e['equivalencias']=pares
+        resposta=self.rodar()
+        self.assertEqual([f['trechos'][0] for f in resposta],[self.paginas[x['url']] for x in (a,b)])
+        self.assertEqual(self.ia.chamadas,['pesquisa','selecao'])
+    def test_equivalencias_inventadas_ou_genericas_nao_bastam(self):
+        self.tema='Como as aves mantêm o calor?'
+        pares=[['aves','birds'],['calor','heat']]
+        p=self.pista('livro','The heat can change the temperature of water in an open container.',
+                     termos='water heat',equivalencias=pares)
+        b=self.pista('aves','Birds trap heat in the layer of air held by feathers.',equivalencias=pares)
+        self.ia.respostas['pesquisa']=dict(candidatas=[p,b])
+        with self.assertRaises(Interrupcao):self.rodar()
+        self.assertFalse((self.t.local/'pesquisa.json').exists())
+        self.assertNotIn('selecao',self.ia.chamadas)
+
+    def test_seletor_revalida_sem_ver_resposta_do_pesquisador(self):
+        self.tema='Como o gelo derrete?'
+        pares=[['gelo','ice'],['derrete','melts']]
+        a=self.pista('a','Ice melts when energy is transferred to it.',equivalencias=pares)
+        b=self.pista('b','When ice melts it becomes liquid water.',equivalencias=pares)
+        def recusar(prompt):
+            self.assertNotIn('"gelo","ice"',prompt)
+            self.escolha['escolhas'][0]['equivalencias']=pares
+            return self.escolha
+        self.ia.respostas.update(pesquisa=dict(candidatas=[a,b]),selecao=recusar)
+        with self.assertRaises(Interrupcao):self.rodar()
+        self.assertIn('selecao',self.ia.chamadas)
+        self.assertFalse((self.t.local/'pesquisa.json').exists())
+
+    def test_fontes_diretas_em_espanhol(self):
+        from modelo.automatico import criar
+        from types import SimpleNamespace
+        self.tema='Como as abelhas fazem mel?'
+        pares=[['abelhas','abejas'],['mel','miel']]
+        fontes=[]
+        for id_,txt in [('uno','Las abejas producen miel a partir del néctar.'),
+                        ('dos','Las abejas almacenan la miel en los panales.')]:
+            fontes.append(self.pista(id_,txt,trechos=[txt],equivalencias=pares))
+        self.ia.respostas.update(pesquisa=dict(fontes=fontes),roteiro=amostra()[1])
+        for e in self.escolha['escolhas']:e['equivalencias']=pares
+        criar(self.t,self.tema,self.t.local/'material',SimpleNamespace(por_etapas=True,
+              aprovar_roteiro=False),self.ia)
+        self.assertEqual(self.ia.chamadas,['pesquisa','selecao','roteiro'])
+
+    def test_cognatos_nao_substituem_confirmacao(self):
+        self.tema='Como a energia se transforma?'
+        pares=[['energia','energy'],['transforma','changes']]
+        a=self.pista('a','Energy changes form when a battery powers a lamp.',equivalencias=pares)
+        b=self.pista('b','Energy changes form as a pendulum swings.',equivalencias=pares)
+        self.ia.respostas['pesquisa']=dict(candidatas=[a,b])
+        with self.assertRaises(Interrupcao):self.rodar()
+        self.assertIn('selecao',self.ia.chamadas)
+        self.assertFalse((self.t.local/'pesquisa.json').exists())
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

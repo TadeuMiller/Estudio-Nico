@@ -105,4 +105,10 @@ Cinco casos simulados falharam no início da revisão. O primeiro bloco reúne t
 
 Seleção vazia agora tem diagnóstico próprio, com as lacunas para a próxima pesquisa. A assinatura dos trechos independe de URL e ordem. Se a evidência já recusada se repetir sem novidade, o processo termina antes de outra seleção. A retomada de uma correção reabre as pistas úteis. Episódios antigos com 3/3 sem correção pendente param sem outra consulta. Dez testes simulados passaram em 1,030 s.
 
-A seguir, pertinência multilíngue com validação literal e institucional mantida. Somente simulação.
+## Pesquisa 3 de 3 • Confere as traduções na seleção e preserva os trechos originais
+
+A seleção não vê as equivalências propostas. Quando a página declara traduções, as duas etapas precisam concordar sobre os termos da pergunta presentes no trecho. Um teste mostrou que um radical comum nos dois idiomas permitia passar sem confirmação. Corrigido no filtro geral. A revisão preserva o texto original e o mínimo de duas instituições distintas. Não há lista de temas. Se o modelo errar duas vezes ou faltar uma tradução, o filtro ainda pode errar.
+
+Em cópia temporária, sem rede, chaves ou geração criativa real, passaram 48 testes automáticos em 30,808 s, incluindo 12 de pesquisa simulada, e o pacote de 66 s em 160,771 s. Total de 49, sem falhas ou pulos. As duas versões do vídeo e o ZIP foram verificados. O histórico real continua intacto.
+
+A seguir, validar em produção apenas quando houver autorização e cota suficiente. Não reiniciar os contadores de trabalhos esgotados. Esta revisão não comprovou cobertura de todas as perguntas na internet.

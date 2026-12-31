@@ -135,18 +135,45 @@ def independentes(chaves):
     exigir(len(grupos)>=2,'Faltam duas instituições distintas com texto verificado.')
 
 
-def pertinente(tema,trecho):
+COMUNS=set('os as suas seus se meu nos mais menos tem usa usam faz faze fazem existe existem produz produzem fica ficam a o as os de do da dos das para que por como um uma uns umas e em na no nas nos ao aos se com sem ou qual quais quando onde porque sera sao faz fazem funciona funcionam acontece podemos consegue conseguem tanto tao'.split())
+
+def pares_da_pergunta(tema,pares):
+    """Só aceita palavras da pergunta. Uma sugestão sozinha não valida evidência."""
+    if not isinstance(pares,list):return set()
+    assunto=set(simples(tema).split())-COMUNS
+    ignorar=COMUNS | set('the and for that which are from with when how why what las los una this these into more have'.split())
+    validos=set()
+    for par in pares[:16]:
+        if not isinstance(par,list) or len(par)!=2 or not all(isinstance(s,str) and len(s)<=80 for s in par):
+            continue
+        origem,traducao=map(simples,par)
+        if (origem in assunto and origem.isalpha() and len(origem)>1 and origem!=traducao
+                and 1<=len(traducao.split())<=4 and any(w.isalpha() and len(w)>1 and w not in ignorar
+                                                       for w in traducao.split())):
+            validos.add((origem,traducao))
+    return validos
+
+
+def pertinente(tema,trecho,pares=()):
     if not tema:return True
-    comuns=set('os as suas seus se meu nos mais menos tem usa usam faz faze fazem existe existem produz produzem fica ficam a o as os de do da dos das para que por como um uma uns umas e em na no nas nos ao aos se com sem ou qual quais quando onde porque sera sao faz fazem funciona funcionam acontece podemos consegue conseguem tanto tao'.split())
     def termos(txt):
         return [w[:5] if len(w)>=6 else w.removesuffix('s') for w in simples(txt).split()
-                if w not in comuns and len(w)>1 and not w.isdigit()]
+                if w not in COMUNS and len(w)>1 and not w.isdigit()]
     assunto=termos(tema)
     presentes=set(termos(trecho))
-    return bool(assunto and (assunto[0] in presentes or len(set(assunto) & presentes)>=2))
+    if not assunto:return False
+    if not pares:return assunto[0] in presentes or len(set(assunto) & presentes)>=2
+    texto=' '+simples(trecho)+' '
+    achados=[(a,b) for a,b in pares if ' '+b+' ' in texto]
+    # Exige o assunto principal e outra âncora distinta quando a pergunta tem mais termos.
+    for a,b in achados:
+        if termos(a)!=[assunto[0]]:continue
+        if len(set(assunto))==1:return True
+        if any(c!=a and not set(b.split()) & set(d.split()) for c,d in achados):return True
+    return False
 
 
-def conferir_fontes(resposta,leitor=None,*,tema='',coleta=None):
+def conferir_fontes(resposta,leitor=None,*,tema='',coleta=None,confirmadas=None):
     leitor=leitor or abrir
     itens=resposta.get('fontes')
     exigir(isinstance(itens,list) and 2<=len(itens)<=6,'Indique de duas a seis fontes públicas.')
@@ -176,7 +203,8 @@ def conferir_fontes(resposta,leitor=None,*,tema='',coleta=None):
                         and ' '+simples(t)+' ' in ' '+pagina+' '):
                     encontrados.append(t)
             exigir(encontrados,'Nenhum trecho literal encontrado na página.')
-            relevantes=[t for t in encontrados if pertinente(tema,t)]
+            pares=(confirmadas or {}).get(url,())
+            relevantes=[t for t in encontrados if pertinente(tema,t,pares)]
             exigir(relevantes,'Nenhum trecho pertinente ao tema.')
             if any(f['url']==destino for f in validadas):continue
             chaves.append(identidade(destino,item,bruto))
@@ -216,6 +244,7 @@ class Coleta:
         self.chaves[url]=identidade(url,item,pagina)
         self.paginas[url]=pagina
         self.excertos[url]=dict(url=url,titulo=item['titulo'],trechos=amostra,instituicao=item.get('instituicao',''))
+        self.excertos[url]['equivalencias']=item.get('equivalencias',[])
         self.status[origem]='pertinente'
         self.pistas[url]=dict(item,url=url)
 
@@ -269,14 +298,25 @@ def abrir_candidatas(pistas,leitor=abrir,*,tema='',coleta=None):
                 banco.status[origem]='redirecionada para página conhecida'
                 continue
             banco.status[origem]='sem texto'
-            blocos=[' '.join(t.split()) for t in re.split(r'(?<=[.?!])\s+',pagina)]
+            pares=pares_da_pergunta(tema,item.get('equivalencias'))
+            if item.get('equivalencias') and not pares:
+                banco.status[origem]='fora do tema'
+                continue
+            if 'trechos' in item:
+                literais=item['trechos']
+                exigir(isinstance(literais,list) and 1<=len(literais)<=6,'Citações inválidas.')
+                bruto=' '+simples(pagina)+' '
+                blocos=[t for t in literais if isinstance(t,str) and 28<=len(t)<=420
+                        and ' '+simples(t)+' ' in bruto]
+            else:
+                blocos=[' '.join(t.split()) for t in re.split(r'(?<=[.?!])\s+',pagina)]
             trechos=[]
             for trecho in blocos:
-                if len(trecho)>400:
+                if len(trecho)>400 and 'trechos' not in item:
                     trecho=trecho[:400].rsplit(' ',1)[0]
-                if len(trecho)<35:continue
+                if len(trecho)<28 or len(simples(trecho))<24:continue
                 banco.status[origem]='fora do tema'
-                if not pertinente(tema,trecho):continue
+                if not pertinente(tema,trecho,pares):continue
                 normal=simples(trecho)
                 peso=sum(1 for termo in palavras if termo in normal)
                 trechos.append((peso,trecho))
@@ -290,6 +330,7 @@ def abrir_candidatas(pistas,leitor=abrir,*,tema='',coleta=None):
 def selecionar(escolha,paginas,excertos,*,tema=''):
     """Limita a IA à seleção de frases por número, sem aceitar autoria ou texto novo."""
     fontes=[]
+    confirmadas={}
     itens=escolha.get('escolhas') if isinstance(escolha,dict) else None
     exigir(isinstance(itens,list),'Resposta de seleção malformada. Faltou a lista de escolhas.')
     if not itens:
@@ -307,6 +348,10 @@ def selecionar(escolha,paginas,excertos,*,tema=''):
         exigir(isinstance(itens,list) and 1<=len(itens)<=6 and
                all(type(j) is int and 1<=j<=len(pagina['trechos']) for j in itens),
                'Trecho não lido.')
+        confirmadas[pagina['url']]=(pares_da_pergunta(tema,pagina.get('equivalencias'))
+                                    & pares_da_pergunta(tema,item.get('equivalencias')))
+        if pagina.get('equivalencias'):
+            exigir(confirmadas[pagina['url']],'Tradução sem confirmação na seleção.')
         fontes.append(dict(pagina,trechos=[pagina['trechos'][j-1] for j in itens]))
     exigir(len(fontes)>=2,'Selecione trechos de pelo menos duas instituições distintas.')
-    return conferir_fontes(dict(fontes=fontes),paginas.__getitem__,tema=tema)
+    return conferir_fontes(dict(fontes=fontes),paginas.__getitem__,tema=tema,confirmadas=confirmadas)
