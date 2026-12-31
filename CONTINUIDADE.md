@@ -26,4 +26,8 @@ Dezesseis testes passaram sem rede. A direção declarativa produz SVG e plano v
 
 21 testes rápidos e 1 teste integral passaram sem rede, com entrada fechada, em cópia temporária. A simulação provocou erros no roteiro e na arte, revisou 22 cartões e a capa, exportou 1.980 quadros, verificou os sete arquivos, reaproveitou a edição e registrou aprovação. Montagem e conferências em 18,0 s, exportação e pacote em 112,3 s, reaproveitamento em 0,1 s. Não são tempos de IA real. O saldo foi simulado nos testes.
 
-A seguir, ajustar o vapor para 65 a 90 s, reproduzir a falha de áudio no FFmpeg 6.1.1, atualizar a documentação e fazer apenas uma produção real com a cota verificada. Não publicar materiais gerados. O teto é de dez consultas e três correções por pergunta.
+## 3. Máquina a vapor
+
+A versão de 88,9 s passou em 26 s na conferência local de 2.667 quadros. São 16 cenas, 37 cartões medidos, 167 palavras, fonte mínima de 57 px e pico de 10 caracteres/s. A versão anterior de 101,1 s continua em amostras, fora do Git. Veja o antes e depois em [Vapor_alteracoes.md](Vapor_alteracoes.md). O material entra como exemplo do motor, sem vídeos.
+
+A seguir, reproduzir a falha do áudio no FFmpeg 6.1.1, rodar as regressões e atualizar os guias. Fazer uma só produção criativa real se a cota permitir.

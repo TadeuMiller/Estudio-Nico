@@ -1,0 +1,57 @@
+COMO FUNCIONA UMA MÁQUINA A VAPOR?   •   ESTÚDIO NICO
+
+REFERÊNCIAS CIENTÍFICAS POR CENA
+
+00:00,0 – 00:14,4 — abertura, pergunta e convite
+O episódio apresenta uma locomotiva a vapor como uma máquina que transforma calor em movimento. A situação visual é uma simplificação para crianças; não representa um modelo específico de locomotiva.
+National Park Service • Locomotive Technology Tour, Steamtown National Historic Site
+https://www.nps.gov/stea/planyourvisit/tour31.htm
+
+00:14,4 – 00:21,0 — caldeira
+A caldeira recebe água e o calor transforma essa água em vapor; locomotivas usam tubos e uma caldeira para transferir o calor dos gases quentes.
+National Park Service • What Makes Steam Locomotive 1385 Work?
+https://npgallery.nps.gov/GetAsset/b35bfd48-8ce8-4a06-84ec-b7d4cfd10d3e#page=19
+
+00:21,0 – 00:33,4 — fornalha e evaporação
+A fornalha queima combustível; os gases quentes passam pelos tubos e aquecem a água da caldeira, que pode virar vapor.
+National Park Service • Western Maryland Railway Steam Locomotive #202, descrição técnica da caldeira e da fornalha
+https://npgallery.nps.gov/GetAsset/7c37d3cc-dc33-449b-b60a-f18787965d69#page=6
+
+00:33,4 – 00:41,7 — cano
+O vapor sai da caldeira e é conduzido ao motor. O desenho usa um cano único para deixar o caminho visível; locomotivas reais têm mais componentes e passagens.
+National Park Service • How Does it Work: Steam Engines, Steamtown National Historic Site
+https://home.nps.gov/media/video/view.htm?id=EE5457B1-DC6A-44C3-9EC0-3C416C15AB8D
+
+00:41,7 – 01:03,2 — pistão, válvula e troca de lados
+Vapor sob pressão empurra o pistão; válvulas permitem a entrada e a saída do vapor no cilindro. A troca dos lados é apresentada como um esquema didático do ciclo.
+National Park Service • Inside the Engine Room: Hercules STEAM Unit Lesson 6
+https://www.nps.gov/teachers/classrooms/inside-the-engine-room-hercules-steam-unit-lesson-6.htm
+
+01:03,2 – 01:19,5 — barra, pino, roda e conversão do movimento
+O pistão faz movimento de ida e volta. A barra ligada ao pino excêntrico converte esse movimento linear em rotação da roda, permitindo o deslocamento do trem.
+National Park Service • Motion Converter, em There’s a Mountain in the Way!
+https://www.nps.gov/common/uploads/teachers/lessonplans/There%27s%20a%20Mountain%20in%20the%20Way%21.pdf#page=4
+
+01:19,5 – 01:28,9 — hipótese final
+A pergunta sobre empurrar no centro é uma previsão visual. O episódio não afirma uma resposta fora do mecanismo desenhado: o pino fora do centro é o que permite converter o vai-e-volta em giro.
+National Park Service • Motion Converter, em There’s a Mountain in the Way!
+https://www.nps.gov/common/uploads/teachers/lessonplans/There%27s%20a%20Mountain%20in%20the%20Way%21.pdf#page=4
+
+SIMPLIFICAÇÕES E LIMITES
+
+• “Vapor sob pressão” é usado como explicação infantil; a pressão real, a temperatura, o corte da válvula e a distribuição do vapor variam entre projetos.
+• A gotinha é uma personagem visual para acompanhar a água; não há garantia de que uma molécula específica percorra exatamente todo o caminho desenhado.
+• O diagrama mostra uma barra, um pino e uma roda para tornar a conversão visível. Uma locomotiva real usa conjunto de válvulas, bielas, mancais e mais de um eixo.
+• A entrada laranja e a saída azul são convenções gráficas do episódio. O vapor não é naturalmente laranja ou azul.
+
+MATERIAIS E LICENÇAS
+
+• Roteiro, cenas, capa e desenhos foram montados para o Estúdio Nico com peças vetoriais locais. O pacote não contém fotos, vídeos, logotipos ou gravações das instituições citadas.
+• As páginas do National Park Service foram usadas como referência factual. O episódio não redistribui o vídeo NPS nem qualquer imagem dessas páginas.
+• Os efeitos de pulo, gota e apito são sintetizados por código no modelo local, sem gravações de terceiros. Não há voz ou música.
+• Balão e título usam Montserrat Bold, versão local 9.000, The Montserrat Project Authors. Licença SIL Open Font License 1.1.
+https://github.com/JulietaUla/Montserrat
+https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/OFL.txt
+• Os rótulos dos desenhos usam DejaVu Sans Bold. Licença DejaVu Fonts, com as condições da Bitstream Vera e os respectivos avisos de autoria.
+https://dejavu-fonts.github.io/License.html
+• A capa e os dois vídeos contêm os textos renderizados em pixels. Nenhum arquivo de fonte é distribuído neste pacote.
