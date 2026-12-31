@@ -101,4 +101,8 @@ Regressão em cópia temporária, entrada fechada e rede bloqueada. 84 testes pa
 
 Cinco casos simulados falharam no início da revisão. O primeiro bloco reúne trechos diretos e páginas candidatas entre rodadas da mesma execução, evita reabrir endereços indisponíveis e filtra pertinência antes da seleção. O log guarda contagens sem consultas ou URLs. Nove testes passaram em 0,793 s, com rede bloqueada.
 
-A seguir, deduplicar evidências rejeitadas e diferenciar seleção vazia de resposta inválida. Depois, validar traduções ancoradas nos textos originais. Não iniciar geração real.
+## Pesquisa 2 de 3 • Evita selecionar novamente as mesmas evidências recusadas
+
+Seleção vazia agora tem diagnóstico próprio, com as lacunas para a próxima pesquisa. A assinatura dos trechos independe de URL e ordem. Se a evidência já recusada se repetir sem novidade, o processo termina antes de outra seleção. A retomada de uma correção reabre as pistas úteis. Episódios antigos com 3/3 sem correção pendente param sem outra consulta. Dez testes simulados passaram em 1,030 s.
+
+A seguir, pertinência multilíngue com validação literal e institucional mantida. Somente simulação.

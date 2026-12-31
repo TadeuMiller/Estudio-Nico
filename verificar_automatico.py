@@ -688,5 +688,47 @@ class PesquisaSimulada(unittest.TestCase):
         self.assertEqual(len(self.lidas),3)
         self.assertEqual(self.ia.chamadas,['pesquisa','pesquisa','roteiro'])
 
+    def test_rejeita_repeticao_sem_gastar_selecao(self):
+        copia=self.pista('copia',self.paginas[self.a['url']])
+        self.ia.falhas={'pesquisa':[dict(candidatas=[self.a,self.b])]}
+        self.ia.respostas['pesquisa']=dict(candidatas=[self.b,copia])
+        self.ia.respostas['selecao']={'escolhas':[]}
+        with self.assertRaisesRegex(Interrupcao,'[Ee]vidência repetida'):self.rodar()
+        self.assertEqual(self.ia.chamadas.count('selecao'),1)
+        self.assertEqual(self.ia.chamadas.count('pesquisa'),2)
+        self.assertFalse((self.t.local/'pesquisa.json').exists())
+
+    def test_selecao_vazia_exige_trecho_novo(self):
+        self.ia.falhas={'pesquisa':[dict(candidatas=[self.a,self.b])],
+                        'selecao':[{'escolhas':[],'lacunas':['Falta explicar a rotação']}]}
+        nova=self.pista('outra','O giro da bola permite seguir uma marca pintada na superfície.')
+        def sugerir(prompt):
+            self.assertIn('Falta explicar a rotação',prompt)
+            return dict(candidatas=[nova,self.a])
+        self.ia.respostas['pesquisa']=sugerir
+        self.ia.respostas['selecao']={'escolhas':[dict(pagina=i,trechos=[1]) for i in (1,3)]}
+        resultado=self.rodar()
+        self.assertIn(nova['url'],[s['url'] for s in resultado])
+        self.assertEqual(self.ia.chamadas,['pesquisa','selecao','pesquisa','selecao'])
+
+    def test_diagnostico_de_selecao_e_limite_na_retomada(self):
+        from modelo.fontes import selecionar
+        for obj,erro in [({},'malformada'),({'escolhas':[]},'vazia'),
+                         ({'escolhas':[{'pagina':1,'trechos':[1]}]},'duas instituições')]:
+            with self.assertRaisesRegex(ValueError,erro):selecionar(obj,{},amostra()[0])
+        self.t.salvar(correcoes_por_fase={'pesquisa':3},chamadas=5)
+        with self.assertRaisesRegex(Interrupcao,'pesquisa'):self.rodar()
+        self.assertFalse(self.ia.chamadas)
+        self.assertEqual(self.t.estado['chamadas'],5)
+
+    def test_retomada_apos_limite_na_correcao(self):
+        self.ia.falhas={'pesquisa':[dict(candidatas=[self.a,self.falha]),'limite']}
+        with self.assertRaises(Interrupcao):self.rodar()
+        self.ia.semana=65
+        self.ia.respostas['pesquisa']=dict(candidatas=[self.b,self.falha])
+        self.assertEqual(len(self.rodar()),2)
+        self.assertEqual(self.t.estado['correcoes_por_fase']['pesquisa'],1)
+        self.assertEqual(self.ia.chamadas,['pesquisa','pesquisa','pesquisa','selecao'])
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

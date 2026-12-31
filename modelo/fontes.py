@@ -208,6 +208,8 @@ class Coleta:
         self.paginas={}
         self.excertos={}
         self.status={}
+        self.pistas={}
+        self.reabrir=[]
         self.chaves={}
 
     def guardar(self,origem,url,item,pagina,amostra):
@@ -215,6 +217,7 @@ class Coleta:
         self.paginas[url]=pagina
         self.excertos[url]=dict(url=url,titulo=item['titulo'],trechos=amostra,instituicao=item.get('instituicao',''))
         self.status[origem]='pertinente'
+        self.pistas[url]=dict(item,url=url)
 
     def resumo(self):
         estados=list(self.status.values())
@@ -247,6 +250,8 @@ def abrir_candidatas(pistas,leitor=abrir,*,tema='',coleta=None):
     itens=pistas['candidatas']
     exigir(isinstance(itens,list) and 2<=len(itens)<=6,'Esperadas de duas a seis pistas de pesquisa.')
     banco=coleta or Coleta()
+    itens=banco.reabrir+itens
+    banco.reabrir=[]
     for item in itens:
         try:
             url=item['url']
@@ -285,7 +290,16 @@ def abrir_candidatas(pistas,leitor=abrir,*,tema='',coleta=None):
 def selecionar(escolha,paginas,excertos,*,tema=''):
     """Limita a IA à seleção de frases por número, sem aceitar autoria ou texto novo."""
     fontes=[]
-    for item in escolha['escolhas']:
+    itens=escolha.get('escolhas') if isinstance(escolha,dict) else None
+    exigir(isinstance(itens,list),'Resposta de seleção malformada. Faltou a lista de escolhas.')
+    if not itens:
+        faltas=escolha.get('lacunas',[])
+        detalhe=' '.join(s[:120] for s in faltas[:3] if isinstance(s,str)) if isinstance(faltas,list) else ''
+        raise ValueError('Seleção vazia. Faltam evidências do mecanismo. '+detalhe)
+    exigir(len(itens)<=6,'Seleção acima do máximo de seis fontes.')
+    for item in itens:
+        exigir(isinstance(item,dict) and 'pagina' in item and 'trechos' in item,
+               'Resposta de seleção malformada. Faltam página ou trechos.')
         i=item['pagina']
         exigir(type(i) is int and 1<=i<=len(excertos),'Página não aberta.')
         pagina=excertos[i-1]
@@ -294,4 +308,5 @@ def selecionar(escolha,paginas,excertos,*,tema=''):
                all(type(j) is int and 1<=j<=len(pagina['trechos']) for j in itens),
                'Trecho não lido.')
         fontes.append(dict(pagina,trechos=[pagina['trechos'][j-1] for j in itens]))
+    exigir(len(fontes)>=2,'Selecione trechos de pelo menos duas instituições distintas.')
     return conferir_fontes(dict(fontes=fontes),paginas.__getitem__,tema=tema)
