@@ -53,6 +53,21 @@ class Oficial(TestCase):
             self.assertEqual(pacote.read('Legendas.srt').decode(),
                              '1\n00:00:00,000 --> 00:00:02,000\nOlhe aqui!\n')
 
+    def test_efeitos_curtos_e_silencio(self):
+        from types import SimpleNamespace
+        from modelo.efeitos import sonorizar, conferir_audio
+        plano=SimpleNamespace(total=90,sons=[(0,'pulo',.091),(25,'gota',.14),(56,'apito',.13)])
+        fonte=self.base/'silencio.mp4'
+        destino=self.base/'efeitos.mp4'
+        sp.run(['ffmpeg','-nostdin','-v','error','-f','lavfi','-i','color=s=64x64:r=30:d=3',
+                '-an','-c:v','libx264',str(fonte)],check=True)
+        sonorizar(plano,fonte,destino)
+        dados=sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(destino)])
+        faixa=json.loads(dados)['streams'][1]
+        conferir_audio(destino,faixa,plano)
+        plano.sons=plano.sons[1:]
+        with self.assertRaisesRegex(ValueError,'difere'):conferir_audio(destino,faixa,plano)
+
     def test_falha_se_roteiro_divergir(self):
         (self.entrada/'roteiro.txt').write_text('Outra frase!',encoding='utf8')
         with self.assertRaisesRegex(ValueError,'diverge'):preparar(self.entrada)

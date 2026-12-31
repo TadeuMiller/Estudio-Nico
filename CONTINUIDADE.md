@@ -30,4 +30,8 @@ Dezesseis testes passaram sem rede. A direção declarativa produz SVG e plano v
 
 A versão de 88,9 s passou em 26 s na conferência local de 2.667 quadros. São 16 cenas, 37 cartões medidos, 167 palavras, fonte mínima de 57 px e pico de 10 caracteres/s. A versão anterior de 101,1 s continua em amostras, fora do Git. Veja o antes e depois em [Vapor_alteracoes.md](Vapor_alteracoes.md). O material entra como exemplo do motor, sem vídeos.
 
-A seguir, reproduzir a falha do áudio no FFmpeg 6.1.1, rodar as regressões e atualizar os guias. Fazer uma só produção criativa real se a cota permitir.
+## 4. Compatibilidade do áudio
+
+Reprodução confirmada no FFmpeg 6.1.1-3ubuntu5 extraído dos pacotes assinados do Ubuntu 24.04. A codificação AAC padrão a 128 kb/s alterou o pulo inicial seguido de silêncio. O erro relativo no sinal foi de 21,323% contra o máximo permitido de 15%. Com o quantizador fast ficou em 0,214%, também no 4.2.7. Os oito testes oficiais passaram nas duas versões, inclusive a recusa de uma trilha com efeito divergente. O sistema permaneceu no FFmpeg original.
+
+A seguir, concluir guias e testes de regressão, verificar a cota e rodar uma única produção criativa sem entrada interativa. Registrar o resultado e etiquetar a versão testada.

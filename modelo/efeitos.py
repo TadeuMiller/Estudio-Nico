@@ -59,8 +59,10 @@ def sonorizar(plano,fonte,destino):
     with wave.open(str(wav),'wb') as out:
         out.setparams((1,2,TAXA,0,'NONE',''))
         out.writeframes((trilha(plano)*32767).astype('<i2').tobytes())
+    # O AAC padrão do FFmpeg 6.1.1 distorce o primeiro pulo seguido de silêncio.
+    # O quantizador fast conserva o ataque em 4.2 e 6.1 com o mesmo bitrate.
     sp.run(['ffmpeg','-nostdin','-v','error','-i',str(fonte),'-i',str(wav),
-            '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','128k',
+            '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-aac_coder','fast','-b:a','128k',
             '-movflags','+faststart',str(destino)],check=True)
 
     _duracao_apresentada(destino,plano.total)
