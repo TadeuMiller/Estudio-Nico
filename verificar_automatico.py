@@ -206,5 +206,76 @@ class Direcao(unittest.TestCase):
         d['cartoes']['17']['camadas'][0][0]='sem-peca'
         with self.assertRaisesRegex(ValueError,'(?s)Cartão 6.*Cartão 17'):animar(p,d,{})
 
+def parecer():
+    return dict(cartoes=[dict(id=i,ok=True,problemas=[]) for i in range(1,23)],capa=dict(ok=True,problemas=[]))
+
+
+class Fluxo(unittest.TestCase):
+    def setUp(self):
+        from tempfile import TemporaryDirectory
+        from modelo.execucao import chave
+        from modelo.fontes import conferir_fontes
+        import produzir
+        tmp=TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base=Path(tmp.name)
+        self.pergunta='Como a bola rola?'
+        self.destino=self.base/chave(self.pergunta)
+        f,r=amostra()
+        self.ia=Simulado(dict(pesquisa=dict(fontes=f),roteiro=r,arte=desenho(),revisao=parecer()))
+        self.chamar=lambda *op:produzir.principal([self.pergunta,'--saida',str(self.base/'saida'),*op],
+                                             base=self.base,provedor=self.ia)
+        def conferir(d):
+            return conferir_fontes(d,lambda url:f[0]['trechos'][0])
+        p=patch('modelo.automatico.conferir_fontes',side_effect=conferir)
+        self.abrir=p.start()
+        self.addCleanup(p.stop)
+
+    def test_cota_retomada_e_aprovacao(self):
+        self.ia.semana=19
+        with self.assertRaises(Interrupcao):self.chamar()
+        self.assertFalse(self.ia.chamadas)
+        self.ia.semana=40
+        self.ia.falhas={'roteiro':['limite']}
+        with self.assertRaisesRegex(Interrupcao,'14%'):self.chamar()
+        self.ia.semana=40
+        self.chamar('--por-etapas')
+        self.chamar()
+        self.assertEqual(self.abrir.call_count,1)
+        self.assertEqual(self.ia.chamadas,['pesquisa','roteiro','roteiro'])
+        self.assertTrue((self.destino/'materiais/roteiro.txt').is_file())
+
+    def test_proibe_antes_do_codex(self):
+        self.pergunta='Qual a dose do remédio?'
+        with self.assertRaises(Interrupcao):self.chamar()
+        self.assertFalse(self.ia.chamadas)
+
+    def test_tres_rodadas(self):
+        self.ia.falhas={'roteiro':['errado','incompleto']*3}
+        with self.assertRaisesRegex(Interrupcao,'Três rodadas'):self.chamar()
+        self.assertEqual(self.ia.chamadas.count('roteiro'),4)
+        self.assertFalse((self.base/'saida').exists())
+
+    def test_revisao_independente(self):
+        from modelo.automatico import avaliar,remendar
+        p=parecer()
+        p['cartoes'][3].update(ok=False,tipo='arte',problemas=['Não aparece'])
+        self.assertEqual(list(avaliar(p,list(range(1,23)))),['4'])
+        p['cartoes'].pop()
+        with self.assertRaises(ValueError):avaliar(p,list(range(1,23)))
+        d=desenho()
+        novo=remendar(d,dict(pecas={'bola':'lixo'},cartoes={'4':{},'5':{}}),['4'])
+        self.assertEqual(novo['pecas'],d['pecas'])
+        self.assertEqual(novo['cartoes']['5'],d['cartoes']['5'])
+        self.assertFalse(novo['cartoes']['4'])
+
+    def test_nao_exporta_sem_parecer(self):
+        from modelo.automatico import LIMITE
+        from modelo.execucao import gravar
+        self.destino.mkdir()
+        gravar(self.destino/'estado.json',dict(chamadas=LIMITE))
+        with self.assertRaisesRegex(Interrupcao,'dez chamadas'):self.chamar()
+        self.assertFalse(self.ia.chamadas)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

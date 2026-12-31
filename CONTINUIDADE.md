@@ -22,4 +22,8 @@ Quatorze testes passaram sem rede. A leitura é calculada pelo v2 antes da arte,
 
 Dezesseis testes passaram sem rede. A direção declarativa produz SVG e plano v2 com movimentos, expressões, capa e créditos. Os testes mediram 22 cartões sintéticos em 66 segundos de vídeo e conferiram a criação de miniaturas de revisão. Ainda não foi feita a exportação integral simulada.
 
-A seguir, ligar o comando ao fluxo de pesquisa, roteiro, desenho e revisão com retomada e limite de correções. Testar o pacote sem rede antes da única geração real. Depois, vapor, áudio e guias.
+## 2E. Comando completo
+
+21 testes rápidos e 1 teste integral passaram sem rede, com entrada fechada, em cópia temporária. A simulação provocou erros no roteiro e na arte, revisou 22 cartões e a capa, exportou 1.980 quadros, verificou os sete arquivos, reaproveitou a edição e registrou aprovação. Montagem e conferências em 18,0 s, exportação e pacote em 112,3 s, reaproveitamento em 0,1 s. Não são tempos de IA real. O saldo foi simulado nos testes.
+
+A seguir, ajustar o vapor para 65 a 90 s, reproduzir a falha de áudio no FFmpeg 6.1.1, atualizar a documentação e fazer apenas uma produção real com a cota verificada. Não publicar materiais gerados. O teto é de dez consultas e três correções por pergunta.
