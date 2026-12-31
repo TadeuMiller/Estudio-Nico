@@ -42,4 +42,12 @@ Os 23 testes do modo automático passaram. Há cobertura para uma reprovação v
 
 README, guia rápido e AGENTS.md agora distinguem produção automática, produção por etapas e desenvolvimento. Links locais validados e guia com menos de 300 palavras. A criação não depende do editor. A versão consultada foi o Codex CLI oficial 0.170.0 com login ChatGPT.
 
-A seguir, confirmar o resultado da regressão em cópia isolada, testar os exemplos offline e fazer uma única execução nova com entrada fechada se a semana tiver pelo menos 20%. Abaixo de 15%, parar. Registrar o resultado sem a pergunta privada e etiquetar a versão congelada.
+## 6. Execução autorizada e recuperação da pesquisa
+
+A única execução criativa real parou na pesquisa em 15,1 s. O cliente informou que a busca web estava indisponível. Houve uma chamada ao Codex, nenhuma fonte validada e nenhuma exportação. O registro local do cliente mostrou 30% da semana e 25% das cinco horas antes e depois, sem variação mensurável na precisão exibida. Isso não indica consumo zero. A pergunta e o material privado ficam fora do repositório.
+
+Após o diagnóstico, a pesquisa ganhou uma alternativa. O modelo pode indicar páginas públicas para o programa abrir diretamente e depois selecionar evidências numeradas. A ausência de busca deixou de ficar presa na retomada. A abertura local de três páginas públicas foi verificada. A recuperação completa foi validada apenas no simulador. Não repetir a geração real sem autorização.
+
+A suíte agora soma 73 testes distintos aprovados, sem falhas ou pulos. São 21 do modelo, 18 do leitor, 8 oficiais, 25 automáticos e 1 exportação simulada. As duas últimas suítes foram repetidas após o ajuste. A última exportação de 66 s levou 146,15 s no teste integral.
+
+A seguir, confirmar as duas exportações offline e identificar a versão congelada. Aguardar as três perguntas do usuário. Manter o motor inalterado entre elas e registrar diagnóstico ou pacote, tempos, cota e nota humana.

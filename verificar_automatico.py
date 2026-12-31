@@ -306,5 +306,25 @@ class Fluxo(unittest.TestCase):
             with self.assertRaisesRegex(Interrupcao,'Três rodadas'):self.chamar()
             video.assert_not_called()
 
+    def test_pesquisa_sem_busca_integrada(self):
+        from modelo.fontes import abrir_candidatas,selecionar
+        f,r=amostra()
+        pistas=dict(candidatas=[dict(url=p['url'],titulo=p['titulo'],termos='bola') for p in f])
+        paginas,excertos=abrir_candidatas(pistas,lambda url:f[0]['trechos'][0])
+        self.ia.falhas={'pesquisa':[dict(lacuna='Sem web'),pistas]}
+        self.ia.respostas['selecao']=dict(escolhas=[dict(pagina=i,trechos=[1]) for i in (1,2)])
+        with patch('modelo.automatico.abrir_candidatas',return_value=(paginas,excertos)):
+            self.chamar('--por-etapas')
+        self.assertEqual(self.ia.chamadas,['pesquisa','pesquisa','selecao','roteiro'])
+        with self.assertRaisesRegex(ValueError,'não lido'):
+            selecionar(dict(escolhas=[dict(pagina=1,trechos=[99])]),paginas,excertos)
+
+    def test_nao_confunde_lacuna_com_pesquisa_concluida(self):
+        self.ia.falhas={'pesquisa':[dict(lacuna='Sem web')]*2}
+        with self.assertRaises(Interrupcao):self.chamar()
+        self.chamar('--por-etapas')
+        self.assertEqual(self.ia.chamadas.count('pesquisa'),3)
+        self.assertTrue((self.destino/'pesquisa.json').exists())
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

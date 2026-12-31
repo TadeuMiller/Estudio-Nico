@@ -101,3 +101,51 @@ def conferir_fontes(resposta,leitor=abrir):
     exigir(len({urlsplit(v['url']).hostname.removeprefix('www.') for v in validadas})>=2,
            'Faltam duas fontes independentes abertas e com trechos verificados. '+' '.join(erros))
     return validadas
+
+def abrir_candidatas(pistas,leitor=abrir):
+    """Uma URL sugerida não é evidência. Só entrega texto efetivamente lido."""
+    itens=pistas['candidatas']
+    exigir(isinstance(itens,list) and 2<=len(itens)<=6,'Esperadas de duas a seis pistas de pesquisa.')
+    paginas={}
+    excertos=[]
+    for item in itens:
+        try:
+            url=item['url']
+            publico(url)
+            titulo=item['titulo']
+            exigir(isinstance(titulo,str) and 2<=len(titulo)<=180,'Falta o título.')
+            palavras=simples(item.get('termos','')).split()[:10]
+            if url in paginas:continue
+            pagina=leitor(url)
+            blocos=[' '.join(t.split()) for t in re.split(r'(?<=[.?!])\s+',pagina)]
+            trechos=[]
+            for trecho in blocos:
+                if len(trecho)>400:
+                    trecho=trecho[:400].rsplit(' ',1)[0]
+                if len(trecho)<35:continue
+                normal=simples(trecho)
+                peso=sum(1 for termo in palavras if termo in normal)
+                trechos.append((peso,trecho))
+            if not trechos:continue
+            amostra=list(dict.fromkeys(t for _,t in sorted(trechos,key=lambda p:-p[0])))[:12]
+            paginas[url]=pagina
+            excertos.append(dict(url=url,titulo=titulo,trechos=amostra))
+        except (KeyError,ValueError,TypeError,AttributeError,OSError):continue
+    exigir(len({urlsplit(u).hostname.removeprefix('www.') for u in paginas})>=2,
+           'As pistas não levaram a dois domínios com texto público. Busque outras páginas.')
+    return paginas,excertos
+
+
+def selecionar(escolha,paginas,excertos):
+    """Limita a IA à seleção de frases por número, sem aceitar autoria ou texto novo."""
+    fontes=[]
+    for item in escolha['escolhas']:
+        i=item['pagina']
+        exigir(type(i) is int and 1<=i<=len(excertos),'Página não aberta.')
+        pagina=excertos[i-1]
+        itens=item['trechos']
+        exigir(isinstance(itens,list) and 1<=len(itens)<=6 and
+               all(type(j) is int and 1<=j<=len(pagina['trechos']) for j in itens),
+               'Trecho não lido.')
+        fontes.append(dict(pagina,trechos=[pagina['trechos'][j-1] for j in itens]))
+    return conferir_fontes(dict(fontes=fontes),paginas.__getitem__)
