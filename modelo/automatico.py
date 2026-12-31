@@ -102,7 +102,7 @@ def consultar(t,ia,fase,dados,anexos=()):
         t.salvar(cota=cota,chamadas=n+1)
         t.evento('consulta',numero=n+1,semana=cota['semanal'],curta=cota['curta'])
         try:
-            resposta=ia.pedir(fase,instrucao,anexos)
+            resposta=ia.pedir(fase,instrucao,anexos,registrar=t.evento)
         except Interrupcao:
             ia.cota(inicio=False)
             raise

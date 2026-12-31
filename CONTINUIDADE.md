@@ -71,4 +71,8 @@ Após a correção, os 26 testes de verificar_automatico.py passaram em 24,604 s
 
 Antes da correção, seis perguntas educativas foram recusadas. Depois, os quatro testes selecionados passaram em 1,702 s. O fluxo simulado permitiu as seis perguntas e bloqueou oito pedidos de risco antes de consultar o provedor. O filtro é heurístico. Não houve geração real.
 
-A seguir, item 3, registro de eventos sem conteúdo privado. Manter o ciclo de teste antes da correção e um commit por item. Depois vêm fontes, limites por fase, destaques, movimentos e revisão de três instantes.
+## Revisão 3 de 8 • Registra os eventos do Codex sem salvar buscas ou mensagens privadas
+
+O processo simulado emitia dois fluxos e deixava zero registros. Agora fases.jsonl guarda contagens de tipos, erro por categoria fixa, retorno, busca habilitada e evento de busca observado. Ausência de evento não prova ausência de busca. Quatro testes passaram em 0,198 s, incluindo HTTP 503 e verificação de que dados privados não vazaram.
+
+A seguir, item 4, pertinência, instituições e redirecionamentos. Depois vêm limites por fase, destaques, movimentos e revisão visual. Sem geração real.

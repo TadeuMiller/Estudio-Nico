@@ -35,6 +35,45 @@ def interpretar(txt):
     return obj
 
 
+def resumo_eventos(log,retorno,tempo):
+    """Somente contagens e categorias fixas. Nunca persistir conteúdo do CLI."""
+    from collections import Counter
+    tipos,itens,erros=Counter(),Counter(),set()
+    conhecidos={'thread.started','turn.started','turn.completed','turn.failed','error',
+                'item.started','item.updated','item.completed','web_search_call','web_search'}
+    classes={'web_search','web_search_call','agent_message','reasoning','command_execution',
+             'file_change','mcp_tool_call','todo_list','error'}
+    log.seek(0)
+    for linha in log:
+        try:obj=json.loads(linha)
+        except (ValueError,RecursionError):obj=None
+        if not isinstance(obj,dict):
+            tipos['sem_json']+=1
+        else:
+            tipo=obj.get('type')
+            tipo=tipo if isinstance(tipo,str) and tipo in conhecidos else 'outro'
+            tipos[tipo]+=1
+            item=obj.get('item')
+            classe=item.get('type') if isinstance(item,dict) else None
+            if item:itens[classe if isinstance(classe,str) and classe in classes else 'outro']+=1
+            if tipo not in ('turn.failed','error') and classe!='error' and not obj.get('error'):
+                continue
+        if not retorno and not isinstance(obj,dict):continue
+        for padrao,codigo in [(rb'429|rate.limit|usage.limit|quota','cota'),
+                              (rb'401|403|unauthorized','acesso'),(rb'\b5\d\d\b','servico'),
+                              (rb'timed.out|timeout','tempo'),(rb'web.search','busca'),
+                              (rb'network|connection|dns','rede')]:
+            if re.search(padrao,linha,re.I):
+                erros.add(codigo)
+                break
+        else:erros.add('outro')
+    if tempo:erros.add('tempo')
+    if retorno and not erros:erros.add('processo')
+    busca=any(tipos[k] or itens[k] for k in ('web_search','web_search_call'))
+    return dict(tipos=dict(tipos),itens=dict(itens),erros=sorted(erros),
+                busca_observada=busca,retorno=retorno)
+
+
 class Codex:
     cota=staticmethod(consultar)
 
@@ -46,12 +85,18 @@ class Codex:
             with (pasta/'eventos').open('w+b') as log:
                 p=sp.Popen(cmd,cwd=pasta,env=ambiente(),stdin=sp.PIPE,
                            stdout=log,stderr=log,start_new_session=True)
+                tempo=False
                 try:
                     p.communicate(instrucao.encode('utf8'),timeout=420)
                 except sp.TimeoutExpired:
+                    tempo=True
                     raise Interrupcao('O Codex excedeu o tempo da fase. Progresso salvo.') from None
                 finally:
                     finalizar(p)
+                    registrar=opcoes_extras.get('registrar')
+                    if registrar:
+                        registrar('codex_exec',busca_habilitada=fase=='pesquisa',
+                                  **resumo_eventos(log,p.returncode,tempo))
                 arquivo=pasta/'resposta.json'
                 if p.returncode or not arquivo.is_file():
                     log.seek(0)

@@ -370,5 +370,38 @@ class Fluxo(unittest.TestCase):
                 self.chamar('--por-etapas')
         self.assertFalse(self.ia.chamadas)
 
+    def test_registro_do_cli_simulado(self):
+        import json
+        from types import SimpleNamespace
+        from modelo.criador import Codex
+        from modelo.automatico import consultar
+        from modelo.execucao import Trabalho
+        t=Trabalho(RAIZ,self.base,self.pergunta)
+        cli=Codex()
+        cli.cota=self.ia.cota
+        segredo='privado@example.org'
+        def simular(cmd,stdout,cwd,**kw):
+            def responder(*a,**k):
+                for obj in eventos:
+                    stdout.write(json.dumps(obj).encode()+b'\n')
+                stdout.flush()
+                (cwd/'resposta.json').write_text('{}')
+            return SimpleNamespace(communicate=responder,returncode=status)
+        with patch('modelo.criador.executavel',return_value='simulado'),\
+             patch('modelo.criador.sp.Popen',side_effect=simular),patch('modelo.criador.finalizar'):
+            status=0
+            eventos=[dict(type='item.completed',item=dict(type='web_search',query=segredo)),
+                     dict(type='turn.completed'),dict(type=segredo)]
+            consultar(t,cli,'pesquisa',{'tema':segredo})
+            status=1
+            eventos=[dict(type='turn.failed',error=dict(message='HTTP 503 '+segredo))]
+            with self.assertRaises(Interrupcao):consultar(t,cli,'roteiro',{})
+        bruto=(t.local/'fases.jsonl').read_text()
+        self.assertNotIn(segredo,bruto)
+        registros=[json.loads(s) for s in bruto.splitlines() if json.loads(s)['evento']=='codex_exec']
+        self.assertEqual([s['busca_observada'] for s in registros],[True,False])
+        self.assertEqual(registros[0]['tipos']['item.completed'],1)
+        self.assertIn('servico',registros[1]['erros'])
+
 if __name__=='__main__':
     unittest.main(verbosity=2)
