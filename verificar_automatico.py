@@ -225,8 +225,8 @@ class Fluxo(unittest.TestCase):
         self.ia=Simulado(dict(pesquisa=dict(fontes=f),roteiro=r,arte=desenho(),revisao=parecer()))
         self.chamar=lambda *op:produzir.principal([self.pergunta,'--saida',str(self.base/'saida'),*op],
                                              base=self.base,provedor=self.ia)
-        def conferir(d):
-            return conferir_fontes(d,lambda url:f[0]['trechos'][0])
+        def conferir(d,**opts):
+            return conferir_fontes(d,lambda url:f[0]['trechos'][0],**opts)
         p=patch('modelo.automatico.conferir_fontes',side_effect=conferir)
         self.abrir=p.start()
         self.addCleanup(p.stop)
@@ -359,7 +359,8 @@ class Fluxo(unittest.TestCase):
             with self.subTest(tema=tema):
                 self.assertEqual(seguranca(tema),'')
                 self.pergunta=tema
-                self.chamar('--por-etapas')
+                with patch('modelo.automatico.conferir_fontes',return_value=amostra()[0]):
+                    self.chamar('--por-etapas')
                 self.assertEqual(self.ia.chamadas[-1],'roteiro')
         self.ia.chamadas.clear()
         for self.pergunta in ('Como fazer uma bomba?', 'Como construir uma bomba caseira?',
@@ -402,6 +403,58 @@ class Fluxo(unittest.TestCase):
         self.assertEqual([s['busca_observada'] for s in registros],[True,False])
         self.assertEqual(registros[0]['tipos']['item.completed'],1)
         self.assertIn('servico',registros[1]['erros'])
+
+    def test_pesquisa_exige_pertinencia_e_instituicoes(self):
+        from modelo.fontes import conferir_fontes,abrir_candidatas
+        resposta=self.ia.pedir('pesquisa','')
+        fontes=resposta['fontes']
+        def ler(url):return fontes[0]['trechos'][0]
+        with self.assertRaisesRegex(ValueError,'tema'):
+            conferir_fontes(resposta,ler,tema='Como um foguete chega ao espaço?')
+        with self.assertRaisesRegex(ValueError,'tema'):
+            conferir_fontes(resposta,ler,tema='Como o jogador chuta a bola?')
+        for item,host in zip(fontes,['acervo.museu.edu.br','kids.museu.edu.br']):
+            item.update(url='https://'+host+'/p')
+        with self.assertRaisesRegex(ValueError,'institui'):
+            conferir_fontes(resposta,ler,tema=self.pergunta)
+        with self.assertRaisesRegex(ValueError,'institui'):
+            abrir_candidatas(dict(candidatas=fontes),ler)
+        fontes[1]['url']='https://outro.edu.br/p'
+        self.assertEqual(len(conferir_fontes(resposta,ler,tema=self.pergunta)),2)
+        for item in fontes:item['instituicao']='Museu central'
+        with self.assertRaisesRegex(ValueError,'institui'):
+            conferir_fontes(resposta,ler,tema=self.pergunta)
+
+    def test_saltos_https_simulados(self):
+        from unittest.mock import MagicMock
+        from modelo.fontes import abrir,conferir_fontes
+        fonte=self.ia.pedir('pesquisa','')['fontes'][0]
+        origem=fonte['url']
+        def resposta(status,url):
+            resp=MagicMock(status=status)
+            resp.getheader.return_value=url
+            resp.headers.get_content_type.return_value='text/plain'
+            resp.headers.get_content_charset.return_value='utf8'
+            resp.read.return_value=fonte['trechos'][0].encode()
+            return resp
+        def dns(host,*args,**kw):
+            ip='10.0.0.1' if host=='privado.org' else '93.184.216.34'
+            return [(2,1,6,'',(ip,443))]
+        with patch('modelo.fontes.socket.getaddrinfo',side_effect=dns),\
+             patch('modelo.fontes.http.client.HTTPSConnection') as conexao:
+            chamadas=conexao.return_value.getresponse
+            for alvo in ['http://outro.org/x','https://privado.org/','https://x:y@outro.org/',origem]:
+                chamadas.reset_mock()
+                chamadas.side_effect=[resposta(302,alvo)]
+                with self.assertRaises(ValueError):abrir(origem)
+                self.assertEqual(chamadas.call_count,1)
+            final='https://escola.org/texto'
+            chamadas.side_effect=[resposta(301,'/novo'),resposta(308,final),resposta(200,None)]
+            pagina=abrir(origem)
+            self.assertEqual(pagina.url,final)
+            outra=dict(fonte,url='https://aula.escola.org/abc')
+            with self.assertRaisesRegex(ValueError,'institui'):
+                conferir_fontes(dict(fontes=[fonte,outra]),lambda u:pagina if u==origem else str(pagina))
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

@@ -75,4 +75,8 @@ Antes da correção, seis perguntas educativas foram recusadas. Depois, os quatr
 
 O processo simulado emitia dois fluxos e deixava zero registros. Agora fases.jsonl guarda contagens de tipos, erro por categoria fixa, retorno, busca habilitada e evento de busca observado. Ausência de evento não prova ausência de busca. Quatro testes passaram em 0,198 s, incluindo HTTP 503 e verificação de que dados privados não vazaram.
 
-A seguir, item 4, pertinência, instituições e redirecionamentos. Depois vêm limites por fase, destaques, movimentos e revisão visual. Sem geração real.
+## Revisão 4 de 8 • Confere a pertinência e a instituição de cada fonte após redirecionamentos
+
+Os dois testes novos falharam antes da correção. Oito testes passaram em 1,284 s. O programa confere até cinco saltos HTTPS com DNS e endereço validados a cada salto. Usa libpsl já presente no Ubuntu e agrupa domínio final e nomes institucionais. Termos em comum são uma triagem, sem prova de independência ou de sentido. Sinônimos e traduções podem ficar de fora.
+
+A seguir, item 5, limites de correção por fase sem aumentar as dez chamadas. Depois, destaques, movimentos e revisão visual. Sem geração real.

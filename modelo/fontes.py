@@ -2,12 +2,13 @@
 from html.parser import HTMLParser
 import http.client
 from ipaddress import ip_address
-import json
+import ctypes
+from functools import lru_cache
 import re
 import socket
 import ssl
 from unicodedata import normalize
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin, urldefrag
 from .leitura import exigir
 
 
@@ -21,8 +22,13 @@ class Pagina(HTMLParser):
         super().__init__()
         self.ocultar=0
         self.textos=[]
+        self.instituicao=""
 
     def handle_starttag(self,tag,attrs):
+        if tag=='meta':
+            meta=dict(attrs)
+            if meta.get('property')=='og:site_name':
+                self.instituicao=(meta.get('content') or '')[:120]
         if tag in ('script','style','svg','noscript','nav','form','template'):
             self.ocultar+=1
 
@@ -45,11 +51,34 @@ def publico(url):
     return u
 
 
+class TextoAberto(str):
+    """Mantém o endereço e o nome do site que realmente entregou o texto."""
+    def __new__(cls,texto,url,instituicao):
+        obj=super().__new__(cls,texto)
+        obj.url=url
+        obj.instituicao=instituicao
+        return obj
+
+
 def abrir(url):
+    vistos=set()
+    for _ in range(6):
+        publico(url)
+        url=urldefrag(url).url
+        exigir(url not in vistos,'Redirecionamento circular.')
+        vistos.add(url)
+        resposta=_abrir_uma(url)
+        if isinstance(resposta,TextoAberto):return resposta
+        exigir(resposta and resposta.isprintable() and '\\' not in resposta,'Destino inválido.')
+        url=urljoin(url,resposta)
+    raise ValueError('Mais de cinco redirecionamentos.')
+
+
+def _abrir_uma(url):
     u=publico(url)
     try:
         enderecos=socket.getaddrinfo(u.hostname,443,type=socket.SOCK_STREAM)
-        # Usa exatamente o endereço validado. Não segue redirecionamentos.
+        # Usa exatamente o endereço validado. Repete a verificação a cada salto.
         if not enderecos or any(not ip_address(e[4][0]).is_global or ip_address(e[4][0]).is_multicast
                                 for e in enderecos):
             raise ValueError('Fonte em rede restrita.')
@@ -61,6 +90,7 @@ def abrir(url):
                         headers={'User-Agent':'EstudioNico/2.0 (https://github.com/TadeuMiller/Estudio-Nico)',
                                  'Accept':'text/html,text/plain','Accept-Encoding':'identity'})
             resp=con.getresponse()
+            if resp.status in (301,302,303,307,308):return resp.getheader('Location')
             exigir(resp.status==200 and resp.headers.get_content_type() in ('text/html','text/plain'),
                    f'Fonte sem HTML ou texto acessível (HTTP {resp.status}).')
             corpo=resp.read(3_000_001)
@@ -71,14 +101,57 @@ def abrir(url):
         raise ValueError('Não foi possível abrir a página pública indicada.') from exc
     pagina=Pagina()
     pagina.feed(html)
-    return ' '.join(' '.join(pagina.textos).split())
+    return TextoAberto(' '.join(' '.join(pagina.textos).split()),url,pagina.instituicao)
 
 
-def conferir_fontes(resposta,leitor=abrir):
+@lru_cache(maxsize=256)
+def dominio(host):
+    # Usa a lista pública de sufixos do Ubuntu, inclusive edu.br e co.uk.
+    try:lib=ctypes.CDLL('libpsl.so.5')
+    except OSError:raise ValueError('Instale libpsl5 ou libpsl5t64 para verificar instituições.') from None
+    lib.psl_builtin.restype=ctypes.c_void_p
+    lib.psl_registrable_domain.argtypes=[ctypes.c_void_p,ctypes.c_char_p]
+    lib.psl_registrable_domain.restype=ctypes.c_char_p
+    ctx=lib.psl_builtin()
+    exigir(ctx,'Lista de sufixos indisponível.')
+    base=lib.psl_registrable_domain(ctx,host.encode('ascii'))
+    exigir(base,'Domínio institucional inválido.')
+    return base.decode('ascii')
+
+
+def identidade(url,item,pagina):
+    chaves={'dominio '+dominio(publico(url).hostname)}
+    for nome in (item.get('instituicao'),getattr(pagina,'instituicao','')):
+        if isinstance(nome,str) and simples(nome):
+            chaves.add('nome '+simples(nome).replace(' ',''))
+    return chaves
+
+
+def independentes(chaves):
+    grupos=[]
+    for chave in chaves:
+        unidos=[g for g in grupos if g & chave]
+        grupos=[g for g in grupos if not g & chave]+[chave.union(*unidos)]
+    exigir(len(grupos)>=2,'Faltam duas instituições distintas com texto verificado.')
+
+
+def pertinente(tema,trecho):
+    if not tema:return True
+    comuns=set('os as suas seus se meu nos mais menos tem usa usam faz faze fazem existe existem produz produzem fica ficam a o as os de do da dos das para que por como um uma uns umas e em na no nas nos ao aos se com sem ou qual quais quando onde porque sera sao faz fazem funciona funcionam acontece podemos consegue conseguem tanto tao'.split())
+    def termos(txt):
+        return [w[:5] if len(w)>=6 else w.removesuffix('s') for w in simples(txt).split()
+                if w not in comuns and len(w)>1 and not w.isdigit()]
+    assunto=termos(tema)
+    presentes=set(termos(trecho))
+    return bool(assunto and (assunto[0] in presentes or len(set(assunto) & presentes)>=2))
+
+
+def conferir_fontes(resposta,leitor=abrir,*,tema=''):
     itens=resposta.get('fontes')
     exigir(isinstance(itens,list) and 2<=len(itens)<=6,'Indique de duas a seis fontes públicas.')
     cache={}
     validadas=[]
+    chaves=[]
     erros=[]
     for i,item in enumerate(itens,1):
         try:
@@ -88,18 +161,23 @@ def conferir_fontes(resposta,leitor=abrir):
             if url not in cache:cache[url]=leitor(url)
             trechos=item['trechos']
             exigir(isinstance(trechos,list) and 1<=len(trechos)<=6,'Faltam trechos.')
-            pagina=simples(cache[url])
+            bruto=cache[url]
+            destino=getattr(bruto,'url',url)
+            pagina=simples(bruto)
             encontrados=[]
             for t in trechos:
                 if (isinstance(t,str) and 28<=len(t)<=420 and len(simples(t))>=24
                         and ' '+simples(t)+' ' in ' '+pagina+' '):
                     encontrados.append(t)
             exigir(encontrados,'Nenhum trecho literal encontrado na página.')
-            validadas.append(dict(titulo=item['titulo'],url=url,trechos=encontrados))
+            relevantes=[t for t in encontrados if pertinente(tema,t)]
+            exigir(relevantes,'Nenhum trecho pertinente ao tema.')
+            chaves.append(identidade(destino,item,bruto))
+            validadas.append(dict(titulo=item['titulo'],url=destino,trechos=relevantes))
         except (ValueError,IndexError,TypeError,KeyError) as e:
             erros.append(f'Fonte {i} · {e}')
-    exigir(len({urlsplit(v['url']).hostname.removeprefix('www.') for v in validadas})>=2,
-           'Faltam duas fontes independentes abertas e com trechos verificados. '+' '.join(erros))
+    try:independentes(chaves)
+    except ValueError as e:raise ValueError(str(e)+' '+' '.join(erros)) from None
     return validadas
 
 def abrir_candidatas(pistas,leitor=abrir):
@@ -108,6 +186,7 @@ def abrir_candidatas(pistas,leitor=abrir):
     exigir(isinstance(itens,list) and 2<=len(itens)<=6,'Esperadas de duas a seis pistas de pesquisa.')
     paginas={}
     excertos=[]
+    chaves=[]
     for item in itens:
         try:
             url=item['url']
@@ -117,6 +196,8 @@ def abrir_candidatas(pistas,leitor=abrir):
             palavras=simples(item.get('termos','')).split()[:10]
             if url in paginas:continue
             pagina=leitor(url)
+            url=getattr(pagina,'url',url)
+            if url in paginas:continue
             blocos=[' '.join(t.split()) for t in re.split(r'(?<=[.?!])\s+',pagina)]
             trechos=[]
             for trecho in blocos:
@@ -128,15 +209,15 @@ def abrir_candidatas(pistas,leitor=abrir):
                 trechos.append((peso,trecho))
             if not trechos:continue
             amostra=list(dict.fromkeys(t for _,t in sorted(trechos,key=lambda p:-p[0])))[:12]
+            chaves.append(identidade(url,item,pagina))
             paginas[url]=pagina
-            excertos.append(dict(url=url,titulo=titulo,trechos=amostra))
+            excertos.append(dict(url=url,titulo=titulo,trechos=amostra,instituicao=item.get('instituicao','')))
         except (KeyError,ValueError,TypeError,AttributeError,OSError):continue
-    exigir(len({urlsplit(u).hostname.removeprefix('www.') for u in paginas})>=2,
-           'As pistas não levaram a dois domínios com texto público. Busque outras páginas.')
+    independentes(chaves)
     return paginas,excertos
 
 
-def selecionar(escolha,paginas,excertos):
+def selecionar(escolha,paginas,excertos,*,tema=''):
     """Limita a IA à seleção de frases por número, sem aceitar autoria ou texto novo."""
     fontes=[]
     for item in escolha['escolhas']:
@@ -148,4 +229,4 @@ def selecionar(escolha,paginas,excertos):
                all(type(j) is int and 1<=j<=len(pagina['trechos']) for j in itens),
                'Trecho não lido.')
         fontes.append(dict(pagina,trechos=[pagina['trechos'][j-1] for j in itens]))
-    return conferir_fontes(dict(fontes=fontes),paginas.__getitem__)
+    return conferir_fontes(dict(fontes=fontes),paginas.__getitem__,tema=tema)
