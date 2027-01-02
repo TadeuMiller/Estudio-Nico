@@ -9,7 +9,7 @@ from .movimento import numero,valor
 def mapear(d,converter):
     """Usado na compilação dos canais e na leitura de cada quadro."""
     obrigatorios={'fonte','objeto','tela'}
-    exigir(isinstance(d,dict) and obrigatorios<=d.keys()<=obrigatorios|{'raio','perfil','emissor','feixe'},
+    exigir(isinstance(d,dict) and obrigatorios<=d.keys()<=obrigatorios|{'raio','perfil','emissor','feixe','largura'},
            'Indique fonte, objeto, tela e raio ou perfil na projeção')
     exigir(('raio' in d)!=('perfil' in d),'Escolha raio ou perfil para o objeto')
     r={}
@@ -17,7 +17,7 @@ def mapear(d,converter):
         if k in d:
             exigir(isinstance(d[k],list) and len(d[k])==n,'Dimensão inválida em '+k)
             r[k]=[converter(v) for v in d[k]]
-    for k in ('emissor','raio'):
+    for k in ('emissor','raio','largura'):
         if k in d:r[k]=converter(d[k])
     if 'perfil' in d:
         pts=d['perfil']
@@ -116,10 +116,9 @@ def desenhar(d,estado):
     tx,topo,base=dados['tela']
     ox,oy=dados['objeto']
     exigir(0<=raio<=300,'Extensão de fonte inválida')
-    # A faixa escura é a superfície receptora vista de lado. A luz só cobre
-    # os intervalos atingidos. A soma visual das amostras aproxima a penumbra.
-    esquerda=tx if tx>sx else tx-32
-    p.box(esquerda-5,topo-6,42,base-topo+12,7,'#314363',p.N,3)
+    largura=dados.pop('largura',32)
+    exigir(0<largura<=2000,'Largura de projeção inválida')
+    esquerda=tx if tx>sx else tx-largura
     amostras=17 if raio else 1
     for i in range(amostras):
         y=sy+(2*i/(amostras-1)-1)*raio if raio else sy
@@ -127,20 +126,21 @@ def desenhar(d,estado):
         if not luz:continue
         alpha=1-.38**(1/amostras)
         p.path(caminho(poligono),'#FFDC67','none',0,f'fill-opacity="{alpha}"')
-        a,b=luz
-        faixas=[luz] if not sombra else [(a,sombra[0]),(sombra[1],b)]
-        for u,v in faixas:
-            if u<v:p.box(esquerda,u,32,v-u,0,'#FFF3AF','none',0,
-                         f'fill-opacity="{1-.015**(1/amostras)}"')
-    if 'perfil' in dados:
-        pts=[(ox+x,oy+y) for x,y in dados['perfil']]
-        p.path(caminho(pts),'#EB704D',p.N,5)
-    else:
-        r=dados['raio']
-        p.circ(ox,oy,r,'#344368',p.N,4)
-        p.circ(ox-r*.28,oy-r*.22,r*.32,'#48577D','none',0)
-    if raio:
-        p.box(sx-8,sy-raio,16,2*raio,7,'#FFF1A0','#F49B36',3)
-    else:
-        p.circ(sx,sy,13,'#FFF5AF','#F4AA38',4)
-        p.circ(sx,sy,6,'#FFFFFF','none',0)
+        if not sombra:continue
+        u,v=sombra
+        op=1-.04**(1/amostras)
+        if 'perfil' in dados:
+            z=(tx-sx)/(ox-sx)
+            pts=[(esquerda+largura/2+x*z,y+(oy-y+dy)*z) for x,dy in dados['perfil']]
+            for eixo,limite,s in [(0,esquerda,1),(0,esquerda+largura,-1),(1,u,1),(1,v,-1)]:
+                saida=[]
+                for a,b in zip(pts,pts[1:]+pts[:1]):
+                    dentro=(a[eixo]-limite)*s>=0
+                    if dentro:saida.append(a)
+                    if dentro!=((b[eixo]-limite)*s>=0):
+                        f=(limite-a[eixo])/(b[eixo]-a[eixo])
+                        saida.append(tuple(m+f*(n-m) for m,n in zip(a,b)))
+                pts=saida
+            if len(pts)>=3:p.path(caminho(pts),'#253657','none',0,f'fill-opacity="{op}"')
+        else:
+            p.box(esquerda,u,largura,v-u,0,'#253657','none',0,f'fill-opacity="{op}"')

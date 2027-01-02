@@ -68,7 +68,7 @@ O roteiro pode continuar uma frase entre cartões consecutivos. O motor confere 
 
 ### Projeção de luz no leitor v2
 
-Use a camada abaixo em `camadas` para representar em corte lateral uma fonte, um objeto opaco e uma superfície plana. O exemplo usa a sintaxe de um cartão do diretor. No plano v2 direto, a trilha usa segundos.
+A camada abaixo calcula apenas feixe e sombra. Mantenha na composição a tela desenhada antes dela, a fonte e o objeto depois, com os mesmos canais. `largura` define a largura útil da tela (32 por padrão). O exemplo usa a sintaxe de um cartão do diretor. No plano v2 direto, a trilha usa segundos.
 
 ```json
 {

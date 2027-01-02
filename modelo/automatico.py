@@ -78,10 +78,12 @@ canal ou [canal,fator,soma]. Transição é fração de entrada de 0 a 0.25. Uma
 "percurso":{"pontos":[[0,0],[50,90,140,80]],"passo":60,"fase":"giro","orientar":true}.
 Pontos são pares para linhas, quartetos para quadráticas ou sextetos para cúbicas.
 Ao menos uma ação útil em movimento por cartão. Não desloque tudo sem motivo.
-Quando a explicação mostrar luz direta bloqueada por um corpo, use a camada calculada
+Preserve a composição e suas peças nas correções. A camada projecao só calcula luz e
+sombra. Sempre inclua também as camadas SVG da tela antes e da fonte e objeto depois,
+com as mesmas posições e canais. Use largura para a superfície útil. Exemplo de efeito
 {"projecao":{"fonte":[86,430],"objeto":[370,"altura"],"raio":54,"tela":[694,42,822]}}.
 Em trilhas declare altura de 275 a 430 ou outro canal compartilhado. A tela é [x,topo,base].
-Corte lateral. O leitor desenha fonte, corpo, feixe e superfície com a sombra. Não desenhe
+Corte lateral. O leitor calcula o feixe e sua sombra sobre a tela desenhada. Não desenhe
 feixe ou sombra à mão, nem os faça aparecer por dissolução. O corpo deve ficar inteiramente
 entre a fonte e a tela no eixo X. Use raio para um disco, ou substitua raio por perfil com
 3 a 32 vértices [x,y] locais de um polígono simples. Para um cone limitado, acrescente

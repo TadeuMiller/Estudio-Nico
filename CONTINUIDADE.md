@@ -159,4 +159,8 @@ Passaram os 122 testes, sem falhas ou pulos. Foram 73 do automático, 21 do mode
 
 Mantém opacidade zero até o início do cartão e confere os canais em todos os quadros da montagem. Passaram o teste de quatro cartões com transição apenas no último, o de transições consecutivas e a regressão dos movimentos.
 
-A seguir, separar a óptica dos objetos e exportar localmente o rascunho.
+## Sobrepõe a luz e a sombra sem substituir os desenhos
+
+A projeção recorta a silhueta na largura e altura da superfície. As peças SVG usam os mesmos canais. Cinco testes de óptica passaram, inclusive eclipse. A remontagem privada recuperou as peças originais nos três cartões que só tinham efeito. Todos os 2160 quadros passaram na conferência de intervalos.
+
+A seguir, conferência humana do rascunho local. Nenhuma revisão por IA autorizada.

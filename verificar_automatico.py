@@ -750,6 +750,7 @@ class LuzSimulada(unittest.TestCase):
         def imagem(d):
             p.parts.clear()
             p.put('<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">')
+            p.box(600,100,32,600,0,'#FFF3AF','none',0)
             optica.desenhar(d,{})
             p.put('</svg>')
             buf=rasterizar(''.join(p.parts).encode())
@@ -817,8 +818,12 @@ class LuzSimulada(unittest.TestCase):
             b=dict(fonte=[92,'altura'],objeto=[366,430],tela=[694,42,822],raio=54,emissor=75)
             cartoes={str(i):dict(ver='Luz e objeto',muda='Altura',ligacao='Oclusão',
                      trilhas=dict(altura=dict(chaves=[[0,275],[1,430]])),
-                     camadas=[dict(projecao=dados)]) for i,dados in enumerate([a,b],1)}
-            ia=Simulado({'arte':dict(pecas={},cartoes=cartoes)})
+                     camadas=[dict(arte='tela',x=710,y=432),dict(projecao=dados),
+                              dict(arte='astro',x=dados['fonte'][0],y=dados['fonte'][1]),
+                              dict(arte='corpo',x=366,y=dados['objeto'][1])]) for i,dados in enumerate([a,b],1)}
+            pecas=dict(tela='<rect x="-16" y="-390" width="32" height="780" fill="#FFF3AF"/>',
+                       astro='<circle r="75" fill="#FFAA00"/>',corpo='<circle r="54" fill="#253657"/>')
+            ia=Simulado({'arte':dict(pecas=pecas,cartoes=cartoes)})
             montar(t,pasta,p,r,ia.pedir('arte',''),f,{})
             leitor=Leitor(pasta/'plano.json')
             leitor.conferir_tamanho()
