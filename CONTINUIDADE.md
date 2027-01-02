@@ -137,4 +137,8 @@ O limite é cumulativo. Antes de contar a correção ou chamar o provedor, o mot
 
 A conferência compara os materiais em disco com a composição esperada e vincula o parecer à versão da montagem. Três testes passaram, incluindo retomada no limite antigo em duas famílias. Em cópia isolada, um estado real com 10 chamadas chegou diretamente à revisão simulada com 25 anexos e encerrou em 11, sem alterar os materiais.
 
-A seguir, separar um rascunho marcado quando a revisão apontar problemas sem espaço para consertar.
+## Separa o vídeo em revisão do pacote de publicação
+
+O motor guarda a última montagem recusada e tecnicamente válida. Se os reparos não couberem, exporta apenas o MP4 marcado em todos os quadros e uma lista de problemas. Não registra edição nem permite aprovar o rascunho. Quatro testes direcionados passaram, inclusive a conferência da marca nos quadros inicial e final. O teste longo do MP4 sintético entra na regressão final.
+
+A seguir, permitir frases entre cartões com um encerramento completo.

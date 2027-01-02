@@ -35,6 +35,13 @@ def quadro(plano,tema,n):
     data=rasterizar(palco.fechar())
     surf=sk.Surface.MakeRasterDirect(bgra,data,W*4)
     nico_legenda(surf.getCanvas(),plano,inst)
+    if getattr(tema,'em_revisao',False):
+        from .leitura import font
+        cv=surf.getCanvas()
+        ft=font(37)
+        aviso='EM REVISÃO'
+        cv.drawRoundRect(sk.Rect.MakeXYWH(372,6,336,52),14,14,sk.Paint(Color=0xff7d1631))
+        cv.drawString(aviso,(W-ft.measureText(aviso))/2,45,ft,sk.Paint(Color=0xffffffff))
     surf.getCanvas().flush()
     return data
 

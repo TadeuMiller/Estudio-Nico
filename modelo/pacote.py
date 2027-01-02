@@ -115,6 +115,33 @@ def salvar_edicao(origem,raiz,nome):
     raise ValueError('Pasta de saídas cheia')
 
 
+def rascunho(t,saida,processos,motivo):
+    """Exportação separada. Não cria pacote, nem registra edição ou aprovação."""
+    from .execucao import materiais
+    recusa=t.estado['reprovado']
+    pasta=t.local/'ultima-recusa'
+    def conferir_copia():
+        t.conferir_motor()
+        exigir(recusa['motor']==t.versao and materiais(pasta)==recusa['materiais'],
+               'O material recusado mudou. Rascunho bloqueado.')
+    conferir_copia()
+    leitor,config,_=preparar(pasta)
+    leitor.em_revisao=True
+    linhas=['RASCUNHO EM REVISÃO — NÃO PUBLICAR',str(motivo).split(' Progresso em ')[0],'']
+    for chave,problema in recusa['falhas'].items():
+        rotulo={'capa':'Capa','revisao':'Revisão'}.get(chave,'Cartão '+chave)
+        linhas.extend(f'{rotulo} — {m}' for m in problema['motivos'])
+    raiz=saida/'rascunhos'
+    raiz.mkdir(parents=True,exist_ok=True)
+    with TemporaryDirectory(dir=raiz,prefix='.revisao-') as tmp:
+        local=Path(tmp)
+        exportar(leitor.plano,leitor,local/'RASCUNHO_EM_REVISAO.mp4',
+                 processos=processos,progresso=True)
+        (local/'Problemas.txt').write_text('\n'.join(linhas)+'\n',encoding='utf8')
+        conferir_copia()
+        return salvar_edicao(local,raiz,config['arquivo']+'_RASCUNHO')
+
+
 def produzir(pasta,saida,processos,*,antes_de_entregar=None):
     leitor,config,textos=preparar(pasta)
     p=leitor.plano

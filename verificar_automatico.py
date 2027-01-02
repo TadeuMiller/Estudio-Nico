@@ -282,6 +282,37 @@ class Fluxo(unittest.TestCase):
                 self.assertEqual(Trabalho(RAIZ,self.base,tema).estado['chamadas'],11)
                 self.assertEqual(antes,{p:p.stat().st_mtime_ns for p in pasta.iterdir()})
 
+    def test_recusa_com_uma_chamada_restante_entrega_so_rascunho(self):
+        from modelo.execucao import gravar
+        from modelo.pacote import ler_json
+        from modelo.producao import quadro
+        self.destino.mkdir()
+        gravar(self.destino/'estado.json',dict(chamadas=9))
+        p=parecer()
+        p['cartoes'][2].update(ok=False,problemas=['Ação não corresponde ao texto'])
+        self.ia.respostas['revisao']=p
+        def codificar(plano,leitor,arquivo,**kw):
+            self.assertTrue(leitor.em_revisao)
+            for n in (0,plano.total-1):
+                marcado=quadro(plano,leitor,n)
+                leitor.em_revisao=False
+                normal=quadro(plano,leitor,n)
+                leitor.em_revisao=True
+                self.assertNotEqual(marcado,normal)
+            arquivo.write_bytes(b'simulado')
+        with patch('modelo.automatico.validar'),patch('modelo.automatico.imagens',return_value=[]),\
+             patch('modelo.pacote.exportar',side_effect=codificar),patch('produzir.produzir') as video:
+            pasta=self.chamar()
+            video.assert_not_called()
+        self.assertEqual(self.ia.chamadas,['pesquisa','roteiro','arte','revisao'])
+        self.assertEqual(pasta.parent.name,'rascunhos')
+        self.assertEqual({p.name for p in pasta.iterdir()},{'RASCUNHO_EM_REVISAO.mp4','Problemas.txt'})
+        texto=(pasta/'Problemas.txt').read_text()
+        self.assertIn('Cartão 3',texto)
+        self.assertIn('Ação não corresponde',texto)
+        self.assertNotIn('edicao',ler_json(self.destino/'estado.json'))
+        with self.assertRaises(ValueError):self.chamar('--nota','9','--aprovar')
+
     def test_cota_retomada_e_aprovacao(self):
         self.ia.semana=19
         with self.assertRaises(Interrupcao):self.chamar()

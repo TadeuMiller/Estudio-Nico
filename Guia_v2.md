@@ -12,6 +12,8 @@
 
 O Codex pesquisa, escreve, desenha e revisa os cartões. O leitor verifica, anima e empacota. O programa não pergunta nada. A pasta indicada ao fim contém MP4 com efeitos, MP4 sem faixa de áudio, capa, SRT, publicação, fontes e ZIP. Veja o vídeo no celular e confira os fatos antes de publicar. O Nico não publica.
 
+**Reprovação.** Se os reparos se esgotarem após uma revisão com problemas, procure `saidas/rascunhos/`. O MP4 tem “EM REVISÃO” em todos os quadros. Leia `Problemas.txt`. O rascunho não é uma edição aprovada, não tem ZIP e não pode ser catalogado. Sem montagem tecnicamente válida ou se a cota parar, o Nico preserva o progresso e informa o motivo.
+
 **Retomar.** Repita o mesmo comando. Uma edição íntegra é reaproveitada. O Nico salva a pesquisa validada, o roteiro e as tentativas em `~/.local/state/estudio-nico/`. Se a cota parar, aguarde a data indicada. Com a reserva insuficiente, o Nico não inicia novas consultas. Após três correções por fase ou 14 chamadas (a última fica reservada à revisão), leia o diagnóstico antes de mudar algo. `--refazer` reexporta o material e não zera os limites.
 
 **Por etapas.** Só se quiser aprovar antes. Confira os arquivos que o terminal indicar antes de avançar.

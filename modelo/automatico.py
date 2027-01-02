@@ -305,6 +305,20 @@ def remendar(antigo,novo,ids):
     return d
 
 
+def preservar_recusa(t,pasta,falhas):
+    """Mantém a última montagem conferida se o próximo reparo produzir dados inválidos."""
+    from shutil import copyfile
+    from .pacote import TEXTOS
+    if not (pasta/'plano.json').is_file():return
+    chave=materiais(pasta)
+    copia=t.local/'ultima-recusa'
+    copia.mkdir(mode=0o700,exist_ok=True)
+    for nome in ('plano.json','pecas.svg','edicao.json','roteiro.txt',*TEXTOS):
+        copyfile(pasta/nome,copia/nome)
+    exigir(materiais(copia)==chave,'Falha ao preservar o material para revisão.')
+    t.salvar(reprovado=dict(materiais=chave,falhas=falhas,motor=t.versao))
+
+
 def criar(t,tema,pasta,args,provedor):
     aviso=seguranca(tema)
     ia=provedor or Codex()
@@ -372,11 +386,13 @@ def criar(t,tema,pasta,args,provedor):
                 parecer=dados_seguros(t,consultar(t,ia,'revisao',revisao,anexos))
                 try:falhas=avaliar(parecer,numeros)
                 except ERROS as e:
+                    preservar_recusa(t,pasta,{'revisao':dict(motivos=[str(e)])})
                     revisao.update(corrigir(t,'revisao',e,parecer))
                     continue
                 break
             salvar(t,'parecer',parecer)
             if falhas:
+                preservar_recusa(t,pasta,falhas)
                 textos=[k for k,v in falhas.items() if v['tipo']=='texto' and k!='capa']
                 if textos:
                     pedido=dict(contexto,**corrigir(t,'roteiro',falhas,r),ids=textos)
@@ -396,7 +412,7 @@ def criar(t,tema,pasta,args,provedor):
                     except Interrupcao:
                         raise
                     except (ValueError,TypeError,KeyError,IndexError,AttributeError) as erro:
-                        interromper(t,'Correção de texto inválida nos cartões '+', '.join(textos)+
+                        raise LimiteDeProducao('Correção de texto inválida nos cartões '+', '.join(textos)+
                                     f'. Roteiro anterior preservado. {erro}')
                     salvar(t,'roteiro',r)
                     t.salvar(texto_ok=None)
@@ -408,7 +424,7 @@ def criar(t,tema,pasta,args,provedor):
                 pendente['ajuste']+=' Retorne apenas cartões em ids e peças novas. Não mude peças dos demais.'
                 salvar(t,'pendente',pendente)
                 continue
-            t.salvar(revisado=assinatura)
+            t.salvar(revisado=assinatura,reprovado=None)
         if etapas and t.estado.get('quadros_ok')!=assinatura:
             if args.aprovar_quadros:t.salvar(quadros_ok=assinatura)
             else:

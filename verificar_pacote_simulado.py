@@ -10,6 +10,21 @@ import verificar_automatico as testes
 class Completo(unittest.TestCase):
     setUp=testes.Fluxo.setUp
 
+    def test_rascunho(self):
+        from modelo.execucao import gravar
+        from modelo.pacote import ler_json
+        self.destino.mkdir()
+        gravar(self.destino/'estado.json',dict(chamadas=10))
+        recusa=testes.parecer()
+        recusa['capa'].update(ok=False,problemas=['Capa confusa'])
+        self.ia.respostas['revisao']=recusa
+        pasta=self.chamar()
+        self.assertEqual(pasta.parent.name,'rascunhos')
+        self.assertEqual({f.name for f in pasta.iterdir()},{'RASCUNHO_EM_REVISAO.mp4','Problemas.txt'})
+        self.assertIn('Capa confusa',(pasta/'Problemas.txt').read_text())
+        self.assertNotIn('edicao',ler_json(self.destino/'estado.json'))
+        self.assertEqual(self.ia.chamadas,['pesquisa','roteiro','arte','revisao'])
+
     def test_pacote(self):
         self.ia.falhas={'roteiro':['incompleto'],'arte':['errado']}
         d=self.chamar()

@@ -38,6 +38,8 @@ def executar(args,t,provedor=None):
     catalogo=ler_json(t.raiz/'catalogo.json')
     novo=not explicito and entrada not in catalogo
     pasta=t.local/'materiais' if novo else localizar(t.raiz,entrada)
+    if not novo and pasta.is_relative_to(t.base.resolve()):
+        raise ValueError('Use a pergunta para retomar materiais privados pela revisão.')
     if args.nota or args.aprovar:
         exigir(args.nota,'Informe uma nota de 1 a 10 com --nota.')
         return t.avaliar(pasta,saida,args.nota,args.comentario,args.aprovar)
@@ -51,8 +53,16 @@ def executar(args,t,provedor=None):
     if novo and args.conferir:
         exigir((pasta/'plano.json').exists(),'Ainda não há materiais para conferir. Use a pergunta sem --conferir.')
     if novo and not args.conferir:
-        from modelo.automatico import criar
-        info=criar(t,entrada,pasta,args,provedor)
+        from modelo.automatico import criar,LimiteDeProducao
+        try:
+            info=criar(t,entrada,pasta,args,provedor)
+        except LimiteDeProducao as erro:
+            if not t.estado.get('reprovado'):raise
+            from modelo.pacote import rascunho
+            with t.etapa('Rascunho em revisão',3600):
+                destino=rascunho(t,saida,args.processos,erro)
+            print(f'RASCUNHO EM REVISÃO · não publicar · {destino} · consulte Problemas.txt')
+            return destino
         if info is None:return
     else:
         with t.etapa('Conferência do episódio',900):
