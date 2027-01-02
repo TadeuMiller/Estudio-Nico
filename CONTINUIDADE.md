@@ -149,4 +149,10 @@ O roteiro e o revisor devem ler cartões em sequência. Uma correção no encerr
 
 O leitor mede o desenho vetorial sem a borda de corte, reúne as posições de todos os quadros e aplica uma escala uniforme por cartão, com margem de nove pixels. A medida mínima existente continua obrigatória. Nove testes direcionados passaram. A retomada em cópia privada também chegou à revisão com 25 anexos. Planos manuais antigos mantêm a câmera original.
 
-A seguir, adicionar a projeção calculada em corte lateral e testar o fluxo completo.
+## Calcula o feixe e a sombra a partir da fonte e do objeto
+
+O leitor v2 aceita a camada projecao em corte lateral. O feixe termina na primeira interseção e a projeção respeita os limites da superfície. Há fonte pontual, fonte linear amostrada para penumbra, disco e perfil simples. Testes com relógio e posições variáveis verificam tangências, pontos de penumbra em um esquema de eclipse e pixels atrás de um perfil côncavo. É uma representação geométrica em 2D. Desenhos SVG antigos só usam a nova operação quando os dados a declaram.
+
+Passaram os 122 testes, sem falhas ou pulos. Foram 73 do automático, 21 do modelo, 18 do leitor, 8 oficiais e 2 exportações sintéticas. A regressão conferiu ainda a chuva (89 s) e a máquina a vapor (88,9 s). A retomada foi exercitada com roda e coração, com correções simuladas de arte e texto e em cópia privada do estado real. Nesta última, apenas uma revisão simulada, com 25 anexos, sem reescrever materiais. Nenhuma chamada real. O último ajuste de precisão para polígonos foi conferido na suíte automática, única que usa a nova projeção.
+
+A seguir, aguardar o teste do usuário. Se a arte salva precisar de reparo óptico, verificar se a direção adotou a camada calculada. Não supor que o modelo real escolherá a mesma resposta que o simulador.

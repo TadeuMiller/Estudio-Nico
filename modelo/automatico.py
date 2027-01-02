@@ -78,6 +78,16 @@ canal ou [canal,fator,soma]. Transição é fração de entrada de 0 a 0.25. Uma
 "percurso":{"pontos":[[0,0],[50,90,140,80]],"passo":60,"fase":"giro","orientar":true}.
 Pontos são pares para linhas, quartetos para quadráticas ou sextetos para cúbicas.
 Ao menos uma ação útil em movimento por cartão. Não desloque tudo sem motivo.
+Quando a explicação mostrar luz direta bloqueada por um corpo, use a camada calculada
+{"projecao":{"fonte":[86,430],"objeto":[370,"altura"],"raio":54,"tela":[694,42,822]}}.
+Em trilhas declare altura de 275 a 430 ou outro canal compartilhado. A tela é [x,topo,base].
+Corte lateral. O leitor desenha fonte, corpo, feixe e superfície com a sombra. Não desenhe
+feixe ou sombra à mão, nem os faça aparecer por dissolução. O corpo deve ficar inteiramente
+entre a fonte e a tela no eixo X. Use raio para um disco, ou substitua raio por perfil com
+3 a 32 vértices [x,y] locais de um polígono simples. Para um cone limitado, acrescente
+feixe:[-24,24] em graus. Para fonte extensa, emissor:70 indica meia altura em pixels
+e produz penumbra (inclusive para esquema de eclipse). Os valores aceitam canais, exceto
+os vértices. A projeção é um esquema lateral, sem representar a vista frontal da superfície.
 Peças vetoriais próprias centradas na origem. Use peças da biblioteca pelo id sem redesenhá-las
 quando couberem. A lupa é automática apenas com lupa=true. Sem fundo retangular, texto,
 etiquetas, imagens externas, scripts, estilos ou gradientes novos. Só g path ellipse circle rect

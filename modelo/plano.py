@@ -121,6 +121,12 @@ class Leitor:
             ajustar(self)
 
     def _preparar(self, item):
+        if 'projecao' in item:
+            from .optica import mapear
+            exigir(self.plano.versao==2,'Projeção requer o leitor v2')
+            campos(item,'projecao')
+            mapear(item['projecao'],lambda v:v)
+            return
         tipos = set(item) & {'arte','grupo','rotulo'}
         exigir(len(tipos) == 1, 'Indique uma arte, grupo ou rótulo por camada')
         tipo = tipos.pop()
@@ -168,6 +174,10 @@ class Leitor:
         p.put(f'<use xlink:href="#grupo-{nome}"/>')
 
     def _camada(self, item, estado):
+        if 'projecao' in item:
+            from .optica import desenhar
+            desenhar(item['projecao'],estado)
+            return
         def ler(k, default=0):
             return valor(item.get(k,default),estado)
 

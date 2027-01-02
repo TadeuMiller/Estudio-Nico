@@ -95,6 +95,15 @@ def movimentos(p,c,i,inicio,fim):
         conhecidos[nome+'.x']=conhecidos[nome+'.y']=muda
 
     def camada(linha):
+        if 'projecao' in linha:
+            from .optica import mapear
+            campos(linha,'projecao')
+            variaveis=[]
+            def canal(v):
+                variaveis.append(varia(v))
+                return expressao(v)
+            saida=dict(projecao=mapear(linha['projecao'],canal))
+            return saida,any(variaveis)
         campos(linha,'arte','x y escala giro alfa percurso papel')
         saida=dict(arte=linha['arte'])
         if 'papel' in linha:
@@ -172,8 +181,9 @@ def animar(p,d,acervo):
             for j,linha in enumerate(c['camadas']):
                 if isinstance(linha,dict):
                     camada,muda=compilar(linha)
-                    usar(camada['arte'])
-                    exigir(camada['arte']!='lupa','Use o campo lupa para ampliar')
+                    if 'arte' in camada:
+                        usar(camada['arte'])
+                        exigir(camada['arte']!='lupa','Use o campo lupa para ampliar')
                     camadas.append(camada)
                     movel|=muda
                     continue

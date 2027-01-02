@@ -308,8 +308,32 @@ class Fluxo(unittest.TestCase):
                 pasta=t.local/'materiais'
                 pasta.mkdir()
                 f,r=amostra()
-                r['familia']=familia
+                # Dois conjuntos de dados diferentes passam pelo mesmo fluxo de retomada.
+                if familia=='maquinas':
+                    nome='Roda'
+                    linhas=['O eixo fica no centro.', 'Marque um ponto na roda.',
+                            'Quando a roda gira,', 'a marca faz um círculo.']
+                    peca=("<circle r='104' fill='#318FB0'/><circle r='80' fill='#B2EAF6'/>"
+                          "<circle cy='-72' r='16' fill='#FD9946'/>")
+                    acao='A marca gira ao redor do eixo'
+                    camada=['figura',380,425,380,425,2,2,0,360]
+                    fim='Onde a marca vai parar?'
+                else:
+                    nome='Coração'
+                    linhas=['O coração é um músculo.', 'Quando ele se contrai,',
+                            'empurra o sangue.', 'Depois ele relaxa.']
+                    peca="<path d='M0 80 L-72 0 C-128 -88 -25 -110 0 -52 C25 -110 128 -88 72 0Z' fill='#C23856'/>"
+                    acao='O músculo se contrai'
+                    camada=['figura',380,425,380,425,2.4,1.9,0,0]
+                    fim='Imite o ritmo da batida!'
+                frases=[tema]+linhas*5+[fim]
+                r.update(titulo=tema,capa=nome,descricao=acao,cenario=nome,familia=familia)
+                for item in f:item['trechos']=[' '.join(linhas)]
+                for item,frase in zip(r['cartoes'],frases):item['texto']=frase
                 d=desenho()
+                d['pecas']={'figura':peca}
+                for item in d['cartoes'].values():
+                    item.update(ver=nome,muda=acao,ligacao=acao,camadas=[camada])
                 antigo=parecer()
                 antigo['cartoes'][0].update(ok=False,problemas=['Desenho antigo'])
                 for k,v in [('pesquisa',f),('roteiro',r),('desenhos',d),('parecer',antigo),('pendente',{})]:
@@ -359,6 +383,43 @@ class Fluxo(unittest.TestCase):
         self.assertIn('Ação não corresponde',texto)
         self.assertNotIn('edicao',ler_json(self.destino/'estado.json'))
         with self.assertRaises(ValueError):self.chamar('--nota','9','--aprovar')
+
+    def test_projecao_corrigida_apos_a_decima_chamada(self):
+        from modelo.automatico import criar,salvar
+        from modelo.execucao import Trabalho
+        from types import SimpleNamespace
+        for tipo,esperadas in [('arte',['revisao','arte','revisao']),
+                                ('texto',['revisao','roteiro','arte','revisao'])]:
+            with self.subTest(tipo=tipo):
+                tema='Teste de projeção '+tipo
+                t=Trabalho(RAIZ,self.base,tema)
+                pasta=t.local/'materiais'
+                f,r=amostra()
+                for k,v in [('pesquisa',f),('roteiro',r),('desenhos',desenho())]:
+                    salvar(t,k,v)
+                t.salvar(chamadas=10)
+                recusa=parecer()
+                recusa['cartoes'][-1].update(ok=False,tipo=tipo,problemas=['Ajustar o final'])
+                def reparar(prompt):
+                    self.assertIn('projecao',prompt)
+                    novo=dict(ver='Fonte',muda='Altura',ligacao='Bloqueio',
+                              trilhas=dict(altura=dict(chaves=[[0,310],[1,430]])),
+                              camadas=[dict(projecao=dict(fonte=[80,430],objeto=[350,'altura'],
+                                           tela=[682,40,824],raio=48))])
+                    return dict(pecas={},cartoes={'22':novo})
+                def concluir(prompt):
+                    self.assertIn('"ids":["22","21"]',prompt)
+                    r['cartoes'][-2]['texto']='Se a luz subir,'
+                    r['cartoes'][-1]['texto']='o que acontece?'
+                    return r
+                ia=Simulado(dict(revisao=parecer(),arte=reparar,roteiro=concluir),
+                            dict(revisao=[recusa]))
+                with patch('modelo.automatico.validar',return_value=dict(segundos=66)),\
+                     patch('modelo.automatico.imagens',return_value=[]):
+                    criar(t,tema,pasta,SimpleNamespace(por_etapas=False),ia)
+                self.assertEqual(ia.chamadas,esperadas)
+                self.assertEqual(t.estado['chamadas'],10+len(esperadas))
+                self.assertFalse(t.estado['reprovado'])
 
     def test_cota_retomada_e_aprovacao(self):
         self.ia.semana=19
@@ -644,6 +705,113 @@ def prova_simulada(pasta):
     montar(t,pasta,p,r,ia.pedir('arte',''),f,biblioteca(t))
     return Leitor(pasta/'plano.json')
 
+
+class LuzSimulada(unittest.TestCase):
+    def test_projecao_e_limites_da_superficie(self):
+        from modelo.optica import projetar
+        tela=(600,100,700)
+        dados=dict(fonte=[100,400],objeto=[350,400],raio=40,tela=tela)
+        luz,oculta=projetar(**dados)
+        self.assertEqual(luz,(100,700))
+        self.assertAlmostEqual(sum(oculta)/2,400)
+        self.assertAlmostEqual(oculta[1]-oculta[0],2*500*40/(250**2-40**2)**.5)
+        dados['fonte'][1]=350
+        self.assertGreater(sum(projetar(**dados)[1])/2,450)
+        dados['objeto'][1]=700
+        self.assertIsNone(projetar(**dados)[1])
+        dados['objeto'][1]=540
+        parcial=projetar(**dados)[1]
+        self.assertLess(parcial[0],700)
+        self.assertEqual(parcial[1],700)
+        self.assertLess(parcial[1]-parcial[0],oculta[1]-oculta[0])
+        dados['objeto'][0]=800
+        with self.assertRaises(ValueError):projetar(**dados)
+
+    def test_pixels_da_luz_e_perfil_concavo(self):
+        import numpy as np
+        from modelo import palco as p, optica
+        from modelo.producao import rasterizar
+        from math import sin,cos,pi
+        def imagem(d):
+            p.parts.clear()
+            p.put('<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">')
+            optica.desenhar(d,{})
+            p.put('</svg>')
+            buf=rasterizar(''.join(p.parts).encode())
+            p.parts.clear()
+            return np.frombuffer(buf,np.uint8).reshape(1920,1080,4)
+        estrela=[[round((58 if i%2==0 else 25)*cos(i*pi/5),2),round((58 if i%2==0 else 25)*sin(i*pi/5),2)] for i in range(10)]
+        for forma in [dict(raio=45),dict(perfil=estrela)]:
+            d=dict(fonte=[100,400],objeto=[350,400],tela=[600,100,700],**forma)
+            a=imagem(d)
+            self.assertTrue(a[400,200,3]>0 and a[400,500,3]==0)
+            self.assertTrue(a[400,616,2]<80 and a[200,616,2]>220)
+            self.assertTrue(not a[:87].any() and not a[711:].any())
+            d['objeto'][1]=610
+            b=imagem(d)
+            self.assertTrue(b[400,500,3]>0 and b[400,616,2]>220)
+
+        d=dict(fonte=[100,400],objeto=[350,400],tela=[600,100,700],raio=45,emissor=62)
+        a=imagem(d)
+        self.assertTrue(a[400,616,2]<a[300,616,2]<a[180,616,2])
+
+    def test_perfil_entra_no_feixe_sem_dissolver(self):
+        from modelo.optica import projetar
+        perfil=[[-12,0],[0,-48],[12,0],[0,48]]
+        tamanhos=[]
+        for y in (210,260,300,350,400):
+            luz,sombra=projetar([100,400],[350,y],[600,100,700],perfil=perfil,feixe=[-18,18])
+            self.assertGreater(luz[0],100)
+            self.assertLess(luz[1],700)
+            tamanhos.append(sombra[1]-sombra[0] if sombra else 0)
+        self.assertEqual(tamanhos,sorted(tamanhos))
+        self.assertEqual(tamanhos[0],0)
+        self.assertGreater(len(set(tamanhos)),2)
+
+    def test_eclipse_esquematico_tem_penumbra_e_umbra(self):
+        from modelo.optica import projetar
+        intervalos=[projetar([70,y],[364,430],[708,60,800],raio=54)[1] for y in (352,430,508)]
+        self.assertGreater(len(set(intervalos)),1)
+        def quantas(y):return sum(a<y<b for a,b in intervalos)
+        self.assertEqual(quantas(430),3)
+        # Distância do centro ao raio por produto vetorial, sem usar as tangentes.
+        from math import hypot
+        for y in range(60,801,5):
+            bloqueados=sum(abs(638*(430-s)-294*(y-s))<54*hypot(638,y-s)
+                           for s in (352,430,508))
+            self.assertEqual(quantas(y),bloqueados)
+        self.assertEqual(quantas(315),2)
+        self.assertEqual(quantas(300),1)
+        self.assertEqual(quantas(60),0)
+
+    def test_leitor_e_compilador_movem_fonte_e_bloqueador(self):
+        from tempfile import TemporaryDirectory
+        from modelo.editorial import planejar
+        from modelo.direcao import montar
+        from modelo.execucao import Trabalho
+        from modelo.plano import Leitor
+        from modelo.producao import quadro
+        import numpy as np
+        with TemporaryDirectory() as tmp:
+            pasta=Path(tmp)
+            f,r=amostra()
+            t=Trabalho(RAIZ,pasta,'Óptica')
+            p=planejar(r,f,'',[])[0]
+            p['cenas']=p['cenas'][:2]
+            a=dict(fonte=[80,430],objeto=[366,'altura'],tela=[694,42,822],raio=54)
+            b=dict(fonte=[92,'altura'],objeto=[366,430],tela=[694,42,822],raio=54,emissor=75)
+            cartoes={str(i):dict(ver='Luz e objeto',muda='Altura',ligacao='Oclusão',
+                     trilhas=dict(altura=dict(chaves=[[0,275],[1,430]])),
+                     camadas=[dict(projecao=dados)]) for i,dados in enumerate([a,b],1)}
+            ia=Simulado({'arte':dict(pecas={},cartoes=cartoes)})
+            montar(t,pasta,p,r,ia.pedir('arte',''),f,{})
+            leitor=Leitor(pasta/'plano.json')
+            leitor.conferir_tamanho()
+            for i in [0,90]:
+                def pixels(n):
+                    return np.frombuffer(quadro(leitor.plano,leitor,n),np.uint8).reshape(1920,1080,4)
+                self.assertTrue(np.any(pixels(i)[60:924,120:888]!=pixels(i+89)[60:924,120:888]))
+                self.assertTrue(np.any(leitor.mascara(leitor.plano.instante(i),{'assunto'})))
 
 class MovimentosSimulados(unittest.TestCase):
     def test_uniao_e_biela(self):

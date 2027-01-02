@@ -58,6 +58,34 @@ Os exemplos locais e o simulador dispensam os dois executáveis.
 - Uma produção por vez. O limite cumulativo por pergunta é de 14 chamadas criativas (a última é reservada à revisão) e três rodadas de correção por fase. Consultas de conta são separadas. Tempos máximos de 420 s por geração, 480 s por fase de consulta, 170 s por conferência de pesquisa ou texto, 900 s por montagem e 3.600 s por renderização e pacote. Retomar preserva os limites. Se um teto persistente for atingido, examine o diagnóstico em desenvolvimento.
 - A [biblioteca inicial](biblioteca/catalogo.json) referencia desenhos e movimentos dos exemplos. Só `--nota N --aprovar` arquiva uma edição nova e registra suas peças. A seleção de peças pode reaproveitar SVGs. A duração e os movimentos de novos cartões são compostos a partir das indicações de direção. O motor não treina o modelo nem se reprograma durante a produção.
 
+## Retomada e revisão de um episódio automático
+
+Repita a pergunta original. O Nico confere a integridade da pesquisa, do roteiro e das peças. Quando a montagem está pronta, refaz as medições e as pranchas locais e pede o parecer sobre a versão atual. Uma revisão favorável pode bastar. Corrigir a arte exige espaço para a alteração e outro parecer. Corrigir o roteiro exige espaço também para adaptar a arte. A contagem continua cumulativa e para em 14. A revisão humana ainda acontece antes de publicar.
+
+Um parecer com problemas pode gerar apenas um rascunho, em `saidas/rascunhos/`. Ele traz a marca permanente “EM REVISÃO” no MP4 e `Problemas.txt`. Se um reparo criar arte inválida, o rascunho mostra a última montagem tecnicamente válida recusada. Ele não gera pacote nem pode ser aprovado como edição. Sem montagem válida, evidências, autorização de cota ou segurança, o Nico pode parar com um diagnóstico.
+
+O roteiro pode continuar uma frase entre cartões consecutivos. O motor confere a pontuação e sinais comuns de frase incompleta no final. A revisão avalia o sentido. O enquadramento automático reúne os limites vetoriais de toda a trajetória, com escala proporcional e estável durante o cartão. O recorte externo do palco continua ativo. A arte pode ser recusada se, mesmo enquadrada, não ocupar a área mínima. Planos manuais v2 com um grupo simples por cartão podem optar pela mesma câmera com `"enquadrar": true`.
+
+### Projeção de luz no leitor v2
+
+Use a camada abaixo em `camadas` para representar em corte lateral uma fonte, um objeto opaco e uma superfície plana. O exemplo usa a sintaxe de um cartão do diretor. No plano v2 direto, a trilha usa segundos.
+
+```json
+{
+  "trilhas": {"altura": {"chaves": [[0, 275], [1, 430]]}},
+  "camadas": [
+    {"projecao": {
+      "fonte": [80, 430], "objeto": [366, "altura"], "raio": 54,
+      "tela": [694, 42, 822], "feixe": [-28, 28]
+    }}
+  ]
+}
+```
+
+A tela recebe x, topo e base. Os ângulos são em graus a partir da horizontal na direção da tela, com valores positivos para baixo. Se omitir `feixe`, os limites da tela definem a abertura. Mantenha o objeto inteiro entre a fonte e a tela no eixo x. Use `raio` para um disco ou `perfil` com 3 a 32 vértices locais de um polígono simples. Os demais valores aceitam canais. A fonte pontual usa tangentes ao disco ou interseções com as arestas. Um `emissor` positivo indica a meia altura da fonte linear. O esquema usa 17 pontos para aproximar a penumbra, o que permite ilustrar a geometria de um eclipse sem simular a superfície curva de um planeta, fotometria ou escala astronômica.
+
+A projeção só atua quando está descrita nos dados. O leitor não deduz os papéis físicos nem as profundidades de desenhos SVG antigos. Na retomada, a primeira revisão vê a arte salva. Em cenas de óptica que exigirem reparo, o diretor recebe instruções para usar a projeção calculada.
+
 ## Saída e testes
 
 Em `saidas/`, cada edição tem vídeo 1080 × 1920 com efeitos próprios, cópia sem faixa de áudio, PNG, textos de publicação e fontes, legendas SRT e o ZIP dos seis arquivos. Não há música, voz nem publicação automática. Use `--saida CAMINHO` para outro destino. Uma nova versão não sobrescreve as anteriores. Para produzir sem Codex use `~/nico chuva` ou `~/nico vapor`. Veja [os cortes do vapor](Vapor_alteracoes.md).
