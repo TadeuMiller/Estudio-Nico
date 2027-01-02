@@ -902,5 +902,37 @@ class PertinenciaDaPagina(unittest.TestCase):
                 conferir_fontes(self.fontes(modificado),lambda _:self.causa,tema=self.tema)
 
 
+class AuxiliarDoCodex(unittest.TestCase):
+    def test_bloqueia_antes_da_cota_e_da_consulta(self):
+        from tempfile import TemporaryDirectory
+        from modelo.automatico import consultar
+        from modelo.criador import Codex
+        from modelo.execucao import Trabalho
+        from modelo.cota import executavel
+        with TemporaryDirectory() as tmp:
+            home=Path(tmp)
+            cli=home/'.local/bin/codex'
+            cli.parent.mkdir(parents=True)
+            cli.touch(mode=0o700)
+            host=cli.with_name('codex-code-mode-host')
+            t=Trabalho(RAIZ,home,'teste de instalação')
+            with patch('modelo.cota.Path.home',return_value=home),patch(
+                    'modelo.cota.sp.Popen',side_effect=AssertionError('CLI não pode ser iniciado')) as iniciar:
+                for estado in ('ausente','sem execução','diretório'):
+                    if estado=='sem execução':host.touch(mode=0o600)
+                    if estado=='diretório':
+                        host.unlink()
+                        host.mkdir()
+                    with self.subTest(estado=estado),self.assertRaisesRegex(
+                            Interrupcao,'codex-code-mode-host.*install -m'):
+                        consultar(t,Codex(),'pesquisa',dict(tema='teste'))
+                iniciar.assert_not_called()
+                self.assertFalse(t.iniciou)
+                self.assertEqual(t.estado.get('chamadas',0),0)
+                host.rmdir()
+                host.touch(mode=0o700)
+                self.assertEqual(executavel(),str(cli))
+
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

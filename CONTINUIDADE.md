@@ -119,4 +119,8 @@ Reprodução com páginas locais antes da correção. O filtro confundia verbos 
 
 A seleção local agrupa até três frases vizinhas ligadas ao assunto. Pistas de vocabulário só desempataram após os sinais de causa e a extensão do contexto. As amostras continuam com até 12 blocos de 400 caracteres por página. Os 26 testes direcionados passaram em 1,148 s. Incluem o caso de 14 frases de catálogo, uma cadeia com o assunto no final, páginas com títulos enganosos, citações alteradas e verificação de instituições.
 
-A seguir, conferir o auxiliar do CLI antes da cota, documentar a instalação, guardar o diagnóstico privado e rodar todas as suítes.
+## Confere o auxiliar da busca antes de abrir o Codex
+
+O CLI real exige o arquivo codex-code-mode-host executável ao seu lado antes de consultar a cota. O README e o guia orientam a instalação. O simulador e as referências locais seguem independentes do CLI. Sete testes passaram, incluindo bloqueio antes de iniciar qualquer processo em três instalações inválidas. Nenhum binário foi instalado ou trocado.
+
+A seguir, guardar em arquivo privado a amostra de cada seleção vazia, rodar as cinco suítes e arquivar o estado antigo autorizado.

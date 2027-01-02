@@ -2,6 +2,7 @@
 import json
 import os
 import signal
+from shlex import quote
 import subprocess as sp
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -24,6 +25,14 @@ def executavel():
     for raiz in (Path.home()/'.local/bin', Path('/usr/local/bin'), Path('/usr/bin')):
         arq = raiz/'codex'
         if arq.is_file() and os.access(arq, os.X_OK):
+            auxiliar = arq.with_name('codex-code-mode-host')
+            if not auxiliar.is_file() or not os.access(auxiliar, os.X_OK):
+                raise Interrupcao(
+                    f'Falta o codex-code-mode-host executável ao lado de {arq}. '
+                    'Extraia o auxiliar oficial da mesma versão e arquitetura do Codex. '
+                    'Na pasta extraída, rode '
+                    f'install -m 0755 -T ./codex-code-mode-host {quote(str(auxiliar))}. '
+                    'Confira o guia de instalação no README. Nenhuma consulta iniciada.')
             return str(arq)
     raise Interrupcao('Codex CLI ausente no Ubuntu. Instale o CLI oficial e entre pelo ChatGPT.')
 

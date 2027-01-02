@@ -2,6 +2,8 @@
 
 **Instalação única.** No computador de origem o atalho `~/nico` e o CLI já estão disponíveis no Ubuntu. Em outra máquina, siga a [instalação](README.md#instalação). Para temas novos, use o Codex oficial com login do ChatGPT Plus, recarga desligada e saldo de créditos adicionais zerado. Os exemplos locais dispensam login.
 
+**Busca na web.** Para perguntas novas, o Nico exige `codex-code-mode-host` executável ao lado do `codex`. Se faltar, ele para antes da consulta. Extraia o auxiliar oficial da mesma versão e arquitetura e use o comando de instalação indicado no erro. Para o atalho padrão, na pasta extraída, rode `install -m 0755 -T ./codex-code-mode-host "$HOME/.local/bin/codex-code-mode-host"`. Veja a [conferência do auxiliar](README.md#auxiliar-da-busca).
+
 **Automático.** No Ubuntu, em qualquer pasta, informe a pergunta entre aspas simples. Use uma pergunta por vez.
 
 ```bash
