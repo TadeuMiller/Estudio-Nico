@@ -131,11 +131,11 @@ class Trabalho:
         except (OSError,ValueError,TypeError,KeyError):
             return None
 
-    def registrar(self,pasta,destino,duracao):
+    def registrar(self,pasta,destino,duracao,*,aprovacao=None,**origem):
         assinaturas={arq.name:soma(arq) for arq in destino.iterdir() if arq.is_file()}
         exigir(len(assinaturas)==7,'Pacote incompleto.')
         self.salvar(edicao=dict(motor=self.versao,materiais=materiais(pasta),
-                    pasta=destino.name,arquivos=assinaturas,duracao=duracao))
+                    pasta=destino.name,arquivos=assinaturas,duracao=duracao,aprovacao=aprovacao,**origem))
 
     def avaliar(self,pasta,saida,nota,comentario,aprovar):
         exigir(self.reaproveitar(pasta,saida),'Confira ou produza esta edição antes de avaliá-la.')

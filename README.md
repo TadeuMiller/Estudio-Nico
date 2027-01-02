@@ -62,7 +62,7 @@ Os exemplos locais e o simulador dispensam os dois executáveis.
 
 Repita a pergunta original. O Nico confere a integridade da pesquisa, do roteiro e das peças. Quando a montagem está pronta, refaz as medições e as pranchas locais e pede o parecer sobre a versão atual. Uma revisão favorável pode bastar. Corrigir a arte exige espaço para a alteração e outro parecer. Corrigir o roteiro exige espaço também para adaptar a arte. A contagem continua cumulativa e para em 14. A revisão humana ainda acontece antes de publicar.
 
-Um parecer com problemas pode gerar apenas um rascunho, em `saidas/rascunhos/`. Ele traz a marca permanente “EM REVISÃO” no MP4 e `Problemas.txt`. Se um reparo criar arte inválida, o rascunho mostra a última montagem tecnicamente válida recusada. Ele não gera pacote nem pode ser aprovado como edição. Sem montagem válida, evidências, autorização de cota ou segurança, o Nico pode parar com um diagnóstico.
+Um parecer com problemas pode gerar apenas um rascunho, em `saidas/rascunhos/`. Ele traz a marca permanente “EM REVISÃO” no MP4 e `Problemas.txt`. Se um reparo criar arte inválida, o rascunho mostra a última montagem tecnicamente válida recusada. O rascunho fica separado da entrega. Depois de assistir, você pode aprovar essa versão com `~/nico 'Sua pergunta?' --aprovar-rascunho NOME_DA_PASTA`. A aprovação humana fica no histórico privado. O comando reconfere o material e exporta um pacote limpo sem consulta ou publicação. Consulte o [guia](Guia_v2.md) para os detalhes. Sem montagem válida, evidências, autorização de cota ou segurança, o Nico pode parar com um diagnóstico.
 
 O roteiro pode continuar uma frase entre cartões consecutivos. O motor confere a pontuação e sinais comuns de frase incompleta no final. A revisão avalia o sentido. O enquadramento automático reúne os limites vetoriais de toda a trajetória, com escala proporcional e estável durante o cartão. O recorte externo do palco continua ativo. A arte pode ser recusada se, mesmo enquadrada, não ocupar a área mínima. Planos manuais v2 com um grupo simples por cartão podem optar pela mesma câmera com `"enquadrar": true`.
 
@@ -103,4 +103,4 @@ for teste in verificar.py verificar_leitor.py verificar_oficial.py verificar_aut
 done
 ```
 
-Os testes não iniciam geração real. O último renderiza dois vídeos de 66 segundos com materiais sintéticos. A versão anterior segue preservada no [formato v1](Plano_de_cena.md) e o motor antigo em outro diretório não é alterado.
+Os testes não iniciam geração real. O último testa com materiais sintéticos de 66 segundos a entrega normal, o rascunho marcado e a exportação após uma aprovação humana simulada. A versão anterior segue preservada no [formato v1](Plano_de_cena.md) e o motor antigo em outro diretório não é alterado.

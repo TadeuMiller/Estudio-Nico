@@ -25,6 +25,44 @@ class Completo(unittest.TestCase):
         self.assertNotIn('edicao',ler_json(self.destino/'estado.json'))
         self.assertEqual(self.ia.chamadas,['pesquisa','roteiro','arte','revisao'])
 
+        from unittest.mock import patch
+        from modelo.execucao import soma
+        privado=self.destino/'rascunhos-locais'/pasta.name
+        registro=privado/'historico.json'
+        self.assertEqual(ler_json(registro)['status'],'em_revisao')
+        self.assertFalse(ler_json(registro)['correcoes_manuais'])
+        video=pasta/'RASCUNHO_EM_REVISAO.mp4'
+        original=soma(video)
+        op=('--aprovar-rascunho',pasta.name)
+        with patch('modelo.automatico.criar',side_effect=AssertionError('não iniciar criação')):
+            for nome in ('../'+pasta.name,pasta.name+'-03',''):
+                with self.assertRaises(ValueError):self.chamar(op[0],nome)
+            with self.assertRaises(ValueError):self.chamar(*op,'--refazer')
+            for arq in (video,privado/'materiais/roteiro.txt',pasta/'Problemas.txt'):
+                dados=arq.read_bytes()
+                arq.write_bytes(dados+b'x')
+                with self.assertRaises(ValueError):self.chamar(*op)
+                arq.write_bytes(dados)
+            self.assertNotIn('edicao',ler_json(self.destino/'estado.json'))
+            self.assertEqual(ler_json(registro)['status'],'em_revisao')
+            final=self.chamar(*op)
+            self.assertEqual(final.parent,self.base/'saida')
+            self.assertEqual(len(list(final.glob('*.mp4'))),2)
+            with ZipFile(next(final.glob('*.zip'))) as z:
+                self.assertEqual(len(z.namelist()),6)
+                self.assertIsNone(z.testzip())
+            self.assertEqual(self.chamar(*op),final)
+            self.assertEqual(self.chamar(),final)
+            self.chamar('--nota','8')
+        self.assertEqual(soma(video),original)
+        self.assertFalse((self.destino/'aprovados').exists())
+        estado=ler_json(self.destino/'estado.json')
+        self.assertEqual(estado['chamadas'],14)
+        self.assertEqual(estado['edicao']['aprovacao'],'humana')
+        self.assertEqual(estado['edicao']['rascunho'],pasta.name)
+        self.assertEqual(ler_json(registro)['aprovacoes'][-1]['tipo'],'humana')
+        self.assertEqual(self.ia.chamadas,['pesquisa','roteiro','arte','revisao'])
+
     def test_pacote(self):
         self.ia.falhas={'roteiro':['incompleto'],'arte':['errado']}
         d=self.chamar()

@@ -173,4 +173,10 @@ Regressão em cópia temporária sem rede. Passaram os 125 testes, sendo 76 do a
 
 A direção mantém a pose inicial da pergunta por quantos cartões a frase ocupar. A conferência compara a câmera e o desenho em cada quadro. Os testes com máquinas e natureza recusaram frases truncadas e alterações de pose. Passaram 22 testes locais de roteiro, direção, projeção e movimentos, com o simulador sem rede.
 
-A seguir, registrar cada rascunho em uma pasta privada e permitir aprovação humana explícita sem outra consulta.
+## Permite aprovar o rascunho assistido e gerar o pacote sem nova consulta
+
+Cada prévia preserva uma cópia privada dos materiais e um histórico de correções manuais. A opção `--aprovar-rascunho NOME_DA_PASTA` confere vídeo, pendências, materiais e motor antes de montar o pacote. A aprovação humana é explícita e não altera o parecer da IA. Reexportar a edição preserva a data original da aprovação.
+
+Em cópias isoladas e sem rede, passaram 127 testes (78 automáticos, 21 do modelo, 18 do leitor, 8 oficiais e 2 de exportação simulada). A chuva passou com 32 cartões e 89 segundos. A montagem privada ficou em revisão, sem consultas novas, com o registro das correções manuais e o contador original intacto. Não há pacote real nem publicação.
+
+A seguir, aguardar a decisão do usuário sobre a prévia. A aprovação é dele e precisa indicar a pasta assistida. Evitar mudar o motor antes dessa decisão, pois a aprovação exige a mesma versão.

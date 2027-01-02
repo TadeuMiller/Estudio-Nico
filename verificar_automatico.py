@@ -480,6 +480,52 @@ class Fluxo(unittest.TestCase):
                 self.assertEqual(t.estado['chamadas'],10+len(esperadas))
                 self.assertFalse(t.estado['reprovado'])
 
+    def test_aprovacao_so_da_copia_assistida(self):
+        from modelo.execucao import Trabalho,gravar
+        from modelo.pacote import ler_json
+        self.destino.mkdir()
+        gravar(self.destino/'estado.json',dict(chamadas=10))
+        recusa=parecer()
+        recusa['capa'].update(ok=False,problemas=['Problema simulado'])
+        self.ia.respostas['revisao']=recusa
+        def render(plano,leitor,arquivo,**kw):
+            self.assertTrue(leitor.em_revisao)
+            arquivo.write_bytes(b'rascunho')
+        with patch('modelo.automatico.validar'),patch('modelo.automatico.imagens',return_value=[]),\
+             patch('modelo.pacote.exportar',side_effect=render):
+            previa=self.chamar()
+        op=('--aprovar-rascunho',previa.name)
+        copia=self.destino/'rascunhos-locais'/previa.name
+        registro=ler_json(copia/'historico.json')
+        self.assertEqual(registro['status'],'em_revisao')
+        with patch('modelo.automatico.criar',side_effect=AssertionError('criação proibida')):
+            with self.assertRaises(ValueError):self.chamar(op[0],previa.name+'-99')
+            with self.assertRaises(ValueError):self.chamar(op[0],'../'+previa.name)
+            with self.assertRaises(ValueError):self.chamar(*op,'--aprovar')
+            # Outro trabalho mudou o roteiro ativo. O pacote deve usar a cópia assistida.
+            (self.destino/'materiais/roteiro.txt').write_text('outra edição')
+            def pacote(pasta,saida,processos,*,antes_de_entregar):
+                self.assertEqual(pasta,copia/'materiais')
+                antes_de_entregar()
+                dest=saida/('teste'+str(exportar.call_count))
+                dest.mkdir()
+                for n in range(7):(dest/str(n)).write_bytes(b'simulado')
+                return dest
+            with patch('produzir.produzir',side_effect=pacote) as exportar,\
+                 patch('produzir.validar',return_value=dict(segundos=66)):
+                dest=self.chamar(*op)
+                self.assertEqual(self.chamar(*op),dest)
+                self.assertEqual(self.chamar(),dest)
+                self.assertEqual(exportar.call_count,1)
+                self.assertNotEqual(self.chamar('--refazer'),dest)
+                self.assertEqual(exportar.call_count,2)
+        t=Trabalho(RAIZ,self.base,self.pergunta)
+        self.assertEqual(t.estado['edicao']['aprovacao'],'humana')
+        self.assertEqual(t.estado['chamadas'],14)
+        self.assertEqual(len(ler_json(copia/'historico.json')['aprovacoes']),1)
+        self.assertNotIn('revisado',t.estado)
+        self.assertEqual(self.ia.chamadas,['pesquisa','roteiro','arte','revisao'])
+
     def test_cota_retomada_e_aprovacao(self):
         self.ia.semana=19
         with self.assertRaises(Interrupcao):self.chamar()

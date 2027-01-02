@@ -104,10 +104,11 @@ def compactar(pasta,nomes,arquivo):
             exigir(hashlib.sha256(pacote.read(nome)).digest()==soma,'Arquivo diferente no ZIP')
 
 
-def salvar_edicao(origem,raiz,nome):
+def salvar_edicao(origem,raiz,nome,*,reservas=None):
     # Reserva o diretório de entrega sem escrever por cima de uma edição anterior.
     for indice in range(1,10001):
         local=raiz/(nome if indice==1 else f'{nome}-{indice:02}')
+        if reservas and (reservas/local.name).exists():continue
         try:local.mkdir()
         except FileExistsError:continue
         for arq in origem.iterdir():arq.rename(local/arq.name)
@@ -115,11 +116,19 @@ def salvar_edicao(origem,raiz,nome):
     raise ValueError('Pasta de saídas cheia')
 
 
-def rascunho(t,saida,processos,motivo):
+def rascunho(t,saida,processos,motivo,*,manual=None):
     """Exportação separada. Não cria pacote, nem registra edição ou aprovação."""
     from .execucao import materiais
-    recusa=t.estado['reprovado']
-    pasta=t.local/'ultima-recusa'
+    from .rascunhos import guardar
+    origem=None
+    alteracoes=()
+    if manual is None:
+        recusa=t.estado['reprovado']
+        pasta=t.local/'ultima-recusa'
+    else:
+        pasta,origem,alteracoes=manual
+        exigir(origem and alteracoes,'Registre a origem e as correções manuais.')
+        recusa=dict(motor=t.versao,materiais=materiais(pasta),falhas={})
     def conferir_copia():
         t.conferir_motor()
         exigir(recusa['motor']==t.versao and materiais(pasta)==recusa['materiais'],
@@ -128,6 +137,8 @@ def rascunho(t,saida,processos,motivo):
     leitor,config,_=preparar(pasta)
     leitor.em_revisao=True
     linhas=['RASCUNHO EM REVISÃO — NÃO PUBLICAR',str(motivo).split(' Progresso em ')[0],'']
+    if alteracoes:
+        linhas.extend(['Correções manuais desde '+origem,*alteracoes,'','Aguardando avaliação humana.'])
     for chave,problema in recusa['falhas'].items():
         rotulo={'capa':'Capa','revisao':'Revisão'}.get(chave,'Cartão '+chave)
         linhas.extend(f'{rotulo} — {m}' for m in problema['motivos'])
@@ -139,7 +150,9 @@ def rascunho(t,saida,processos,motivo):
                  processos=processos,progresso=True)
         (local/'Problemas.txt').write_text('\n'.join(linhas)+'\n',encoding='utf8')
         conferir_copia()
-        return salvar_edicao(local,raiz,config['arquivo']+'_RASCUNHO')
+        destino=salvar_edicao(local,raiz,config['arquivo']+'_RASCUNHO',reservas=t.local/'rascunhos-locais')
+        guardar(t,pasta,destino,recusa['materiais'],origem=origem,alteracoes=alteracoes)
+        return destino
 
 
 def produzir(pasta,saida,processos,*,antes_de_entregar=None):
