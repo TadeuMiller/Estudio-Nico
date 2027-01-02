@@ -231,6 +231,24 @@ class Fluxo(unittest.TestCase):
         self.abrir=p.start()
         self.addCleanup(p.stop)
 
+    def test_reserva_de_revisao(self):
+        from modelo.automatico import consultar,corrigir,LIMITE
+        from modelo.execucao import Trabalho
+        self.assertEqual(LIMITE,14)
+        t=Trabalho(RAIZ,self.base,self.pergunta)
+        for fase,custo in [('pesquisa',4),('selecao',4),('roteiro',3),('arte',2),('revisao',1)]:
+            t.salvar(chamadas=15-custo,correcoes_por_fase={})
+            with self.assertRaisesRegex(Interrupcao,'14 chamadas'):
+                consultar(t,self.ia,fase,{})
+            with self.assertRaisesRegex(Interrupcao,'14 chamadas'):
+                corrigir(t,fase,'pendente',{})
+            self.assertFalse(t.estado['correcoes_por_fase'])
+            t.salvar(chamadas=14-custo)
+            corrigir(t,fase,'pendente',{})
+        self.assertFalse(self.ia.chamadas)
+        consultar(t,self.ia,'revisao',{})
+        self.assertEqual(t.estado['chamadas'],14)
+
     def test_cota_retomada_e_aprovacao(self):
         self.ia.semana=19
         with self.assertRaises(Interrupcao):self.chamar()
@@ -274,7 +292,7 @@ class Fluxo(unittest.TestCase):
         from modelo.execucao import gravar
         self.destino.mkdir()
         gravar(self.destino/'estado.json',dict(chamadas=LIMITE))
-        with self.assertRaisesRegex(Interrupcao,'dez chamadas'):self.chamar()
+        with self.assertRaisesRegex(Interrupcao,'14 chamadas'):self.chamar()
         self.assertFalse(self.ia.chamadas)
 
     def test_preserva_cartoes_bons(self):
@@ -466,10 +484,13 @@ class Fluxo(unittest.TestCase):
         self.assertEqual(estado['correcoes_por_fase'],{'pesquisa':3,'roteiro':3})
         self.assertEqual(estado['chamadas'],8)
         t=Trabalho(RAIZ,self.base,self.pergunta)
-        for i in (1,2):consultar(t,self.ia,'arte',dict(tentativa=i))
-        with self.assertRaisesRegex(Interrupcao,'dez chamadas'):
-            consultar(t,self.ia,'revisao',{})
-        self.assertEqual(len(self.ia.chamadas),10)
+        for i in range(5):consultar(t,self.ia,'arte',dict(tentativa=i))
+        with self.assertRaisesRegex(Interrupcao,'14 chamadas'):
+            consultar(t,self.ia,'arte',dict(tentativa=5))
+        consultar(t,self.ia,'revisao',{})
+        with self.assertRaisesRegex(Interrupcao,'14 chamadas'):
+            consultar(t,self.ia,'revisao',dict(nova=True))
+        self.assertEqual(len(self.ia.chamadas),14)
 
     def test_destaque_automatico_visivel_na_pausa(self):
         import skia as sk

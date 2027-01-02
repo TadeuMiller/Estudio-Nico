@@ -129,4 +129,8 @@ Cada seleção vazia grava os números das páginas e os trechos na ordem enviad
 
 Regressão em cópia isolada, sem rede ou credenciais e com HOME temporário. Passaram os 109 testes, sem falhas ou pulos. Foram 61 automáticos em 34,285 s, 21 do modelo em 38,507 s, 18 do leitor em 125,532 s, 8 oficiais em 20,170 s e 1 de pacote simulado em 162,935 s. A conferência adicional da chuva validou 32 cartões e 89 segundos. O estado esgotado autorizado foi arquivado fora do caminho ativo, com integridade conferida. Permanecem três correções por fase e dez chamadas por episódio.
 
-A seguir, aguardar o teste real pelo usuário. Se a seleção ainda vier vazia, avaliar os trechos em selecao-vazia-NN.json localmente, sem publicar dados do episódio. A proximidade entre frases é uma heurística e não garante que a fonte explique todo o mecanismo.
+## Reserva a última das 14 chamadas para a revisão
+
+O limite é cumulativo. Antes de contar a correção ou chamar o provedor, o motor exige espaço para a fase e o caminho mínimo até o parecer. A arte precisa de duas chamadas livres e o texto de três. Quatro testes simulados passaram, inclusive nos limites exatos.
+
+A seguir, retomar diretamente a montagem íntegra que ainda precisa de parecer.
