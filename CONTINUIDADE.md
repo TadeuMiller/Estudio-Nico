@@ -123,4 +123,10 @@ A seleção local agrupa até três frases vizinhas ligadas ao assunto. Pistas d
 
 O CLI real exige o arquivo codex-code-mode-host executável ao seu lado antes de consultar a cota. O README e o guia orientam a instalação. O simulador e as referências locais seguem independentes do CLI. Sete testes passaram, incluindo bloqueio antes de iniciar qualquer processo em três instalações inválidas. Nenhum binário foi instalado ou trocado.
 
-A seguir, guardar em arquivo privado a amostra de cada seleção vazia, rodar as cinco suítes e arquivar o estado antigo autorizado.
+## Guarda os trechos de cada seleção vazia na pasta privada do trabalho
+
+Cada seleção vazia grava os números das páginas e os trechos na ordem enviada, com permissão 0600, antes da nova leitura de cota. Esses arquivos ficam fora dos eventos e do pacote. A simulação com nove páginas fictícias descartou uma indisponível e seis irrelevantes. Os dois blocos restantes sustentaram a seleção simulada. Não houve consulta criativa real nem teste com páginas externas.
+
+Regressão em cópia isolada, sem rede ou credenciais e com HOME temporário. Passaram os 109 testes, sem falhas ou pulos. Foram 61 automáticos em 34,285 s, 21 do modelo em 38,507 s, 18 do leitor em 125,532 s, 8 oficiais em 20,170 s e 1 de pacote simulado em 162,935 s. A conferência adicional da chuva validou 32 cartões e 89 segundos. O estado esgotado autorizado foi arquivado fora do caminho ativo, com integridade conferida. Permanecem três correções por fase e dez chamadas por episódio.
+
+A seguir, aguardar o teste real pelo usuário. Se a seleção ainda vier vazia, avaliar os trechos em selecao-vazia-NN.json localmente, sem publicar dados do episódio. A proximidade entre frases é uma heurística e não garante que a fonte explique todo o mecanismo.

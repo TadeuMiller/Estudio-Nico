@@ -688,6 +688,39 @@ class PesquisaSimulada(unittest.TestCase):
         self.assertEqual(len(self.lidas),3)
         self.assertEqual(self.ia.chamadas,['pesquisa','pesquisa','roteiro'])
 
+    def test_selecao_vazia_guarda_amostras_privadas_sem_publicar(self):
+        import json
+        vistas=[]
+        def recusar(prompt):
+            dados=json.loads(prompt.split('DADOS JSON\n')[-1])
+            vistas.append([dict(pagina=p['pagina'],trechos=p['trechos']) for p in dados['paginas']])
+            return dict(escolhas=[],lacunas=['faltou explicação'])
+        nova=self.pista('extra','A bola muda de direção ao colidir com uma parede.')
+        self.ia.falhas={'pesquisa':[dict(candidatas=[self.a,self.b])]}
+        self.ia.respostas.update(pesquisa=dict(candidatas=[nova,self.b]),selecao=recusar)
+        with self.assertRaisesRegex(Interrupcao,'repetida'):self.rodar()
+        self.assertEqual(len(vistas),2)
+        arquivos=sorted(self.t.local.glob('selecao-vazia-*.json'))
+        self.assertEqual([json.loads(p.read_text()) for p in arquivos],vistas)
+        self.assertTrue(all(p.stat().st_mode & 0o777==0o600 for p in arquivos))
+        self.assertEqual(self.t.local.stat().st_mode & 0o777,0o700)
+        self.assertNotIn(self.paginas[self.a['url']],(self.t.local/'fases.jsonl').read_text())
+        self.assertFalse((self.t.local/'pesquisa.json').exists())
+
+    def test_preserva_amostra_mesmo_se_cota_parar_logo_depois(self):
+        def recusar(_):
+            self.ia.semana=14
+            return dict(escolhas=[])
+        self.ia.respostas.update(pesquisa=dict(candidatas=[self.a,self.b]),selecao=recusar)
+        with self.assertRaisesRegex(Interrupcao,'15%'):self.rodar()
+        self.assertEqual(self.ia.chamadas,['pesquisa','selecao'])
+        self.assertEqual(len(list(self.t.local.glob('selecao-vazia-*.json'))),1)
+
+    def test_selecao_valida_nao_cria_diagnostico(self):
+        self.ia.respostas.update(pesquisa=dict(candidatas=[self.a,self.b]))
+        self.assertEqual(len(self.rodar()),2)
+        self.assertFalse(list(self.t.local.glob('selecao-vazia-*.json')))
+
     def test_rejeita_repeticao_sem_gastar_selecao(self):
         copia=self.pista('copia',self.paginas[self.a['url']])
         self.ia.falhas={'pesquisa':[dict(candidatas=[self.a,self.b])]}

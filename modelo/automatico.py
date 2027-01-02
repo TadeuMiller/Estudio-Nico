@@ -1,5 +1,7 @@
 """Produção privada por etapas. Só o processo local grava materiais e exporta."""
 from copy import deepcopy
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 import json
 import re
 from xml.etree.ElementTree import ParseError
@@ -104,6 +106,16 @@ def interromper(t,motivo):
     raise Interrupcao(f'{motivo} Progresso em {t.local}.')
 
 
+def guardar_amostra(t,numero,paginas):
+    """Guarda a ordem exata da seleção sem registrar o prompt, o tema ou as URLs."""
+    dados=[dict(pagina=p['pagina'],trechos=p['trechos']) for p in paginas]
+    destino=t.local/f'selecao-vazia-{numero:02d}.json'
+    # O temporário já nasce privado (0600), inclusive fora do lançador do Nico.
+    with NamedTemporaryFile(mode='w',encoding='utf8',dir=t.local,delete=False) as f:
+        json.dump(dados,f,ensure_ascii=False,indent=2)
+    Path(f.name).replace(destino)
+
+
 def consultar(t,ia,fase,dados,anexos=()):
     t.conferir_motor()
     instrucao=REGRAS+dict(pesquisa=PESQUISA,selecao=SELECAO,roteiro=ROTEIRO,arte=ARTE,revisao=REVISAO)[fase]
@@ -127,6 +139,8 @@ def consultar(t,ia,fase,dados,anexos=()):
             raise
         except ValueError:
             resposta={}
+        if fase=='selecao' and resposta.get('escolhas')==[]:
+            guardar_amostra(t,n+1,dados['paginas'])
         gravar(arq,resposta)
         t.conferir_motor()
         saldo=ia.cota(inicio=False)
