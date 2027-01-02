@@ -202,22 +202,18 @@ def animar(p,d,acervo):
     return ET.tostring(svg,encoding='unicode'),usados
 
 
-def montar(t,pasta,plano,r,d,fontes,acervo):
+def conteudo(t,plano,r,d,fontes,acervo):
     p=deepcopy(plano)
     svg,usados=animar(p,d,acervo)
-    (pasta/'pecas.svg').write_text(svg,encoding='utf8')
-    ler_arte(pasta,'pecas.svg')
-    gravar(pasta/'plano.json',p)
     escolhido=d.get('capa',1)
     exigir(type(escolhido)==int and 1<=escolhido<=len(p['cenas']),'Cartão de capa inválido')
     tempos=[c['cartoes'][0]['quadros'] for c in p['cenas']]
     q=sum(tempos[:escolhido-1])+tempos[escolhido-1]//2
-    gravar(pasta/'edicao.json',dict(arquivo='Nico_'+t.id[:12],
-           capa=dict(quadro=q,texto=r['capa'],palavra=1,rosto='curiosidade',alvo='publico')))
+    edicao=dict(arquivo='Nico_'+t.id[:12],
+                capa=dict(quadro=q,texto=r['capa'],palavra=1,rosto='curiosidade',alvo='publico'))
     publicacao=[p['titulo']]
     for rede,tag in [('TikTok','#Curiosidades'),('YouTube Shorts','#Shorts'),('Kwai','#Aprender')]:
         publicacao.append(f"{rede}\n{r['descricao']} #EstudioNico {tag}")
-    (pasta/'Publicacao.txt').write_text('\n\n'.join(publicacao)+'\n',encoding='utf8')
     creditos=['Fontes consultadas. A numeração indica página e trecho na pesquisa privada.']
     creditos.extend(f"{i}. {f['titulo']} · {f['url']}" for i,f in enumerate(fontes,1))
     creditos.extend(f"Cartão {i} · "+', '.join(c['fontes']) for i,c in enumerate(r['cartoes'],1))
@@ -226,7 +222,29 @@ def montar(t,pasta,plano,r,d,fontes,acervo):
                'Montserrat Bold · SIL OFL 1.1 · https://github.com/JulietaUla/Montserrat']
     for k in sorted(usados & acervo.keys()):
         creditos.append(f"{k} · {acervo[k]['origem']} · {acervo[k]['licenca']}")
-    (pasta/'Fontes_e_licencas.txt').write_text('\n'.join(creditos)+'\n',encoding='utf8')
+    return {'pecas.svg':svg,'plano.json':p,'edicao.json':edicao,
+            'Publicacao.txt':'\n\n'.join(publicacao)+'\n',
+            'Fontes_e_licencas.txt':'\n'.join(creditos)+'\n'}
+
+
+def montagem_confere(t,pasta,plano,r,d,fontes,acervo):
+    """Confere também trabalhos antigos, sem confiar no parecer de outra montagem."""
+    from .pacote import ler_json
+    if not (pasta/'plano.json').is_file():return False
+    for nome,esperado in conteudo(t,plano,r,d,fontes,acervo).items():
+        arq=pasta/nome
+        if not arq.is_file() or arq.is_symlink():return False
+        atual=ler_json(arq) if nome.endswith('.json') else arq.read_text('utf8')
+        if atual!=esperado:return False
+    return True
+
+
+def montar(t,pasta,plano,r,d,fontes,acervo):
+    for nome,valor in conteudo(t,plano,r,d,fontes,acervo).items():
+        arq=pasta/nome
+        if nome.endswith('.json'):gravar(arq,valor)
+        else:arq.write_text(valor,encoding='utf8')
+    ler_arte(pasta,'pecas.svg')
 
 
 def imagens(pasta,pranchas,numeros):

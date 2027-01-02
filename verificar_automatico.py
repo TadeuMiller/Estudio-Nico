@@ -249,6 +249,39 @@ class Fluxo(unittest.TestCase):
         consultar(t,self.ia,'revisao',{})
         self.assertEqual(t.estado['chamadas'],14)
 
+    def test_retomada_revisa_a_ultima_arte_sem_nova_criacao(self):
+        from modelo.automatico import criar,salvar
+        from modelo.execucao import Trabalho
+        from modelo.editorial import planejar,biblioteca
+        from modelo.direcao import montar
+        from types import SimpleNamespace
+        for tema,familia in [('Como uma roda gira?','maquinas'),('Por que o coração bate?','corpo_humano')]:
+            with self.subTest(tema=tema):
+                t=Trabalho(RAIZ,self.base,tema)
+                pasta=t.local/'materiais'
+                pasta.mkdir()
+                f,r=amostra()
+                r['familia']=familia
+                d=desenho()
+                antigo=parecer()
+                antigo['cartoes'][0].update(ok=False,problemas=['Desenho antigo'])
+                for k,v in [('pesquisa',f),('roteiro',r),('desenhos',d),('parecer',antigo),('pendente',{})]:
+                    salvar(t,k,v)
+                t.salvar(chamadas=10,correcoes_por_fase={'arte':1,'roteiro':1})
+                plano=planejar(r,f,'',[])[0]
+                (pasta/'roteiro.txt').write_text(''.join(c['texto']+'\n' for c in r['cartoes']))
+                montar(t,pasta,plano,r,d,f,biblioteca(t))
+                antes={p:p.stat().st_mtime_ns for p in pasta.iterdir()}
+                ia=Simulado({'revisao':parecer()})
+                with patch('modelo.automatico.montar',side_effect=AssertionError('não remontar')),\
+                     patch('modelo.automatico.validar',return_value=dict(segundos=66)),\
+                     patch('modelo.automatico.imagens',return_value=[]):
+                    info=criar(Trabalho(RAIZ,self.base,tema),tema,pasta,SimpleNamespace(por_etapas=False),ia)
+                self.assertEqual(info['segundos'],66)
+                self.assertEqual(ia.chamadas,['revisao'])
+                self.assertEqual(Trabalho(RAIZ,self.base,tema).estado['chamadas'],11)
+                self.assertEqual(antes,{p:p.stat().st_mtime_ns for p in pasta.iterdir()})
+
     def test_cota_retomada_e_aprovacao(self):
         self.ia.semana=19
         with self.assertRaises(Interrupcao):self.chamar()

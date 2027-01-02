@@ -8,7 +8,7 @@ from xml.etree.ElementTree import ParseError
 
 from .cota import Interrupcao
 from .criador import Codex
-from .direcao import montar, imagens
+from .direcao import montar, imagens, montagem_confere
 from .editorial import biblioteca, historico, planejar, seguranca
 from .execucao import gravar, resumo, soma, materiais
 from .fontes import Coleta, simples, conferir_fontes, abrir_candidatas, selecionar
@@ -325,11 +325,14 @@ def criar(t,tema,pasta,args,provedor):
     pranchas=t.local/'quadros'
     d=recuperar(t,'desenhos')
     pendente=recuperar(t,'pendente') or {}
+    retomar=bool(d and not pendente)
     while True:
         plano,estilo,info=planejar(r,fontes,aviso,[])
         t.salvar(estilo=estilo)
         roteiro=pasta/'roteiro.txt'
-        roteiro.write_text('\n'.join(c['texto'] for c in r['cartoes'])+'\n',encoding='utf8')
+        texto='\n'.join(c['texto'] for c in r['cartoes'])+'\n'
+        if not roteiro.is_file() or roteiro.read_text('utf8')!=texto:
+            roteiro.write_text(texto,encoding='utf8')
         print(f"Nico · leitura {info['segundos']:g} s · {roteiro}",flush=True)
         if etapas and t.estado.get('texto_ok')!=t.estado['roteiro']:
             if args.aprovar_roteiro:t.salvar(texto_ok=t.estado['roteiro'])
@@ -349,7 +352,11 @@ def criar(t,tema,pasta,args,provedor):
             salvar(t,'pendente',{})
         try:
             with t.etapa('Montagem e conferências',900):
-                montar(t,pasta,plano,r,d,fontes,acervo)
+                if retomar and montagem_confere(t,pasta,plano,r,d,fontes,acervo):
+                    print('Nico · retomando a arte salva para revisão.',flush=True)
+                else:
+                    montar(t,pasta,plano,r,d,fontes,acervo)
+                retomar=False
                 info=validar(pasta,pranchas)
                 anexos=imagens(pasta,pranchas,numeros)
         except (ParseError,*ERROS) as e:
@@ -359,7 +366,8 @@ def criar(t,tema,pasta,args,provedor):
             continue
         assinatura=resumo(materiais(pasta)+t.versao+t.estado['pesquisa']+t.estado['desenhos'])
         if t.estado.get('revisado')!=assinatura:
-            revisao=dict(contexto,roteiro=r,ordem=numeros,direcao=d['cartoes'],capa=d.get('capa',1))
+            revisao=dict(contexto,roteiro=r,ordem=numeros,direcao=d['cartoes'],
+                         capa=d.get('capa',1),versao_montagem=assinatura)
             while True:
                 parecer=dados_seguros(t,consultar(t,ia,'revisao',revisao,anexos))
                 try:falhas=avaliar(parecer,numeros)

@@ -133,4 +133,8 @@ Regressão em cópia isolada, sem rede ou credenciais e com HOME temporário. Pa
 
 O limite é cumulativo. Antes de contar a correção ou chamar o provedor, o motor exige espaço para a fase e o caminho mínimo até o parecer. A arte precisa de duas chamadas livres e o texto de três. Quatro testes simulados passaram, inclusive nos limites exatos.
 
-A seguir, retomar diretamente a montagem íntegra que ainda precisa de parecer.
+## Retoma a revisão da arte salva sem reescrever os materiais
+
+A conferência compara os materiais em disco com a composição esperada e vincula o parecer à versão da montagem. Três testes passaram, incluindo retomada no limite antigo em duas famílias. Em cópia isolada, um estado real com 10 chamadas chegou diretamente à revisão simulada com 25 anexos e encerrou em 11, sem alterar os materiais.
+
+A seguir, separar um rascunho marcado quando a revisão apontar problemas sem espaço para consertar.
