@@ -834,5 +834,73 @@ class PertinenciaDaPagina(unittest.TestCase):
 
 
 
+    def test_duzia_de_frases_populares_nao_esconde_o_mecanismo(self):
+        from modelo.fontes import abrir_candidatas,selecionar
+        genericas=[f'A bicicleta do catálogo de passeio está em exposição na sala {i}.' for i in range(14)]
+        causa='Quando a pessoa pedala, a coroa da bicicleta gira.'
+        efeito='A corrente transmite esse giro à roda traseira.'
+        texto=' '.join(genericas+[causa,efeito])
+        pistas=[dict(url=f'https://{k}.org/',titulo='Transporte',termos='bicicleta catálogo passeio')
+                for k in ('museu','faculdade')]
+        tema='Como funciona uma bicicleta?'
+        paginas,amostra=abrir_candidatas(dict(candidatas=pistas),lambda _:texto,tema=tema)
+        for p in amostra:
+            self.assertLessEqual(len(p['trechos']),12)
+            self.assertTrue(all(t in texto and len(t)<=400 for t in p['trechos']))
+            self.assertIn(causa+' '+efeito,p['trechos'][0])
+        escolha=dict(escolhas=[dict(pagina=i,trechos=[1]) for i in (1,2)])
+        self.assertEqual(len(selecionar(escolha,paginas,amostra,tema=tema)),2)
+
+    def test_amostra_do_simulador_conserva_contexto_e_exclui_ruido(self):
+        from modelo.fontes import abrir_candidatas,selecionar
+        pistas=[dict(url=f'https://{k}.org/',titulo='Física',termos='relatório empresa')
+                for k in ('museu','faculdade')]
+        pagina=' '.join((self.principio,self.causa,self.intrusa))
+        paginas,amostra=abrir_candidatas(dict(candidatas=pistas),lambda _:pagina,tema=self.tema)
+        for item in amostra:
+            self.assertIn(self.principio+' '+self.causa,item['trechos'])
+            self.assertNotIn(self.intrusa,' '.join(item['trechos']))
+        escolha=dict(escolhas=[dict(pagina=i,trechos=[1]) for i in (1,2)])
+        for f in selecionar(escolha,paginas,amostra,tema=self.tema):
+            self.assertIn(self.principio,f['trechos'][0])
+
+    def test_sequencia_causal_e_longa_sem_inventar_texto(self):
+        from modelo.fontes import abrir_candidatas
+        inicio='Quando a panela esquenta, parte da água passa para o ar.'
+        meio='Esse vapor de água encontra uma tampa fria.'
+        fim='Por isso, aparecem gotas na tampa da panela.'
+        fisica=' '.join((inicio,meio,fim))
+        texto=fisica+' '+('A panela recebe uma etiqueta. '*20)
+        pistas=[dict(url=f'https://{k}.org/',titulo='Cozinha',termos='etiqueta')
+                for k in ('museu','faculdade')]
+        _,amostra=abrir_candidatas(dict(candidatas=pistas),lambda _:texto,tema='Por que aparecem gotas na panela?')
+        self.assertIn(fisica,amostra[0]['trechos'])
+        self.assertTrue(all(t in texto and len(t)<=400 for t in amostra[0]['trechos']))
+
+    def test_pista_sem_pertinencia_nao_vira_fonte(self):
+        from modelo.fontes import abrir_candidatas
+        pistas=[dict(url=f'https://{k}.org/',titulo=self.tema,termos='luz forma sombra')
+                for k in ('museu','faculdade')]
+        for texto in [self.intrusa,self.principio,'Esta sombreira foi apresentada em uma exposição.']:
+            with self.subTest(texto=texto),self.assertRaisesRegex(ValueError,'instituições'):
+                abrir_candidatas(dict(candidatas=pistas),lambda _:texto,tema=self.tema)
+
+
+    def test_duas_etapas_antes_do_resultado(self):
+        from modelo.fontes import abrir_candidatas
+        fim='Por isso, surge uma sombra atrás dele.'
+        mecanismo='Um objeto opaco bloqueia a passagem da luz.'
+        texto=' '.join((self.principio,mecanismo,fim))
+        pistas=[dict(url=f'https://{k}.org/',titulo='Óptica') for k in ('museu','faculdade')]
+        _,amostra=abrir_candidatas(dict(candidatas=pistas),lambda _:texto,tema=self.tema)
+        self.assertEqual(texto,amostra[0]['trechos'][0])
+
+    def test_citacao_trocada_nao_e_literal(self):
+        from modelo.fontes import conferir_fontes
+        for modificado in [self.causa.replace('opaco','transparente'),self.causa.replace('quando','QUANDO')]:
+            with self.assertRaisesRegex(ValueError,'literal'):
+                conferir_fontes(self.fontes(modificado),lambda _:self.causa,tema=self.tema)
+
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

@@ -115,4 +115,8 @@ Em cópia temporária, sem rede, chaves ou geração criativa real, passaram 48 
 
 Reprodução com páginas locais antes da correção. O filtro confundia verbos de abertura com o assunto. A nova conferência distingue essas formas, considera a vizinhança imediata ligada ao assunto e exige o texto original, admitindo apenas variações de espaço. Os 20 testes direcionados passaram. O teste de seleção com 14 frases de catálogo também reproduziu a perda da explicação e será incluído no bloco seguinte.
 
-A seguir, priorizar blocos literais de causa e efeito. Ainda faltam a verificação do auxiliar do CLI, o diagnóstico privado e a regressão completa.
+## Prioriza blocos que explicam a causa e o resultado
+
+A seleção local agrupa até três frases vizinhas ligadas ao assunto. Pistas de vocabulário só desempataram após os sinais de causa e a extensão do contexto. As amostras continuam com até 12 blocos de 400 caracteres por página. Os 26 testes direcionados passaram em 1,148 s. Incluem o caso de 14 frases de catálogo, uma cadeia com o assunto no final, páginas com títulos enganosos, citações alteradas e verificação de instituições.
+
+A seguir, conferir o auxiliar do CLI antes da cota, documentar a instalação, guardar o diagnóstico privado e rodar todas as suítes.

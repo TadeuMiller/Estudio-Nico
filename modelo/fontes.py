@@ -138,7 +138,7 @@ def independentes(chaves):
 COMUNS=set('os as suas seus se meu nos mais menos tem usa usam faz faze fazem existe existem produz produzem fica ficam a o as os de do da dos das para que por como um uma uns umas e em na no nas nos ao aos se com sem ou qual quais quando onde porque sera sao faz fazem funciona funcionam acontece podemos consegue conseguem tanto tao'.split())
 
 # Verbos que introduzem o assunto da pergunta. Não descartá-los no meio de um nome.
-ABERTURA=set('forma formam formar formado formada formados formadas surge surgem vem vai vao '
+ABERTURA=set('forma formam formar formado formada formados formadas surge surgem aparece aparecem vem vai vao '
              'volta voltam serve servem acontece acontecem ocorre ocorrem pode podem faz fazer '
              'feito feita feitos feitas significa tipo maneira'.split())
 
@@ -211,7 +211,13 @@ def relacionadas(a,b,*,seguinte):
     """Só expande uma frase para a vizinha com vocabulário comum ou retomada explícita."""
     def palavras(t):
         return {singular(p) for p in t.split() if len(p)>=3 and p not in FUNCIONAIS and p.isalpha()}
-    return bool(palavras(a) & palavras(b) or (seguinte and LIGACAO.search(b)))
+    return bool(palavras(a) & palavras(b) or (seguinte and LIGACAO.search(b))
+                or re.match(r'(por isso|como resultado|portanto|therefore|as a result|por eso)\b',b))
+
+
+CAUSA=re.compile(r'\b(?:quando|porque|pois|por isso|por causa|devido|assim|portanto|entao|resulta|'
+                 r'faz com que|permite|impede|provoca|causa|gera|como resultado|consequencia|'
+                 r'when|because|causes|therefore|as a result|so that|cuando|por eso|por lo tanto)\b')
 
 
 class Contexto:
@@ -221,13 +227,49 @@ class Contexto:
         self.texto=' '.join(pagina.split())
         self.frases=re.split(r'(?<=[.?!])\s+',self.texto)
         self.centrais={i for i,f in enumerate(self.frases) if pertinente(tema,f,pares)}
-        self.vizinhas={}
+
+    def ligada(self,i,j):
+        if not 0<=j<len(self.frases):return False
+        a,b=self.frases[min(i,j):max(i,j)+1]
+        if len(a)+len(b)+1>400:return False
+        # Uma lista de itens sobre o mesmo assunto não é uma sequência causal.
+        if j in self.centrais and not LIGACAO.search(simples(b)):return False
+        return relacionadas(simples(a),simples(b),seguinte=j>i)
+
+    def alcance(self,i,passo):
+        if not self.ligada(i,i+passo):return 0
+        return 2 if self.ligada(i+passo,i+2*passo) else 1
+
+    def blocos(self):
+        """Até três frases contíguas. Cada salto exige um vínculo entre as duas vizinhas."""
         for i in sorted(self.centrais):
-            for j in (i-1,i+1):
-                if j<0 or j>=len(self.frases) or j in self.centrais:continue
-                a,b=self.frases[min(i,j):max(i,j)+1]
-                if len(a)+1+len(b)<=400 and relacionadas(simples(a),simples(b),seguinte=j>i):
-                    self.vizinhas.setdefault(i,[]).append(j)
+            frase=self.frases[i]
+            if len(frase)>400:
+                inicio=frase[:400].rsplit(' ',1)[0]
+                if pertinente(self.tema,inicio,self.pares):yield inicio,1
+                continue
+            yield frase,1
+            antes,depois=self.alcance(i,-1),self.alcance(i,1)
+            for a,b in [(1,0),(0,1),(1,1),(2,0),(0,2)]:
+                if a>antes or b>depois:continue
+                trecho=' '.join(self.frases[i-a:i+b+1])
+                if len(trecho)<=400:yield trecho,1+a+b
+
+    def amostra(self,palavras):
+        candidatos={}
+        for trecho,n in self.blocos():
+            if len(trecho)<28 or trecho in candidatos:continue
+            normal=simples(trecho)
+            if len(normal)<24:continue
+            # O vocabulário sugerido desempata. Nunca torna uma página pertinente.
+            peso=(min(2,len(set(CAUSA.findall(normal)))),n,len(palavras.intersection(normal.split())))
+            candidatos[trecho]=peso
+        escolhidos=[]
+        for trecho in sorted(candidatos,key=candidatos.get,reverse=True):
+            if any(trecho in outro for outro in escolhidos):continue
+            escolhidos.append(trecho)
+            if len(escolhidos)==12:break
+        return escolhidos
 
     def filtrar(self,trechos):
         # Permite diferenças de espaço, mas preserva acentos, palavras e pontuação.
@@ -238,7 +280,8 @@ class Contexto:
             if len(simples(t))>=24 and re.search(r'(?<!\w)'+re.escape(t)+r'(?!\w)',self.texto):
                 literais.append(t)
         exigir(literais,'Nenhum trecho literal encontrado na página.')
-        apoio={self.frases[j] for indices in self.vizinhas.values() for j in indices}
+        apoio={self.frases[j] for i in self.centrais for j in (i-1,i+1)
+               if j not in self.centrais and self.ligada(i,j)}
         relevantes=[t for t in literais if self.centrais and
                     (pertinente(self.tema,t,self.pares) or t in apoio)]
         exigir(relevantes,'Nenhum trecho pertinente ao tema.')
@@ -355,7 +398,7 @@ def abrir_candidatas(pistas,leitor=abrir,*,tema='',coleta=None):
             banco.status[origem]='inacessivel'
             titulo=item['titulo']
             exigir(isinstance(titulo,str) and 2<=len(titulo)<=180,'Falta o título.')
-            palavras=simples(item.get('termos','')).split()[:10]
+            palavras=set(simples(item.get('termos','')).split()[:10])
             pagina=leitor(url)
             url=getattr(pagina,'url',url)
             if url in banco.paginas:
@@ -366,26 +409,17 @@ def abrir_candidatas(pistas,leitor=abrir,*,tema='',coleta=None):
             if item.get('equivalencias') and not pares:
                 banco.status[origem]='fora do tema'
                 continue
+            contexto=Contexto(tema,pagina,pares)
+            if not contexto.centrais:
+                banco.status[origem]='fora do tema'
+                continue
             if 'trechos' in item:
                 literais=item['trechos']
                 exigir(isinstance(literais,list) and 1<=len(literais)<=6,'Citações inválidas.')
-                bruto=' '+simples(pagina)+' '
-                blocos=[t for t in literais if isinstance(t,str) and 28<=len(t)<=420
-                        and ' '+simples(t)+' ' in bruto]
+                amostra=contexto.filtrar(literais)
             else:
-                blocos=[' '.join(t.split()) for t in re.split(r'(?<=[.?!])\s+',pagina)]
-            trechos=[]
-            for trecho in blocos:
-                if len(trecho)>400 and 'trechos' not in item:
-                    trecho=trecho[:400].rsplit(' ',1)[0]
-                if len(trecho)<28 or len(simples(trecho))<24:continue
-                banco.status[origem]='fora do tema'
-                if not pertinente(tema,trecho,pares):continue
-                normal=simples(trecho)
-                peso=sum(1 for termo in palavras if termo in normal)
-                trechos.append((peso,trecho))
-            if not trechos:continue
-            amostra=list(dict.fromkeys(t for _,t in sorted(trechos,key=lambda p:-p[0])))[:12]
+                amostra=contexto.amostra(palavras)
+            if not amostra:continue
             banco.guardar(origem,url,item,pagina,amostra)
         except (KeyError,ValueError,TypeError,AttributeError,OSError):continue
     return banco.conjunto()
