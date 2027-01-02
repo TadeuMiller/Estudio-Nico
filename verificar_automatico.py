@@ -142,6 +142,20 @@ class Editorial(unittest.TestCase):
         self.assertIn('adulto',seguranca('experiência da água'))
         self.assertIn('Sol',seguranca('observar o sol'))
 
+    def test_frase_continua_e_termina_sem_perder_palavras(self):
+        from modelo.editorial import planejar
+        for familia,partes in [('corpo_humano',('Se o peito se enche','de ar, o que muda?')),
+                               ('maquinas',('Se a roda girar,','a barra vai subir?'))]:
+            f,r=amostra()
+            r['familia']=familia
+            for cartao,frase in zip(r['cartoes'][-2:],partes):cartao['texto']=frase
+            plano=planejar(r,f,'',[])[0]
+            self.assertEqual([c['texto'] for c in plano['cenas'][-2:]],list(partes))
+            for final in ('Se a roda gira','Imagine o que...','O ar vai para.','E se o ar?','E a roda,'):
+                with self.subTest(final=final),self.assertRaisesRegex(ValueError,'Cartão 22'):
+                    r['cartoes'][-1]['texto']=final
+                    planejar(r,f,'',[])
+
     def test_fontes_por_cartao(self):
         from modelo.editorial import planejar
         f,r=amostra()

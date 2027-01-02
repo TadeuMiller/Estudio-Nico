@@ -141,4 +141,8 @@ A conferência compara os materiais em disco com a composição esperada e vincu
 
 O motor guarda a última montagem recusada e tecnicamente válida. Se os reparos não couberem, exporta apenas o MP4 marcado em todos os quadros e uma lista de problemas. Não registra edição nem permite aprovar o rascunho. Quatro testes direcionados passaram, inclusive a conferência da marca nos quadros inicial e final. O teste longo do MP4 sintético entra na regressão final.
 
-A seguir, permitir frases entre cartões com um encerramento completo.
+## Dá espaço para concluir uma frase em dois cartões
+
+O roteiro e o revisor devem ler cartões em sequência. Uma correção no encerramento pode redistribuir o texto entre os dois cartões finais. A verificação local barra falta de pontuação e sinais comuns de truncamento. O sentido da frase ainda depende da revisão. Seis testes passaram, com exemplos de respiração e mecânica.
+
+A seguir, ampliar e enquadrar o desenho sem alterar o conteúdo salvo.

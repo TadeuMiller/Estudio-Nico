@@ -52,6 +52,9 @@ o sujeito e demais termos centrais. Não use associações genéricas. Recuse se
 {"escolhas":[{"pagina":1,"trechos":[1,3]},{"pagina":2,"trechos":[2]}]}.
 Se faltar evidência, retorne {"escolhas":[],"lacunas":["elos causais ainda sem suporte"]}."""
 ROTEIRO="""Escreva 24 cartões de 15 a 27 caracteres cada, palavras curtas, sem barras verticais.
+Uma frase pode continuar no cartão seguinte. Divida entre palavras completas, sem cortar
+artigos, verbos ou conectivos para caber. Reserve os dois últimos cartões se necessário
+para uma pergunta ou convite completo, com sentido, verbo e pontuação final.
 Abra com uma pergunta curiosa. Uma história concreta de causa e consequência, mesmo objeto,
 ação visível, resposta à pergunta, convite final a imaginar ou prever, sem redes ou comentários.
 Não repita episódio anterior. Só fatos sustentados pelos trechos a seguir. Numere fonte e
@@ -93,7 +96,10 @@ com a fala e as evidências. Em uma dissolução, o primeiro quadro pode mostrar
 Verifique continuidade, trajetória, vínculos entre peças e o resultado da ação. Verifique
 causa e efeito, precisão e vínculo científico de cada afirmação, presença do objeto e ação
 compatível, legibilidade, cortes, sobreposições, contraste, pertinência, segurança infantil,
-variedade, resposta e convite final. Reprove se houver dúvida, se faltar imagem ou a ação não
+variedade, resposta e convite final. Leia cartões consecutivos como uma fala contínua.
+Aceite a frase que segue no cartão seguinte. Recuse no tipo texto finais truncados ou
+sem uma pergunta ou convite completo, ainda que tenham pontuação.
+Reprove se houver dúvida, se faltar imagem ou a ação não
 for sustentada pelo plano. Sem fingir que viu vídeo. Retorne exatamente um registro por imagem
 mais a capa. Use tipo 'texto' se o texto ou uma fonte estiver errado e 'arte' nos demais casos.
 {"cartoes":[{"id":1,"ok":true,"tipo":"arte","problemas":[]}],"capa":{"ok":true,"problemas":[]}}.
@@ -195,6 +201,14 @@ def corrigir(t,fase,erro,candidato):
                 erros=str(erro)[:2800],anterior=candidato)
 
 
+def incluir_fim(ids,roteiro):
+    cartoes=roteiro.get('cartoes')
+    if isinstance(cartoes,list) and len(cartoes)>1 and str(len(cartoes)) in ids:
+        anterior=str(len(cartoes)-1)
+        if anterior not in ids:ids.append(anterior)
+    return ids
+
+
 def etapa_inicial(t,ia,fase,dados,validar_resposta,*,coleta=None):
     pronto=recuperar(t,fase)
     if pronto is not None:
@@ -268,7 +282,7 @@ def etapa_inicial(t,ia,fase,dados,validar_resposta,*,coleta=None):
                 salvar(t,'proxima_pesquisa',dict(pedido=pedido,
                        reabrir=list(coleta.pistas.values())[-6:]))
             if fase=='roteiro':
-                pedido['ids']=re.findall(r'Cartão (\d+)',str(e))
+                pedido['ids']=incluir_fim(re.findall(r'Cartão (\d+)',str(e)),r)
             continue
         salvar(t,fase,valido)
         return valido
@@ -395,6 +409,7 @@ def criar(t,tema,pasta,args,provedor):
                 preservar_recusa(t,pasta,falhas)
                 textos=[k for k,v in falhas.items() if v['tipo']=='texto' and k!='capa']
                 if textos:
+                    incluir_fim(textos,r)
                     pedido=dict(contexto,**corrigir(t,'roteiro',falhas,r),ids=textos)
                     resposta=consultar(t,ia,'roteiro',pedido)
                     if isinstance(resposta,dict):
@@ -418,7 +433,7 @@ def criar(t,tema,pasta,args,provedor):
                     t.salvar(texto_ok=None)
                     args.aprovar_roteiro=False
                     pendente=dict(ajuste='Adapte só os cartões indicados ao texto corrigido.',
-                                   erros=falhas,anterior=d,ids=list(falhas))
+                                   erros=falhas,anterior=d,ids=list(dict.fromkeys([*falhas,*textos])))
                 else:
                     pendente=dict(corrigir(t,'arte',falhas,d),ids=list(falhas))
                 pendente['ajuste']+=' Retorne apenas cartões em ids e peças novas. Não mude peças dos demais.'

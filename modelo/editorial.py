@@ -114,6 +114,17 @@ def destaque(txt,sugestao):
     return ' '.join(dict.fromkeys(escolha[:2])) or max(uteis,key=len,default='')
 
 
+def conferir_final(texto):
+    """Checagem sintática mínima. A revisão também avalia o sentido da frase inteira."""
+    fim=texto.rstrip('”"’»)')
+    exigir(re.search(r'[^.?!…][.?!]+$',fim) and '...' not in fim[-5:] and '…' not in fim[-3:],
+           'Termine o episódio com uma frase completa. Use o cartão anterior se precisar.')
+    trecho=re.split(r'[.?!]',fim.rstrip('.!?'))[-1].strip().casefold()
+    exigir(trecho and not re.search(r'\b(?:de|da|do|dos|das|na|no|nos|nas|ao|aos|uma|um|com|para|e|mas|ou|se)$',trecho)
+           and not re.search(r'(?:^| e )se (?:o|a|os|as|um|uma) \w+$',trecho),
+           'Frase final incompleta. Preserve as palavras necessárias nos dois últimos cartões.')
+
+
 def planejar(r,fontes,aviso,passado):
     lista=r['cartoes']
     exigir(isinstance(lista,list) and 22<=len(lista)<=30,'Use de 22 a 30 cartões.')
@@ -137,6 +148,7 @@ def planejar(r,fontes,aviso,passado):
             exigir(isinstance(refs,list) and refs and set(refs)<=ids,'Referência ausente ou inválida')
             compor(txt)
             fim=i==len(lista)
+            if fim:conferir_final(' '.join(cena['texto'] for cena in p['cenas'])+' '+txt)
             rosto='convite' if fim else 'curiosidade' if '?' in txt else 'surpresa' if '!' in txt else (
                     'atencao','descoberta','explicacao','alegre')[i%4]
             cartao=dict(texto=txt,quadros=max(90,len(txt)*3+3),destaque=destaque(txt,c.get('destaque')),rosto=rosto,
