@@ -130,7 +130,7 @@ def amostra():
     roteiro=dict(titulo='A bola',capa='A bola rola?',familia='cotidiano',descricao='Veja a bola!',
                  estrutura='duas idas',cenario='quadra',
                  cartoes=[dict(texto=s,fontes=['1.1','2.1']) for s in
-                          ['Para onde vai a bola?']+[f'A bola rola {i} vezes.' for i in range(1,21)]+['Imagine o caminho!']])
+                          ['Para onde vai a bola?']+[f'A bola rola {i} vezes.' for i in range(1,21)]+['Onde ela vai parar?']])
     return fontes,roteiro
 
 
@@ -155,6 +155,48 @@ class Editorial(unittest.TestCase):
                 with self.subTest(final=final),self.assertRaisesRegex(ValueError,'Cartão 22'):
                     r['cartoes'][-1]['texto']=final
                     planejar(r,f,'',[])
+
+    def test_pergunta_completa_sem_entregar_a_resposta(self):
+        from modelo.editorial import planejar
+        from modelo.direcao import montar
+        from modelo.plano import Leitor
+        from modelo.execucao import Trabalho,gravar
+        from modelo.pacote import ler_json
+        from tempfile import TemporaryDirectory
+        f,r=amostra()
+        for final in ['E a bola?', 'Ela cai.', 'Veja a bola!', 'Se ela cair?', 'Para onde?']:
+            r['cartoes'][-1]['texto']=final
+            with self.subTest(final=final),self.assertRaisesRegex(ValueError,'Cartão 22'):
+                planejar(r,f,'',[])
+        from modelo.previa import conferir_pergunta
+        for familia,partes in [('maquinas',['Se a roda girar,','onde a marca vai parar?']),
+                                ('natureza',['Se vier o vento,','para onde vai','a semente?'])]:
+            with self.subTest(familia=familia),TemporaryDirectory() as tmp:
+                pasta=Path(tmp)
+                t=Trabalho(RAIZ,pasta,'Teste '+familia)
+                f,r=amostra()
+                r['familia']=familia
+                inicio=23-len(partes)
+                d=desenho()
+                for c in d['cartoes'].values():c['lupa']=False
+                for i,txt in enumerate(partes,inicio):
+                    r['cartoes'][i-1]['texto']=txt
+                    d['cartoes'][str(i)].update(lupa=False,transicao=.2,som='gota',
+                        camadas=[['bola',300+i,430,390,460,1,1.1,0,60]])
+                if familia=='natureza':
+                    d['cartoes'][str(inicio)].update(trilhas={'subir':dict(chaves=[[0,410],[1,330]])},
+                        camadas=[dict(arte='bola',x=350,y='subir')])
+                p=planejar(r,f,'',[])[0]
+                montar(t,pasta,p,r,d,f,{})
+                arq=pasta/'plano.json'
+                plano=ler_json(arq)
+                leitor=Leitor(arq)
+                self.assertEqual(conferir_pergunta(leitor,plano),90*len(partes))
+                self.assertFalse(plano['sons'])
+                plano['grupos'][-2]['camadas'][0]['giro']=40
+                gravar(arq,plano)
+                with self.assertRaisesRegex(ValueError,'pergunta final'):
+                    conferir_pergunta(Leitor(arq),plano)
 
     def test_fontes_por_cartao(self):
         from modelo.editorial import planejar
@@ -340,7 +382,7 @@ class Fluxo(unittest.TestCase):
                     peca="<path d='M0 80 L-72 0 C-128 -88 -25 -110 0 -52 C25 -110 128 -88 72 0Z' fill='#C23856'/>"
                     acao='O músculo se contrai'
                     camada=['figura',380,425,380,425,2.4,1.9,0,0]
-                    fim='Imite o ritmo da batida!'
+                    fim='Como ele bate agora?'
                 frases=[tema]+linhas*5+[fim]
                 r.update(titulo=tema,capa=nome,descricao=acao,cenario=nome,familia=familia)
                 for item in f:item['trechos']=[' '.join(linhas)]

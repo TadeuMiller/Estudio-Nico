@@ -9,7 +9,7 @@ from xml.etree.ElementTree import ParseError
 from .cota import Interrupcao
 from .criador import Codex
 from .direcao import montar, imagens, montagem_confere
-from .editorial import biblioteca, historico, planejar, seguranca
+from .editorial import biblioteca, historico, planejar, seguranca, inicio_pergunta
 from .execucao import gravar, resumo, soma, materiais
 from .fontes import Coleta, simples, conferir_fontes, abrir_candidatas, selecionar
 from .leitura import exigir
@@ -53,10 +53,11 @@ o sujeito e demais termos centrais. Não use associações genéricas. Recuse se
 Se faltar evidência, retorne {"escolhas":[],"lacunas":["elos causais ainda sem suporte"]}."""
 ROTEIRO="""Escreva 24 cartões de 15 a 27 caracteres cada, palavras curtas, sem barras verticais.
 Uma frase pode continuar no cartão seguinte. Divida entre palavras completas, sem cortar
-artigos, verbos ou conectivos para caber. Reserve os dois últimos cartões se necessário
-para uma pergunta ou convite completo, com sentido, verbo e pontuação final.
-Abra com uma pergunta curiosa. Uma história concreta de causa e consequência, mesmo objeto,
-ação visível, resposta à pergunta, convite final a imaginar ou prever, sem redes ou comentários.
+artigos, verbos ou conectivos para caber. Abra com uma pergunta curiosa. Conte uma história
+concreta de causa e consequência, com o mesmo objeto. Responda à pergunta principal.
+Termine com uma nova pergunta completa de previsão, com verbo e ponto de interrogação,
+sem dar nem animar a resposta. Comece em cartão próprio. Use quantos cartões precisar.
+Se houver condição inicial, separe-a da pergunta com vírgula. Sem redes ou comentários.
 Não repita episódio anterior. Só fatos sustentados pelos trechos a seguir. Numere fonte e
 trecho a partir de 1. Vincule TODO cartão aos trechos corretos (até perguntas por contexto).
 Inclua literalmente o aviso fornecido, se houver. Entregue
@@ -77,7 +78,9 @@ Tempo local de 0 a 1, curva suave, linear ou degrau. x,y,escala,giro,alfa aceita
 canal ou [canal,fator,soma]. Transição é fração de entrada de 0 a 0.25. Uma camada pode incluir
 "percurso":{"pontos":[[0,0],[50,90,140,80]],"passo":60,"fase":"giro","orientar":true}.
 Pontos são pares para linhas, quartetos para quadráticas ou sextetos para cúbicas.
-Ao menos uma ação útil em movimento por cartão. Não desloque tudo sem motivo.
+Mostre uma ação útil por cartão, exceto na pergunta final. Nela, repita a mesma pose
+inicial estática em todos os cartões. Sem transição, efeitos, pistas ou animação da resposta.
+A criança precisa prever o resultado. Não desloque tudo sem motivo.
 Preserve a composição e suas peças nas correções. A camada projecao só calcula luz e
 sombra. Inclua as peças SVG ligadas por ancora. Somente a projeção define o movimento
 das posições. As coordenadas x,y da peça são deslocamentos fixos locais para alinhar o desenho.
@@ -118,7 +121,9 @@ causa e efeito, precisão e vínculo científico de cada afirmação, presença 
 compatível, legibilidade, cortes, sobreposições, contraste, pertinência, segurança infantil,
 variedade, resposta e convite final. Leia cartões consecutivos como uma fala contínua.
 Aceite a frase que segue no cartão seguinte. Recuse no tipo texto finais truncados ou
-sem uma pergunta ou convite completo, ainda que tenham pontuação.
+sem uma pergunta completa com verbo e sentido próprio, ainda que tenham pontuação.
+Na pergunta final aceite o desenho parado. Recuse se qualquer painel já mostrar a
+resposta ou se o desenho mudar entre os cartões da pergunta. Nico e balão podem se mover.
 Reprove se houver dúvida, se faltar imagem ou a ação não
 for sustentada pelo plano. Sem fingir que viu vídeo. Retorne exatamente um registro por imagem
 mais a capa. Use tipo 'texto' se o texto ou uma fonte estiver errado e 'arte' nos demais casos.
@@ -224,8 +229,9 @@ def corrigir(t,fase,erro,candidato):
 def incluir_fim(ids,roteiro):
     cartoes=roteiro.get('cartoes')
     if isinstance(cartoes,list) and len(cartoes)>1 and str(len(cartoes)) in ids:
-        anterior=str(len(cartoes)-1)
-        if anterior not in ids:ids.append(anterior)
+        primeiro=min(inicio_pergunta(cartoes),len(cartoes)-1)
+        for i in range(len(cartoes)-1,primeiro-1,-1):
+            if str(i) not in ids:ids.append(str(i))
     return ids
 
 

@@ -10,6 +10,32 @@ from .producao import imagem
 ERROS=(ValueError,KeyError,TypeError,IndexError,AttributeError,OSError,ArithmeticError)
 
 
+def conferir_pergunta(leitor,plano):
+    """Compara a arte ativa e a câmera em todos os quadros, sem o Nico e o balão."""
+    from .editorial import inicio_pergunta,conferir_final
+    from .movimento import valor
+    from .leitura import exigir
+    cenas=plano['cenas']
+    conferir_final(' '.join(c['texto'] for c in cenas))
+    inicio=leitor.plano.marcos[inicio_pergunta(cenas)-1]
+    pose=None
+    try:
+        for n in range(inicio,leitor.plano.total):
+            estado=leitor.estado(n)
+            ativos=[g for g in leitor.grupos[leitor.vista] if valor(g.get('alfa',1),estado)>0]
+            exigir(len(ativos)==1 and valor(ativos[0].get('alfa',1),estado)==1,
+                   f'Transição durante a pergunta final no quadro {n}')
+            grupo=ativos[0]
+            palco.parts.clear()
+            for item in leitor.grupos[grupo['grupo']]:leitor._camada(item,estado)
+            atual=(grupo['x'],grupo['y'],grupo['escala'],''.join(palco.parts))
+            if pose is None:pose=atual
+            exigir(pose==atual,f'Desenho mudou durante a pergunta final no quadro {n}')
+    finally:
+        palco.parts.clear()
+    return leitor.plano.total-inicio
+
+
 def validar(pasta,pranchas=None):
     erros=[]
     def tentar(nome,fn,*args):
@@ -37,6 +63,10 @@ def validar(pasta,pranchas=None):
         resumo=tentar('Leitura',conferir,p)
         tentar('Capa',preparar_capa,leitor,config['capa'])
         tentar('Área segura',limites,p)
+        # Uma prancha parcial pode terminar no meio da explicação.
+        from .editorial import MIN_CARTOES
+        if plano.get('enquadrar') and len(plano['cenas'])>=MIN_CARTOES:
+            tentar('Encerramento',conferir_pergunta,leitor,plano)
         for n in range(p.total):
             try:
                 inst=p.instante(n)

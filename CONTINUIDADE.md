@@ -169,4 +169,8 @@ A direção automática exige vínculos de fonte, objeto e tela e preserva as pe
 
 Regressão em cópia temporária sem rede. Passaram os 125 testes, sendo 76 do automático, 21 do modelo, 18 do leitor, 8 oficiais e 2 de exportação simulada. A conferência adicional da chuva validou 32 cartões e 89 segundos.
 
-A seguir, aguardar o usuário assistir e decidir se autoriza revisão adicional. Não reiniciar contadores nem enviar os arquivos privados ao GitHub.
+## Deixa a pergunta final completa e segura o desenho sem revelar a resposta
+
+A direção mantém a pose inicial da pergunta por quantos cartões a frase ocupar. A conferência compara a câmera e o desenho em cada quadro. Os testes com máquinas e natureza recusaram frases truncadas e alterações de pose. Passaram 22 testes locais de roteiro, direção, projeção e movimentos, com o simulador sem rede.
+
+A seguir, registrar cada rascunho em uma pasta privada e permitir aprovação humana explícita sem outra consulta.

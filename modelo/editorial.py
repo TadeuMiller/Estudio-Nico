@@ -11,6 +11,9 @@ from .redes import compor
 from .tempo import FPS
 
 
+MIN_CARTOES=22
+
+
 def seguranca(tema):
     s=simples(tema)
     # Desambigue apenas a ocorrência inocente, sem liberar o resto da frase.
@@ -114,20 +117,35 @@ def destaque(txt,sugestao):
     return ' '.join(dict.fromkeys(escolha[:2])) or max(uteis,key=len,default='')
 
 
+def inicio_pergunta(cartoes):
+    """Primeiro cartão da última frase, contando a partir de 1."""
+    i=len(cartoes)
+    while i>1:
+        anterior=cartoes[i-2]
+        if not isinstance(anterior,dict) or not isinstance(anterior.get('texto'),str):break
+        if re.search(r'[.?!][”"’»)]*\s*$',anterior['texto']):break
+        i-=1
+        if re.search(r'[.?!]',anterior['texto']):break
+    return i
+
+
 def conferir_final(texto):
-    """Checagem sintática mínima. A revisão também avalia o sentido da frase inteira."""
-    fim=texto.rstrip('”"’»)')
-    exigir(re.search(r'[^.?!…][.?!]+$',fim) and '...' not in fim[-5:] and '…' not in fim[-3:],
-           'Termine o episódio com uma frase completa. Use o cartão anterior se precisar.')
-    trecho=re.split(r'[.?!]',fim.rstrip('.!?'))[-1].strip().casefold()
-    exigir(trecho and not re.search(r'\b(?:de|da|do|dos|das|na|no|nos|nas|ao|aos|uma|um|com|para|e|mas|ou|se)$',trecho)
+    """Filtra truncamentos frequentes. O sentido e o verbo também passam pela revisão."""
+    fim=texto.strip().rstrip('”"’»)')
+    exigir(re.search(r'\w\?$',fim),'Termine com uma pergunta completa, com verbo e ponto de interrogação.')
+    trecho=re.split(r'[.?!]',fim[:-1])[-1].strip().casefold()
+    condicional=re.match(r'^(?:e )?se\b',trecho)
+    pergunta=trecho.partition(',')[2].strip() if condicional else trecho
+    exigir(len(pergunta.split())>=2 and
+           not re.search(r'\b(?:de|da|do|dos|das|na|no|nos|nas|ao|aos|uma|um|com|para|e|mas|ou|se|a|o|as|os)$',pergunta)
+           and not re.fullmatch(r'(?:e )?(?:para onde|por que|o que|(?:a|o|as|os|uma?|um|se) \w+)',pergunta)
            and not re.search(r'(?:^| e )se (?:o|a|os|as|um|uma) \w+$',trecho),
-           'Frase final incompleta. Preserve as palavras necessárias nos dois últimos cartões.')
+           'Pergunta final incompleta. Use mais cartões para incluir a condição e a pergunta com verbo.')
 
 
 def planejar(r,fontes,aviso,passado):
     lista=r['cartoes']
-    exigir(isinstance(lista,list) and 22<=len(lista)<=30,'Use de 22 a 30 cartões.')
+    exigir(isinstance(lista,list) and MIN_CARTOES<=len(lista)<=30,f'Use de {MIN_CARTOES} a 30 cartões.')
     p=dict(versao=2,titulo=campo(r,'titulo',80),familia=r['familia'],arte='pecas.svg',
            ritmo='referencia',realce_pausa=True,alvos={'foco':[384,480]},cenas=[],trilhas={},relacoes=[],
            conferencias=[],grupos=[],vista='geral',sons=[])

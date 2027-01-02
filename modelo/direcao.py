@@ -4,7 +4,7 @@ import re
 from xml.etree import ElementTree as ET
 import skia as sk
 
-from .editorial import campo, importar
+from .editorial import campo, importar, inicio_pergunta
 from .execucao import gravar
 from .leitura import exigir
 from .movimento import numero, Trilha, Percurso
@@ -36,7 +36,7 @@ def fragmento(nome,svg):
     return g
 
 
-def movimentos(p,c,i,inicio,fim):
+def movimentos(p,c,i,inicio,fim,*,pausa=False):
     """Converte um relógio local de 0 a 1 em segundos do episódio."""
     canais=c.get('trilhas',{})
     relacoes=c.get('relacoes',[])
@@ -69,6 +69,7 @@ def movimentos(p,c,i,inicio,fim):
         trilha=Trilha(dados)
         exigir(trilha.tempos[-1]<=1,'Os tempos do cartão vão de zero a um')
         pontos=[[(inicio+t*(fim-inicio-1))/FPS,v] for t,v in trilha.chaves]
+        if pausa:pontos=[[t,pontos[0][1]] for t,_ in pontos]
         if inicio:pontos.insert(0,[0,pontos[0][1]])
         p['trilhas'][chave]=dict(curva=trilha.modo,chaves=pontos)
         conhecidos[nome]=len({v for _,v in pontos})>1
@@ -178,10 +179,14 @@ def animar(p,d,acervo):
                 exigir(nome in d['pecas'],'Falta a peça '+nome)
                 defs.append(fragmento(nome,d['pecas'][nome]))
             usados.add(nome)
-    for i,cena in enumerate(p['cenas'],1):
+    cenas=p['cenas']
+    pergunta=inicio_pergunta(cenas) if cenas[-1]['texto'].rstrip('”"’»)').endswith('?') else len(cenas)+1
+    for i,cena in enumerate(cenas,1):
         fim=inicio+cena['cartoes'][0]['quadros']
         try:
-            c=d['cartoes'][str(i)]
+            # A pergunta inteira usa a mesma pose inicial, mesmo se a arte sugerir a resposta.
+            pausa=i>=pergunta
+            c=d['cartoes'][str(min(i,pergunta))]
             for k in ('ver','muda','ligacao'):campo(c,k,250)
             cena['objetivo']=c['ligacao']
             camadas=[]
@@ -192,9 +197,10 @@ def animar(p,d,acervo):
             ativo='ativo'+str(i)
             grupo='quadro'+str(i)
             a,b=inicio/FPS,fim/FPS
-            visibilidade(trilhas,ativo,i,a,b,c.get('transicao',0))
-            intervalos.append((inicio,fim,c.get('transicao',0)))
-            compilar=movimentos(p,c,i,inicio,fim)
+            transicao=0 if pausa else c.get('transicao',0)
+            visibilidade(trilhas,ativo,i,a,b,transicao)
+            intervalos.append((inicio,fim,transicao))
+            compilar=movimentos(p,c,i,inicio,fim,pausa=pausa)
             movel=False
             for j,linha in enumerate(c['camadas']):
                 if isinstance(linha,dict):
@@ -212,7 +218,7 @@ def animar(p,d,acervo):
                 for k,de,ate,limite in [('x',x,u,1300),('y',y,v,1300),('escala',z,w,10),('giro',r,s,1800)]:
                     exigir(max(abs(numero(de)),abs(numero(ate)))<=limite,'Fora dos limites em '+k)
                     if k=='escala':exigir(min(de,ate)>.01,'Escala inválida')
-                    if de==ate:camada[k]=de
+                    if pausa or de==ate:camada[k]=de
                     else:
                         movel=True
                         trilha=f'm{i}_{j}_{k}'
@@ -221,8 +227,8 @@ def animar(p,d,acervo):
                 camadas.append(camada)
             from .optica import vinculos
             vinculos(camadas,automatico=True)
-            exigir(movel,'Falta movimento visível')
-            if c.get('som'):
+            exigir(pausa or movel,'Falta movimento visível')
+            if not pausa and c.get('som'):
                 exigir(c['som'] in ('gota','apito'),'Som inexistente')
                 p['sons'].append(dict(tipo=c['som'],quadro=(inicio+fim)//2))
             p['grupos'].append(dict(id=grupo,camadas=camadas))
