@@ -104,8 +104,9 @@ def movimentos(p,c,i,inicio,fim):
                 return expressao(v)
             saida=dict(projecao=mapear(linha['projecao'],canal))
             return saida,any(variaveis)
-        campos(linha,'arte','x y escala giro alfa percurso papel')
+        campos(linha,'arte','x y escala giro alfa percurso papel ancora')
         saida=dict(arte=linha['arte'])
+        if 'ancora' in linha:saida['ancora']=linha['ancora']
         if 'papel' in linha:
             exigir(linha['papel'] in ('assunto','apoio','instrumento'),'Papel inválido')
             saida['papel']=linha['papel']
@@ -218,6 +219,8 @@ def animar(p,d,acervo):
                         trilhas[trilha]=dict(chaves=([[0,de]] if a else [])+[[a,de],[b-.1,ate]])
                         camada[k]=trilha
                 camadas.append(camada)
+            from .optica import vinculos
+            vinculos(camadas,automatico=True)
             exigir(movel,'Falta movimento visível')
             if c.get('som'):
                 exigir(c['som'] in ('gota','apito'),'Som inexistente')

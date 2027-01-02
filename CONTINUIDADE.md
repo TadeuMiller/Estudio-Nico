@@ -163,4 +163,10 @@ Mantém opacidade zero até o início do cartão e confere os canais em todos os
 
 A projeção recorta a silhueta na largura e altura da superfície. As peças SVG usam os mesmos canais. Cinco testes de óptica passaram, inclusive eclipse. A remontagem privada recuperou as peças originais nos três cartões que só tinham efeito. Todos os 2160 quadros passaram na conferência de intervalos.
 
-A seguir, conferência humana do rascunho local. Nenhuma revisão por IA autorizada.
+## Mantém os desenhos ligados à projeção ao corrigir a cena
+
+A direção automática exige vínculos de fonte, objeto e tela e preserva as peças ao reparar somente a projeção. Os deslocamentos locais seguem o canal físico. O teste de eclipse e o de fonte pontual conferem os 180 quadros das duas sequências. A reconstrução local em cópia privada preservou a versão original e não iniciou consultas. A conferência de tempo comparou todas as opacidades antes e depois. Não houve revisão editorial por IA.
+
+Regressão em cópia temporária sem rede. Passaram os 125 testes, sendo 76 do automático, 21 do modelo, 18 do leitor, 8 oficiais e 2 de exportação simulada. A conferência adicional da chuva validou 32 cartões e 89 segundos.
+
+A seguir, aguardar o usuário assistir e decidir se autoriza revisão adicional. Não reiniciar contadores nem enviar os arquivos privados ao GitHub.

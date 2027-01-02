@@ -74,13 +74,18 @@ A camada abaixo calcula apenas feixe e sombra. Mantenha na composição a tela d
 {
   "trilhas": {"altura": {"chaves": [[0, 275], [1, 430]]}},
   "camadas": [
+    {"arte": "superficie", "ancora": "tela"},
     {"projecao": {
       "fonte": [80, 430], "objeto": [366, "altura"], "raio": 54,
       "tela": [694, 42, 822], "feixe": [-28, 28]
-    }}
+    }},
+    {"arte": "emissor", "ancora": "fonte"},
+    {"arte": "corpo", "ancora": "objeto"}
   ]
 }
 ```
+
+O exemplo pressupõe três peças SVG. A posição de cada peça vinculada em `ancora` acompanha o ponto de emissão, o centro do objeto ou o centro da superfície. Os campos `x` e `y` da peça permitem deslocamentos fixos em pixels. Por exemplo, se a boca de uma lanterna fica 72 px à direita da origem do desenho, use `"x": -72` na peça vinculada à fonte. Mova os canais na projeção. No fluxo automático, se faltarem vínculos, a montagem para com um diagnóstico. Um reparo que só atualiza o efeito conserva as peças já vinculadas.
 
 A tela recebe x, topo e base. Os ângulos são em graus a partir da horizontal na direção da tela, com valores positivos para baixo. Se omitir `feixe`, os limites da tela definem a abertura. Mantenha o objeto inteiro entre a fonte e a tela no eixo x. Use `raio` para um disco ou `perfil` com 3 a 32 vértices locais de um polígono simples. Os demais valores aceitam canais. A fonte pontual usa tangentes ao disco ou interseções com as arestas. Um `emissor` positivo indica a meia altura da fonte linear. O esquema usa 17 pontos para aproximar a penumbra, o que permite ilustrar a geometria de um eclipse sem simular a superfície curva de um planeta, fotometria ou escala astronômica.
 

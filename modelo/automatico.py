@@ -79,9 +79,14 @@ canal ou [canal,fator,soma]. Transição é fração de entrada de 0 a 0.25. Uma
 Pontos são pares para linhas, quartetos para quadráticas ou sextetos para cúbicas.
 Ao menos uma ação útil em movimento por cartão. Não desloque tudo sem motivo.
 Preserve a composição e suas peças nas correções. A camada projecao só calcula luz e
-sombra. Sempre inclua também as camadas SVG da tela antes e da fonte e objeto depois,
-com as mesmas posições e canais. Use largura para a superfície útil. Exemplo de efeito
-{"projecao":{"fonte":[86,430],"objeto":[370,"altura"],"raio":54,"tela":[694,42,822]}}.
+sombra. Inclua as peças SVG ligadas por ancora. Somente a projeção define o movimento
+das posições. As coordenadas x,y da peça são deslocamentos fixos locais para alinhar o desenho.
+Exemplo de camadas, com as três artes correspondentes definidas em pecas:
+[{"arte":"superficie","ancora":"tela"},
+ {"projecao":{"fonte":[86,430],"objeto":[370,"altura"],"raio":54,"tela":[694,42,822],"largura":32}},
+ {"arte":"emissor","ancora":"fonte"},{"arte":"corpo","ancora":"objeto"}].
+A tela é ancorada no centro da superfície, a fonte no ponto de emissão e o objeto no centro.
+Use largura para a largura útil da superfície.
 Em trilhas declare altura de 275 a 430 ou outro canal compartilhado. A tela é [x,topo,base].
 Corte lateral. O leitor calcula o feixe e sua sombra sobre a tela desenhada. Não desenhe
 feixe ou sombra à mão, nem os faça aparecer por dissolução. O corpo deve ficar inteiramente
@@ -330,7 +335,20 @@ def remendar(antigo,novo,ids):
         if k not in protegidas:d.setdefault('pecas',{})[k]=v
     for k in ids:
         if k=='capa':d['capa']=novo.get('capa',d.get('capa',1))
-        elif k in novo.get('cartoes',{}):d['cartoes'][k]=novo['cartoes'][k]
+        elif k in novo.get('cartoes',{}):
+            ajuste=novo['cartoes'][k]
+            anterior=d['cartoes'].get(k,{})
+            linhas=ajuste.get('camadas',[]) if isinstance(ajuste,dict) else []
+            efeitos=[i for i,c in enumerate(anterior.get('camadas',[]))
+                     if isinstance(c,dict) and 'projecao' in c] if isinstance(anterior,dict) else []
+            if (len(efeitos)==1 and len(linhas)==1 and isinstance(linhas[0],dict)
+                    and 'projecao' in linhas[0]):
+                # Atualizar a óptica não remove os desenhos e canais da composição.
+                anterior['camadas'][efeitos[0]]=deepcopy(linhas[0])
+                anterior.setdefault('trilhas',{}).update(ajuste.get('trilhas',{}))
+                anterior.update({k:v for k,v in ajuste.items() if k not in ('camadas','trilhas')})
+            else:
+                d['cartoes'][k]=ajuste
     return d
 
 

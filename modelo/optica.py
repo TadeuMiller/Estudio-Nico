@@ -26,6 +26,33 @@ def mapear(d,converter):
     return r
 
 
+def vinculos(camadas,*,automatico=False):
+    """Associa cada desenho à geometria da própria projeção, sem procurar nomes de peças."""
+    efeitos=[(i,c['projecao']) for i,c in enumerate(camadas) if 'projecao' in c]
+    ligados=[(i,c) for i,c in enumerate(camadas) if 'ancora' in c]
+    if not ligados and not (automatico and efeitos):return {}
+    exigir(len(efeitos)==1,'Vincule as peças a uma projeção por grupo')
+    indice,projecao=efeitos[0]
+    papeis={'fonte','objeto','tela'}
+    exigir({c['ancora'] for _,c in ligados}==papeis,
+           'A projeção precisa dos desenhos de fonte, objeto e tela vinculados')
+    for i,c in ligados:
+        exigir('arte' in c and 'percurso' not in c and (i<indice)==(c['ancora']=='tela'),
+               'Desenhe a tela antes do efeito e os demais objetos depois')
+        exigir(all(type(c.get(k,0)) in (int,float) for k in ('x','y')),
+               'Anime a posição na projeção. O deslocamento da peça é fixo.')
+    return {id(c):projecao for _,c in ligados}
+
+
+def posicao(d,ancora,estado):
+    if ancora!='tela':
+        return tuple(valor(v,estado) for v in d[ancora])
+    tx,a,b=(valor(v,estado) for v in d['tela'])
+    largura=valor(d.get('largura',32),estado)
+    sinal=1 if tx>valor(d['fonte'][0],estado) else -1
+    return tx+sinal*largura/2,(a+b)/2
+
+
 def frente_poligono(pontos,inicio,fim):
     """Entre duas direções de vértices, o mesmo lado é o primeiro a interceptar o raio."""
     cortes=sorted({inicio,fim}|{y/x for x,y in pontos if inicio<y/x<fim})

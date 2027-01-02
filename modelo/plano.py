@@ -92,6 +92,7 @@ class Leitor:
             lo,hi = regra['limites']
             exigir(regra['soma'] and numero(lo) <= numero(hi),'Limites inválidos')
         self.grupos, self.caminhos = {}, {}
+        self.projecoes={}
         for grupo in d['grupos']:
             campos(grupo, 'id camadas')
             nome = grupo['id']
@@ -99,6 +100,9 @@ class Leitor:
                    f'Grupo inválido, repetido ou vazio {nome}')
             for item in grupo['camadas']:
                 self._preparar(item)
+            if self.plano.versao==2:
+                from .optica import vinculos
+                self.projecoes.update(vinculos(grupo['camadas']))
             self.grupos[nome] = grupo['camadas']
         self.vista, self.janela = d['vista'], d.get('janela')
         exigir(self.vista in self.grupos, 'Vista principal inexistente')
@@ -133,6 +137,7 @@ class Leitor:
         extras = {'arte':'percurso', 'grupo':'', 'rotulo':'tamanho cor ligacao'}[tipo]
         if self.plano.versao==2:
             extras+=' papel'
+            if tipo=='arte':extras+=' ancora'
             exigir(item.get('papel','assunto') in ('assunto','instrumento','apoio','rotulo'),
                    'Papel visual inválido')
         campos(item, tipo, 'x y giro escala alfa recorte '+extras)
@@ -182,6 +187,10 @@ class Leitor:
             return valor(item.get(k,default),estado)
 
         x,y,g,z,a = ler('x'),ler('y'),ler('giro'),ler('escala',1),ler('alfa',1)
+        if 'ancora' in item:
+            from .optica import posicao
+            u,v=posicao(self.projecoes[id(item)],item['ancora'],estado)
+            x,y=x+u,y+v
         exigir(0 <= a <= 1 and z > 0, 'Opacidade ou escala inválida')
         tr = f'translate({p.num(x)} {p.num(y)}) rotate({p.num(g)}) scale({p.num(z)})'
         if 'recorte' in item:

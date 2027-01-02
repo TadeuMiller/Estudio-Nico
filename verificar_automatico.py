@@ -419,8 +419,10 @@ class Fluxo(unittest.TestCase):
                     self.assertIn('projecao',prompt)
                     novo=dict(ver='Fonte',muda='Altura',ligacao='Bloqueio',
                               trilhas=dict(altura=dict(chaves=[[0,310],[1,430]])),
-                              camadas=[dict(projecao=dict(fonte=[80,430],objeto=[350,'altura'],
-                                           tela=[682,40,824],raio=48))])
+                              camadas=[dict(arte='bola',ancora='tela'),
+                                       dict(projecao=dict(fonte=[80,430],objeto=[350,'altura'],
+                                                          tela=[682,40,824],raio=48)),
+                                       dict(arte='bola',ancora='fonte'),dict(arte='bola',ancora='objeto')])
                     return dict(pecas={},cartoes={'22':novo})
                 def concluir(prompt):
                     self.assertIn('"ids":["22","21"]',prompt)
@@ -722,6 +724,47 @@ def prova_simulada(pasta):
 
 
 class LuzSimulada(unittest.TestCase):
+    def test_efeito_isolado_nao_apaga_as_pecas(self):
+        from modelo.automatico import remendar
+        from modelo.direcao import animar
+        from modelo.editorial import planejar
+        from copy import deepcopy
+        f,r=amostra()
+        p=planejar(r,f,'',[])[0]
+        p['cenas']=p['cenas'][:1]
+        d=desenho()
+        c=d['cartoes']['1']
+        c['lupa']=False
+        c['trilhas']={'y':dict(chaves=[[0,300],[1,420]])}
+        luz=dict(projecao=dict(fonte=[80,430],objeto=[370,'y'],raio=54,tela=[694,42,822]))
+        c['camadas']=[dict(arte='bola',ancora='tela'),luz,
+                      dict(arte='bola',ancora='fonte'),dict(arte='bola',ancora='objeto')]
+        novo=deepcopy(luz)
+        novo['projecao']['raio']=60
+        ajuste=dict(cartoes={'1':dict(camadas=[novo])})
+        reparo=remendar(d,ajuste,['1'])
+        linhas=reparo['cartoes']['1']['camadas']
+        self.assertEqual(len(linhas),4)
+        self.assertEqual(linhas[1],novo)
+        self.assertEqual(c['camadas'][1]['projecao']['raio'],54)
+        animar(deepcopy(p),reparo,{})
+        c['camadas']=[luz]
+        with self.assertRaisesRegex(ValueError,'fonte.*objeto.*tela'):
+            animar(p,d,{})
+
+    def test_efeito_so_desenha_a_luz_e_a_sombra(self):
+        from modelo import optica,palco
+        from modelo.producao import rasterizar
+        import numpy as np
+        palco.parts.clear()
+        palco.put('<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">')
+        optica.desenhar(dict(fonte=[100,400],objeto=[350,400],raio=45,tela=[600,100,700]),{})
+        palco.put('</svg>')
+        a=np.frombuffer(rasterizar(''.join(palco.parts).encode()),np.uint8).reshape(1920,1080,4)
+        palco.parts.clear()
+        self.assertTrue(a[400,90,3]==a[400,350,3]==a[140,616,3]==0)
+        self.assertTrue(a[400,220,3]>0 and a[400,616,3]>0)
+
     def test_projecao_e_limites_da_superficie(self):
         from modelo.optica import projetar
         tela=(600,100,700)
@@ -818,15 +861,27 @@ class LuzSimulada(unittest.TestCase):
             b=dict(fonte=[92,'altura'],objeto=[366,430],tela=[694,42,822],raio=54,emissor=75)
             cartoes={str(i):dict(ver='Luz e objeto',muda='Altura',ligacao='Oclusão',
                      trilhas=dict(altura=dict(chaves=[[0,275],[1,430]])),
-                     camadas=[dict(arte='tela',x=710,y=432),dict(projecao=dados),
-                              dict(arte='astro',x=dados['fonte'][0],y=dados['fonte'][1]),
-                              dict(arte='corpo',x=366,y=dados['objeto'][1])]) for i,dados in enumerate([a,b],1)}
+                     camadas=[dict(arte='tela',ancora='tela'),dict(projecao=dados),
+                              dict(arte='astro',ancora='fonte'),dict(arte='corpo',ancora='objeto')])
+                     for i,dados in enumerate([a,b],1)}
             pecas=dict(tela='<rect x="-16" y="-390" width="32" height="780" fill="#FFF3AF"/>',
                        astro='<circle r="75" fill="#FFAA00"/>',corpo='<circle r="54" fill="#253657"/>')
             ia=Simulado({'arte':dict(pecas=pecas,cartoes=cartoes)})
             montar(t,pasta,p,r,ia.pedir('arte',''),f,{})
             leitor=Leitor(pasta/'plano.json')
             leitor.conferir_tamanho()
+            from modelo.optica import posicao
+            for n in range(180):
+                tela,efeito,fonte,objeto=leitor.grupos['quadro'+str(n//90+1)]
+                estado=leitor.estado(n)
+                for camada in (tela,fonte,objeto):
+                    self.assertIs(leitor.projecoes[id(camada)],efeito['projecao'])
+                altura=estado[f'c{n//90+1}_altura']
+                self.assertEqual(posicao(efeito['projecao'],'fonte',estado),
+                                 (80,430) if n<90 else (92,altura))
+                self.assertEqual(posicao(efeito['projecao'],'objeto',estado),
+                                 (366,altura) if n<90 else (366,430))
+                self.assertEqual(posicao(efeito['projecao'],'tela',estado),(710,432))
             for i in [0,90]:
                 def pixels(n):
                     return np.frombuffer(quadro(leitor.plano,leitor,n),np.uint8).reshape(1920,1080,4)
