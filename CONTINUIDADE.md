@@ -145,4 +145,8 @@ O motor guarda a última montagem recusada e tecnicamente válida. Se os reparos
 
 O roteiro e o revisor devem ler cartões em sequência. Uma correção no encerramento pode redistribuir o texto entre os dois cartões finais. A verificação local barra falta de pontuação e sinais comuns de truncamento. O sentido da frase ainda depende da revisão. Seis testes passaram, com exemplos de respiração e mecânica.
 
-A seguir, ampliar e enquadrar o desenho sem alterar o conteúdo salvo.
+## Enquadra o movimento inteiro antes de recortar o palco
+
+O leitor mede o desenho vetorial sem a borda de corte, reúne as posições de todos os quadros e aplica uma escala uniforme por cartão, com margem de nove pixels. A medida mínima existente continua obrigatória. Nove testes direcionados passaram. A retomada em cópia privada também chegou à revisão com 25 anexos. Planos manuais antigos mantêm a câmera original.
+
+A seguir, adicionar a projeção calculada em corte lateral e testar o fluxo completo.

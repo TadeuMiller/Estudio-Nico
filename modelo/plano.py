@@ -54,7 +54,7 @@ class Leitor:
         arquivo = Path(arquivo).resolve()
         d = json.loads(arquivo.read_text('utf-8-sig'), object_pairs_hook=sem_repetidos)
         campos(d, 'versao titulo familia arte cenas alvos trilhas relacoes grupos vista conferencias',
-               'ritmo nota '+('paisagem sons realce_pausa' if d.get('versao')==2 else 'janela'))
+               'ritmo nota '+('paisagem sons realce_pausa enquadrar' if d.get('versao')==2 else 'janela'))
         exigir(type(d['versao']) is int and d['versao'] in (1,2), 'Versão do plano incompatível')
         self.plano = leitura(d)
         if self.plano.versao==2:
@@ -109,6 +109,16 @@ class Leitor:
             campos(self.janela,'a b mistura','escala')
             exigir(all(self.janela[k] in self.grupos for k in ('a','b')), 'Detalhe inexistente')
             exigir(0 < numero(self.janela.get('escala',1)) <= 1.2, 'Escala da janela inválida')
+
+        # O compilador anterior já usava um grupo numerado por cartão.
+        principal=self.grupos[self.vista]
+        legado=(self.plano.versao==2 and self.plano.realce_pausa and
+                [c.get('grupo') for c in principal]==['quadro'+str(i+1) for i in range(len(self.plano.cartoes))])
+        auto=d.get('enquadrar',legado)
+        exigir(type(auto) is bool,'Enquadramento inválido')
+        if auto:
+            from .enquadramento import ajustar
+            ajustar(self)
 
     def _preparar(self, item):
         tipos = set(item) & {'arte','grupo','rotulo'}

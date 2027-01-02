@@ -191,6 +191,39 @@ def desenho():
 
 
 class Direcao(unittest.TestCase):
+    def test_enquadramento_em_duas_familias(self):
+        from modelo.editorial import planejar,biblioteca
+        from modelo.direcao import montar
+        from modelo.execucao import Trabalho
+        from modelo.plano import Leitor
+        from tempfile import TemporaryDirectory
+        import numpy as np
+        for familia,forma in [('natureza','<ellipse rx="50" ry="58" fill="#078D68"/>'),
+                               ('maquinas','<rect x="-50" y="-58" width="100" height="116" fill="#F1AA22"/>')]:
+            with self.subTest(familia=familia),TemporaryDirectory() as tmp:
+                pasta=Path(tmp)
+                f,r=amostra()
+                r['familia']=familia
+                t=Trabalho(RAIZ,pasta,'Teste '+familia)
+                d=desenho()
+                d['pecas']={'objeto':forma}
+                for k,c in d['cartoes'].items():
+                    c.update(lupa=False,camadas=[['objeto',750,150,755,150,1,1,0,0]])
+                montar(t,pasta,planejar(r,f,'',[])[0],r,d,f,biblioteca(t))
+                leitor=Leitor(pasta/'plano.json')
+                for n in [0,30,45,89]:
+                    m=leitor.mascara(leitor.plano.instante(n),{'assunto'})
+                    y,x=np.nonzero(m)
+                    self.assertGreater(int(x.max()-x.min()),680)
+                    self.assertGreater(int(y.max()-y.min()),770)
+                    self.assertGreaterEqual(min(x.min(),y.min(),767-x.max(),863-y.max()),4)
+
+    def test_medicao_antes_do_recorte(self):
+        from modelo.enquadramento import limites_svg
+        tinta=limites_svg(b'<svg xmlns="http://www.w3.org/2000/svg" overflow="visible" width="768" height="864">'
+                          b'<rect x="-80" y="-12" width="992" height="1200" /></svg>')
+        self.assertEqual(tinta,(-80,-12,912,1188))
+
     def test_compilar_e_medir(self):
         from modelo.editorial import planejar,biblioteca
         from modelo.direcao import montar,imagens

@@ -83,6 +83,9 @@ quando couberem. A lupa é automática apenas com lupa=true. Sem fundo retangula
 etiquetas, imagens externas, scripts, estilos ou gradientes novos. Só g path ellipse circle rect
 polygon, tintas #RRGGBB ou none. Faça ilustrações ricas e reconhecíveis, formas arredondadas,
 contornos azul-marinho, luz e sombra, continuidade entre cartões, causa ligada a efeito.
+O leitor enquadra a trajetória inteira de cada cartão com escala uniforme. Desenhe os objetos
+grandes e próximos. Não simule tamanho com molduras, fundos ou painéis decorativos.
+Marque peças de apoio com "papel":"apoio" nas camadas nomeadas. Use o centro da área segura.
 Palco 768 x 864. Todos os detalhes essenciais em x=30..730 y=240..755. O desenho inteiro
 deve ocupar ao menos 653 x 768 pixels, com assunto bem grande. Se precisar de detalhe, use
 lupa=true (lente já desenhada, centro 384,426 raio útil 335, desenhe o assunto por cima).

@@ -95,8 +95,11 @@ def movimentos(p,c,i,inicio,fim):
         conhecidos[nome+'.x']=conhecidos[nome+'.y']=muda
 
     def camada(linha):
-        campos(linha,'arte','x y escala giro alfa percurso')
+        campos(linha,'arte','x y escala giro alfa percurso papel')
         saida=dict(arte=linha['arte'])
+        if 'papel' in linha:
+            exigir(linha['papel'] in ('assunto','apoio','instrumento'),'Papel inválido')
+            saida['papel']=linha['papel']
         movel=False
         for k in ('x','y','escala','giro','alfa'):
             if k not in linha:continue
@@ -204,6 +207,7 @@ def animar(p,d,acervo):
 
 def conteudo(t,plano,r,d,fontes,acervo):
     p=deepcopy(plano)
+    p['enquadrar']=True
     svg,usados=animar(p,d,acervo)
     escolhido=d.get('capa',1)
     exigir(type(escolhido)==int and 1<=escolhido<=len(p['cenas']),'Cartão de capa inválido')
@@ -235,6 +239,8 @@ def montagem_confere(t,pasta,plano,r,d,fontes,acervo):
         arq=pasta/nome
         if not arq.is_file() or arq.is_symlink():return False
         atual=ler_json(arq) if nome.endswith('.json') else arq.read_text('utf8')
+        if nome=='plano.json' and 'enquadrar' not in atual:
+            esperado.pop('enquadrar')
         if atual!=esperado:return False
     return True
 
