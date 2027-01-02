@@ -183,4 +183,8 @@ Em cópias isoladas e sem rede, passaram 127 testes (78 automáticos, 21 do mode
 
 O módulo experimental combina os pivôs do Nico original com as expressões e a boca do v2. O ensaio manual exercitou a caminhada, a entrada pelos lados, a mudança de escala e dois objetos segurados pelo personagem. O comando oficial não importa o laboratório. O material da produção continua privado.
 
-A seguir, conferir os textos do ensaio nos 450 quadros e guardar o módulo de grafismos sem integrar a automação.
+## Traz as legendas curtas, as placas e os raios para a prévia em tela cheia
+
+O laboratório reutiliza a tipografia e o movimento da referência local com a fala visual do v2. O ensaio manual tem cinco planos de três segundos. As medidas do texto, já com transformações e contorno, ficaram na área segura nos 450 quadros. A exportação gerou H.264 a 30 fps e efeitos AAC de 15 segundos. Nenhuma consulta de geração. As regras automáticas e a suíte oficial permanecem como estavam.
+
+A seguir, aguardar a aprovação do usuário antes de integrar a direção, as conferências e os testes ao comando oficial ou mudar o AGENTS.md. Medir as consultas nessa etapa.
