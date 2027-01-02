@@ -179,4 +179,8 @@ Cada prévia preserva uma cópia privada dos materiais e um histórico de corre�
 
 Em cópias isoladas e sem rede, passaram 127 testes (78 automáticos, 21 do modelo, 18 do leitor, 8 oficiais e 2 de exportação simulada). A chuva passou com 32 cartões e 89 segundos. A montagem privada ficou em revisão, sem consultas novas, com o registro das correções manuais e o contador original intacto. Não há pacote real nem publicação.
 
-A seguir, aguardar a decisão do usuário sobre a prévia. A aprovação é dele e precisa indicar a pasta assistida. Evitar mudar o motor antes dessa decisão, pois a aprovação exige a mesma versão.
+## Ensaia os passos do Nico e prende os objetos às mãos
+
+O módulo experimental combina os pivôs do Nico original com as expressões e a boca do v2. O ensaio manual exercitou a caminhada, a entrada pelos lados, a mudança de escala e dois objetos segurados pelo personagem. O comando oficial não importa o laboratório. O material da produção continua privado.
+
+A seguir, conferir os textos do ensaio nos 450 quadros e guardar o módulo de grafismos sem integrar a automação.
