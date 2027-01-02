@@ -137,10 +137,31 @@ def independentes(chaves):
 
 COMUNS=set('os as suas seus se meu nos mais menos tem usa usam faz faze fazem existe existem produz produzem fica ficam a o as os de do da dos das para que por como um uma uns umas e em na no nas nos ao aos se com sem ou qual quais quando onde porque sera sao faz fazem funciona funcionam acontece podemos consegue conseguem tanto tao'.split())
 
+# Verbos que introduzem o assunto da pergunta. Não descartá-los no meio de um nome.
+ABERTURA=set('forma formam formar formado formada formados formadas surge surgem vem vai vao '
+             'volta voltam serve servem acontece acontecem ocorre ocorrem pode podem faz fazer '
+             'feito feita feitos feitas significa tipo maneira'.split())
+
+
+@lru_cache(maxsize=64)
+def assunto_da_pergunta(tema):
+    palavras=[p for p in simples(tema).split() if p not in COMUNS and len(p)>1 and not p.isdigit()]
+    while len(palavras)>1 and palavras[0] in ABERTURA:
+        palavras.pop(0)
+    return tuple(palavras)
+
+
+def singular(p):
+    if p.endswith('oes') and len(p)>4:return p[:-3]+'ao'
+    if p.endswith('ens') and len(p)>4:return p[:-3]+'em'
+    if p.endswith(('zes','res')) and len(p)>4:return p[:-2]
+    return p[:-1] if len(p)>3 and p.endswith(('as','es','os')) else p
+
+
 def pares_da_pergunta(tema,pares):
     """Só aceita palavras da pergunta. Uma sugestão sozinha não valida evidência."""
     if not isinstance(pares,list):return set()
-    assunto=set(simples(tema).split())-COMUNS
+    assunto=set(assunto_da_pergunta(tema))
     ignorar=COMUNS | set('the and for that which are from with when how why what las los una this these into more have'.split())
     validos=set()
     for par in pares[:16]:
@@ -155,22 +176,73 @@ def pares_da_pergunta(tema,pares):
 
 
 def pertinente(tema,trecho,pares=()):
+    """Identifica menção direta. O contexto das outras frases depende da página lida."""
     if not tema:return True
-    def termos(txt):
-        return [w[:5] if len(w)>=6 else w.removesuffix('s') for w in simples(txt).split()
-                if w not in COMUNS and len(w)>1 and not w.isdigit()]
-    assunto=termos(tema)
-    presentes=set(termos(trecho))
+    assunto=assunto_da_pergunta(tema)
     if not assunto:return False
-    if not pares:return assunto[0] in presentes or len(set(assunto) & presentes)>=2
-    texto=' '+simples(trecho)+' '
+    normal=simples(trecho)
+    if not pares:
+        presentes={singular(p) for p in normal.split()}
+        if singular(assunto[0]) not in presentes:return False
+        # Nomes hifenizados não se reduzem à primeira metade.
+        if len(assunto)>1 and assunto[0]+'-'+assunto[1] in simples_com_hifen(tema):
+            return singular(assunto[1]) in presentes
+        return True
+    texto=' '+normal+' '
     achados=[(a,b) for a,b in pares if ' '+b+' ' in texto]
-    # Exige o assunto principal e outra âncora distinta quando a pergunta tem mais termos.
     for a,b in achados:
-        if termos(a)!=[assunto[0]]:continue
+        if a!=assunto[0]:continue
         if len(set(assunto))==1:return True
         if any(c!=a and not set(b.split()) & set(d.split()) for c,d in achados):return True
     return False
+
+
+@lru_cache(maxsize=64)
+def simples_com_hifen(tema):
+    return '-'.join(simples(p) for p in tema.split('-'))
+
+
+LIGACAO=re.compile(r'\b(?:isso|isto|esse|essa|esses|essas|este|esta ultima|ele|ela|eles|elas|'
+                   r'this|these|it|they|esto|eso|esa|ese)\b')
+FUNCIONAIS=COMUNS | ABERTURA | set('pela pelo pelas pelos sua seu das desse dessa assim tambem sobre muito toda todo ser foi esta estao pode podem the for and with that from los las una'.split())
+
+
+def relacionadas(a,b,*,seguinte):
+    """Só expande uma frase para a vizinha com vocabulário comum ou retomada explícita."""
+    def palavras(t):
+        return {singular(p) for p in t.split() if len(p)>=3 and p not in FUNCIONAIS and p.isalpha()}
+    return bool(palavras(a) & palavras(b) or (seguinte and LIGACAO.search(b)))
+
+
+class Contexto:
+    """Calcula a vizinhança no texto obtido pelo leitor, sem usar título ou termos da IA."""
+    def __init__(self,tema,pagina,pares):
+        self.tema,self.pares=tema,pares
+        self.texto=' '.join(pagina.split())
+        self.frases=re.split(r'(?<=[.?!])\s+',self.texto)
+        self.centrais={i for i,f in enumerate(self.frases) if pertinente(tema,f,pares)}
+        self.vizinhas={}
+        for i in sorted(self.centrais):
+            for j in (i-1,i+1):
+                if j<0 or j>=len(self.frases) or j in self.centrais:continue
+                a,b=self.frases[min(i,j):max(i,j)+1]
+                if len(a)+1+len(b)<=400 and relacionadas(simples(a),simples(b),seguinte=j>i):
+                    self.vizinhas.setdefault(i,[]).append(j)
+
+    def filtrar(self,trechos):
+        # Permite diferenças de espaço, mas preserva acentos, palavras e pontuação.
+        literais=[]
+        for t in trechos:
+            if not isinstance(t,str) or not 28<=len(t)<=420:continue
+            t=' '.join(t.split())
+            if len(simples(t))>=24 and re.search(r'(?<!\w)'+re.escape(t)+r'(?!\w)',self.texto):
+                literais.append(t)
+        exigir(literais,'Nenhum trecho literal encontrado na página.')
+        apoio={self.frases[j] for indices in self.vizinhas.values() for j in indices}
+        relevantes=[t for t in literais if self.centrais and
+                    (pertinente(self.tema,t,self.pares) or t in apoio)]
+        exigir(relevantes,'Nenhum trecho pertinente ao tema.')
+        return relevantes
 
 
 def conferir_fontes(resposta,leitor=None,*,tema='',coleta=None,confirmadas=None):
@@ -196,16 +268,8 @@ def conferir_fontes(resposta,leitor=None,*,tema='',coleta=None,confirmadas=None)
             exigir(isinstance(trechos,list) and 1<=len(trechos)<=6,'Faltam trechos.')
             bruto=cache[url]
             destino=getattr(bruto,'url',url)
-            pagina=simples(bruto)
-            encontrados=[]
-            for t in trechos:
-                if (isinstance(t,str) and 28<=len(t)<=420 and len(simples(t))>=24
-                        and ' '+simples(t)+' ' in ' '+pagina+' '):
-                    encontrados.append(t)
-            exigir(encontrados,'Nenhum trecho literal encontrado na página.')
             pares=(confirmadas or {}).get(url,())
-            relevantes=[t for t in encontrados if pertinente(tema,t,pares)]
-            exigir(relevantes,'Nenhum trecho pertinente ao tema.')
+            relevantes=Contexto(tema,bruto,pares).filtrar(trechos)
             if any(f['url']==destino for f in validadas):continue
             chaves.append(identidade(destino,item,bruto))
             fonte=dict(titulo=item['titulo'],url=destino,trechos=relevantes)

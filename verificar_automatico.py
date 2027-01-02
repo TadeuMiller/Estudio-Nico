@@ -790,5 +790,49 @@ class PesquisaSimulada(unittest.TestCase):
         self.assertIn('selecao',self.ia.chamadas)
         self.assertFalse((self.t.local/'pesquisa.json').exists())
 
+class PertinenciaDaPagina(unittest.TestCase):
+    tema='Como se forma uma sombra?'
+    causa='A sombra aparece quando um objeto opaco bloqueia a luz.'
+    principio='A luz se propaga em linha reta.'
+    intrusa='Dessa forma, o relatório anual da empresa foi publicado.'
+
+    def fontes(self,*frases):
+        return dict(fontes=[dict(url=f'https://{k}.org/',titulo='Teste',trechos=list(frases))
+                            for k in ('museu','faculdade')])
+
+    def test_assunto_da_pergunta(self):
+        from modelo.fontes import pertinente
+        for tema,sim,nao in [
+            (self.tema,self.causa,self.intrusa),
+            ('Como se formam as nuvens?', 'Nuvens contêm gotículas de água.', 'Os músicos formam um grupo.'),
+            ('Como funciona uma bicicleta?', 'A bicicleta tem pedais.', 'O horário funciona assim.'),
+            ('Por que o coração bate?', 'O coração impulsiona o sangue.', 'O sino bate ao meio-dia.'),
+            ('Para onde vai a água da pia?', 'A água entra pelo ralo.', 'O trem vai até a próxima estação.'),
+            ('O que faz o pulmão?', 'O pulmão participa das trocas gasosas.', 'A artesã faz um desenho.'),
+            ('Por que se forma o arco-íris?', 'O arco-íris exibe cores.', 'Um arco sustenta o portal.'),
+            ('Como se forma uma ilha?', 'Ilhas podem surgir no oceano.', 'A forma consta do relatório.'),
+            ('Qual é a forma da Terra?', 'A forma da Terra é quase esférica.', 'O laudo foi emitido dessa forma.')
+        ]:
+            with self.subTest(tema=tema,caso='positivo'):self.assertTrue(pertinente(tema,sim))
+            with self.subTest(tema=tema,caso='negativo'):self.assertFalse(pertinente(tema,nao))
+
+    def test_principio_explicado_na_frase_vizinha(self):
+        from modelo.fontes import conferir_fontes
+        pagina=' '.join([self.principio,self.causa,self.intrusa])
+        for frases in [(self.causa,self.principio,self.intrusa),(self.principio,)]:
+            with self.subTest(frases=frases):
+                fontes=conferir_fontes(self.fontes(*frases),lambda _:pagina,tema=self.tema)
+                self.assertEqual([f['trechos'] for f in fontes],[list(frases[:2])]*2)
+
+    def test_pagina_sem_assunto_e_frase_distante(self):
+        from modelo.fontes import conferir_fontes
+        for texto,citacao in [(self.intrusa,self.intrusa),(self.principio,self.principio),
+                (' '.join([self.causa]+['A agenda do museu foi atualizada.']*8+[self.principio]),self.principio),
+                (self.causa,'Um objeto produz a sombra quando a luz é bloqueada.')]:
+            with self.subTest(texto=texto),self.assertRaises(ValueError):
+                conferir_fontes(self.fontes(citacao),lambda _:texto,tema=self.tema)
+
+
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

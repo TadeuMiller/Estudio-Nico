@@ -111,4 +111,8 @@ A seleção não vê as equivalências propostas. Quando a página declara tradu
 
 Em cópia temporária, sem rede, chaves ou geração criativa real, passaram 48 testes automáticos em 30,808 s, incluindo 12 de pesquisa simulada, e o pacote de 66 s em 160,771 s. Total de 49, sem falhas ou pulos. As duas versões do vídeo e o ZIP foram verificados. O histórico real continua intacto.
 
-A seguir, validar em produção apenas quando houver autorização e cota suficiente. Não reiniciar os contadores de trabalhos esgotados. Esta revisão não comprovou cobertura de todas as perguntas na internet.
+## Identifica o assunto da pergunta e confere as frases vizinhas na página
+
+Reprodução com páginas locais antes da correção. O filtro confundia verbos de abertura com o assunto. A nova conferência distingue essas formas, considera a vizinhança imediata ligada ao assunto e exige o texto original, admitindo apenas variações de espaço. Os 20 testes direcionados passaram. O teste de seleção com 14 frases de catálogo também reproduziu a perda da explicação e será incluído no bloco seguinte.
+
+A seguir, priorizar blocos literais de causa e efeito. Ainda faltam a verificação do auxiliar do CLI, o diagnóstico privado e a regressão completa.
