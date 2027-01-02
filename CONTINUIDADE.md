@@ -155,4 +155,8 @@ O leitor v2 aceita a camada projecao em corte lateral. O feixe termina na primei
 
 Passaram os 122 testes, sem falhas ou pulos. Foram 73 do automático, 21 do modelo, 18 do leitor, 8 oficiais e 2 exportações sintéticas. A regressão conferiu ainda a chuva (89 s) e a máquina a vapor (88,9 s). A retomada foi exercitada com roda e coração, com correções simuladas de arte e texto e em cópia privada do estado real. Nesta última, apenas uma revisão simulada, com 25 anexos, sem reescrever materiais. Nenhuma chamada real. O último ajuste de precisão para polígonos foi conferido na suíte automática, única que usa a nova projeção.
 
-A seguir, aguardar o teste do usuário. Se a arte salva precisar de reparo óptico, verificar se a direção adotou a camada calculada. Não supor que o modelo real escolherá a mesma resposta que o simulador.
+## Impede que a transição antecipe o cartão anterior
+
+Mantém opacidade zero até o início do cartão e confere os canais em todos os quadros da montagem. Passaram o teste de quatro cartões com transição apenas no último, o de transições consecutivas e a regressão dos movimentos.
+
+A seguir, separar a óptica dos objetos e exportar localmente o rascunho.

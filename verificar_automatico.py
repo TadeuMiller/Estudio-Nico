@@ -224,6 +224,21 @@ class Direcao(unittest.TestCase):
                           b'<rect x="-80" y="-12" width="992" height="1200" /></svg>')
         self.assertEqual(tinta,(-80,-12,912,1188))
 
+    def test_transicao_nao_antecipa_cartoes(self):
+        from modelo.direcao import visibilidade
+        from modelo.movimento import Trilha
+        for tempos in [(0,0,0,.1),(0,.1,.25,.1)]:
+            trilhas={}
+            for i,t in enumerate(tempos):
+                visibilidade(trilhas,'ativo'+str(i+1),i+1,3*i,3*i+3,t)
+            for n in range(360):
+                atual=n//90
+                alfas=[Trilha(d).ler(n/30) for d in trilhas.values()]
+                self.assertAlmostEqual(sum(alfas),1)
+                for i,a in enumerate(alfas):
+                    if i!=atual and not (i==atual-1 and n%90<90*tempos[atual]):
+                        self.assertEqual(a,0,(n,i,a))
+
     def test_compilar_e_medir(self):
         from modelo.editorial import planejar,biblioteca
         from modelo.direcao import montar,imagens

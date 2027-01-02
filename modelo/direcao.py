@@ -136,11 +136,26 @@ def visibilidade(trilhas,ativo,i,a,b,transicao):
     if trecho and i>1:
         ate=a+(b-a)*trecho
         anterior=trilhas['ativo'+str(i-1)]
+        if anterior['curva']=='degrau':
+            inicio=anterior['chaves'][-2][0]
+            if inicio>1/FPS:
+                anterior['chaves'].insert(-2,[inicio-1/FPS,0])
         anterior['curva']='suave'
         anterior['chaves'][-1:]=[[a,1],[ate,0]]
         pontos=[[0,0],[a,0],[ate,1],[b-1/FPS,1],[b,0]]
         curva='suave'
     trilhas[ativo]=dict(curva=curva,chaves=pontos)
+
+
+def conferir_visibilidade(trilhas,intervalos):
+    canais=[Trilha(trilhas['ativo'+str(i+1)]) for i in range(len(intervalos))]
+    for i,(a,b,transicao) in enumerate(intervalos):
+        for n in range(a,b):
+            valores=[canal.ler(n/FPS) for canal in canais]
+            for j,alfa in enumerate(valores):
+                if j!=i and not (j==i-1 and n-a<(b-a)*transicao):
+                    exigir(abs(alfa)<1e-10,f'Cartão {j+1} fora de hora no quadro {n}')
+            exigir(abs(sum(valores)-1)<1e-8,f'Opacidade incorreta no quadro {n}')
 
 
 def animar(p,d,acervo):
@@ -150,6 +165,7 @@ def animar(p,d,acervo):
     usados=set()
     erros=[]
     geral=[]
+    intervalos=[]
     inicio=0
     trilhas=p['trilhas']
     def usar(nome):
@@ -176,6 +192,7 @@ def animar(p,d,acervo):
             grupo='quadro'+str(i)
             a,b=inicio/FPS,fim/FPS
             visibilidade(trilhas,ativo,i,a,b,c.get('transicao',0))
+            intervalos.append((inicio,fim,c.get('transicao',0)))
             compilar=movimentos(p,c,i,inicio,fim)
             movel=False
             for j,linha in enumerate(c['camadas']):
@@ -211,6 +228,7 @@ def animar(p,d,acervo):
             erros.append(f'Cartão {i} · {e}')
         inicio=fim
     exigir(not erros,'\n'.join(erros))
+    conferir_visibilidade(trilhas,intervalos)
     p['grupos'].append(dict(id='geral',camadas=geral))
     return ET.tostring(svg,encoding='unicode'),usados
 
